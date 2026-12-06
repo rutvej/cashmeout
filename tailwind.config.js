@@ -8,16 +8,16 @@ export default {
     extend: {
       colors: {
         surface: {
-          0: '#F5F5F0',   // Warm ivory background
-          1: '#FFFFFF',   // Crisp white cards
-          2: '#F0EFEA',   // Subtle cream elevated
-          3: '#E2E1DA',   // Light border/divider
-          dark: '#0F172A',
+          0: '#F6B23A',   // Syluneo marigold stage
+          1: '#FFFDF6',   // Warm paper cards
+          2: '#EFEBE0',   // Soft warm beige
+          3: '#FFD84D',   // Highlight pick yellow
+          dark: '#1B1A2B', // Syluneo deep ink
         },
         brand: {
-          black: '#0F172A',
-          charcoal: '#334155',
-          muted: '#64748B',
+          black: '#1B1A2B',
+          charcoal: '#2E2D45',
+          muted: '#5B5870',
         },
         accent: {
           emerald: '#059669',
@@ -27,17 +27,17 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        hard: '4px 4px 0px #0F172A',
-        'hard-sm': '2px 2px 0px #0F172A',
-        'hard-lg': '6px 6px 0px #0F172A',
-        'hard-emerald': '4px 4px 0px #059669',
-        'hard-gold': '4px 4px 0px #D97706',
-        'hard-blue': '4px 4px 0px #2563EB',
+        hard: '7px 7px 0px #1B1A2B',
+        'hard-sm': '4px 4px 0px #1B1A2B',
+        'hard-lg': '9px 9px 0px #1B1A2B',
+        'hard-emerald': '5px 5px 0px #059669',
+        'hard-gold': '5px 5px 0px #1B1A2B',
+        'hard-blue': '5px 5px 0px #2563EB',
       },
     },
   },

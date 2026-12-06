@@ -12,6 +12,13 @@ import { formatINR } from '../../utils/format.js';
 
 export { getActiveAllocatableGoals };
 
+const INSTRUMENT_OPTIONS = [
+  { id: 'savings', label: 'Liquid Savings', rate: '4%', note: 'Zero volatility · Instant access' },
+  { id: 'fd', label: 'Fixed Deposit', rate: '7%', note: 'Guaranteed compounding' },
+  { id: 'gold', label: 'Gold / SGB', rate: '8.5%', note: 'Inflation hedge' },
+  { id: 'equity', label: 'Mutual Funds', rate: '12%', note: 'Long-term wealth compounder' },
+];
+
 export default function FinancialSetupScreen({ isModal = false, onClose, initialGoalId = null }) {
   const {
     character,
@@ -20,15 +27,12 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
     simulation,
     toggleInsurance,
     setGoalAllocation,
-    setAllocationMode,
     addCustomGoal,
     transferLumpSumToGoal,
     navigateTo,
     play,
-    closeModal,
   } = useGameStore();
 
-  // Filter active allocatable goals
   const allocatableGoals = useMemo(() => getActiveAllocatableGoals(goals), [goals]);
 
   const [currentIndex, setCurrentIndex] = useState(() => {
@@ -47,25 +51,24 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
   }, [initialGoalId, allocatableGoals]);
 
   const [skippedGoals, setSkippedGoals] = useState(new Set());
-  const [isChartOpen, setIsChartOpen] = useState(true);
+  const [isChartOpen, setIsChartOpen] = useState(false);
   const [chartView, setChartView] = useState('projection'); // 'projection' | 'history'
-  const [timeHorizon, setTimeHorizon] = useState('monthly'); // 'monthly' | 'yearly'
+  const [timeHorizon, setTimeHorizon] = useState('yearly'); // 'monthly' | 'yearly'
   const [seedAmount, setSeedAmount] = useState(10000);
   const [transferSuccessMsg, setTransferSuccessMsg] = useState('');
   const [isSeedOpen, setIsSeedOpen] = useState(false);
   const [showAddGoalModal, setShowAddGoalModal] = useState(false);
-  const [showHintModal, setShowHintModal] = useState(false);
   const [newGoalName, setNewGoalName] = useState('');
   const [newGoalTarget, setNewGoalTarget] = useState('2500000');
   const [newGoalInstrument, setNewGoalInstrument] = useState('equity');
 
   if (!character || !goals.length) {
     return (
-      <div className="min-h-screen bg-surface-0 text-slate-900 flex flex-col items-center justify-center p-6">
-        <p className="text-slate-600 mb-4 font-body font-bold">No character loaded.</p>
+      <div className="min-h-screen bg-[#F7F9F8] text-slate-900 flex flex-col items-center justify-center p-6">
+        <p className="text-slate-500 mb-4 font-body text-sm">No character loaded.</p>
         <button
           onClick={() => navigateTo('landing')}
-          className="px-6 py-3 bg-slate-900 text-white font-bold btn-press"
+          className="px-6 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
         >
           Return to Start
         </button>
@@ -99,7 +102,6 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
   const isOverAllocated = remainingSurplus < -5 && totalAllocatedPercent > 100;
   const isBalanced = !isOverAllocated && (Math.abs(remainingSurplus) <= 5 || totalAllocatedPercent === 100);
 
-  // Stepper & Nav Handlers
   const handleNext = () => {
     if (safeIndex < allocatableGoals.length - 1) setCurrentIndex(safeIndex + 1);
   };
@@ -113,11 +115,6 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
     setGoalAllocation(currentGoal.id, { baseMonthlySIP: 0, allocationPercent: 0 });
     setSkippedGoals(new Set([...skippedGoals, currentGoal.id]));
     handleNext();
-  };
-
-  const handleModeChange = (mode) => {
-    if (!currentGoal) return;
-    setAllocationMode(currentGoal.id, mode);
   };
 
   const handleSIPChange = (val) => {
@@ -152,71 +149,11 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
     }
   };
 
-  const handlePercentChange = (val) => {
-    if (!currentGoal) return;
-    const pct = Math.min(100, Math.max(0, Math.round(Number(val) || 0)));
-    const otherGoalsPct = allocatableGoals.reduce(
-      (sum, g) => (g.id === currentGoal.id || skippedGoals.has(g.id) ? sum : sum + (g.allocationPercent || 0)),
-      0
-    );
-    const otherGoalsSIP = allocatableGoals.reduce(
-      (sum, g) => (g.id === currentGoal.id || skippedGoals.has(g.id) ? sum : sum + (g.baseMonthlySIP || 0)),
-      0
-    );
-
-    let sip = 0;
-    if (pct > 0 && investableSurplus > 0) {
-      if (pct + otherGoalsPct === 100) {
-        sip = Math.max(0, investableSurplus - otherGoalsSIP);
-      } else {
-        sip = Math.round((pct / 100) * investableSurplus);
-      }
-    }
-
-    setGoalAllocation(currentGoal.id, {
-      allocationPercent: pct,
-      baseMonthlySIP: sip,
-    });
-    if (skippedGoals.has(currentGoal.id)) {
-      const nextSkipped = new Set(skippedGoals);
-      nextSkipped.delete(currentGoal.id);
-      setSkippedGoals(nextSkipped);
-    }
-  };
-
-  const handlePreset = (delta) => {
-    if (!currentGoal) return;
-    const current = currentGoal.baseMonthlySIP || 0;
-    handleSIPChange(Math.max(0, current + delta));
-  };
-
   const handleFillRemaining = () => {
     if (!currentGoal) return;
-    if ((currentGoal.allocationMode || 'fixed') === 'percentage') {
-      const otherGoalsPct = allocatableGoals.reduce(
-        (sum, g) => (g.id === currentGoal.id || skippedGoals.has(g.id) ? sum : sum + (g.allocationPercent || 0)),
-        0
-      );
-      const remainingPct = Math.max(0, 100 - otherGoalsPct);
-      const otherGoalsSIP = allocatableGoals.reduce(
-        (sum, g) => (g.id === currentGoal.id || skippedGoals.has(g.id) ? sum : sum + (g.baseMonthlySIP || 0)),
-        0
-      );
-      const remainingSIP = Math.max(0, investableSurplus - otherGoalsSIP);
-      setGoalAllocation(currentGoal.id, {
-        allocationPercent: remainingPct,
-        baseMonthlySIP: remainingSIP,
-      });
-    } else {
-      const current = currentGoal.baseMonthlySIP || 0;
-      const maxAvailable = current + Math.max(0, remainingSurplus);
-      handleSIPChange(maxAvailable);
-    }
-    if (skippedGoals.has(currentGoal.id)) {
-      const nextSkipped = new Set(skippedGoals);
-      nextSkipped.delete(currentGoal.id);
-      setSkippedGoals(nextSkipped);
-    }
+    const current = currentGoal.baseMonthlySIP || 0;
+    const maxAvailable = current + Math.max(0, remainingSurplus);
+    handleSIPChange(maxAvailable);
   };
 
   const handleCreateCustomGoal = () => {
@@ -244,13 +181,16 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
   // Projection math for active goal
   const currentInst = INSTRUMENTS[currentGoal?.instrumentId || 'savings'] || INSTRUMENTS.savings;
-  const currentMode = currentGoal?.allocationMode || 'fixed';
   const currentSIP = currentGoal?.baseMonthlySIP || 0;
-  const currentPercent = currentGoal?.allocationPercent ?? (investableSurplus > 0 ? Math.round((currentSIP / investableSurplus) * 100) : 0);
   const currentAmount = currentGoal?.currentAmount || 0;
   const targetAmount = currentGoal?.targetAmount || 1;
   const monthsAway = currentGoal?.targetMonthsRemaining || (currentGoal?.recurrenceIntervalMonths || 12);
-  const targetAge = currentGoal?.targetAge || (simulation.currentAge + Math.ceil(monthsAway / 12));
+
+  // Slider max: allow allocating up to remaining surplus + current SIP (or investableSurplus)
+  const sliderMax = Math.max(
+    5000,
+    Math.ceil((currentSIP + Math.max(0, remainingSurplus)) / 500) * 500
+  );
 
   // Bank Cash & Lump-Sum Bounds
   const availableBankCash = Math.max(0, character?.liquidCash || 0);
@@ -259,7 +199,6 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
     ? availableBankCash
     : Math.min(availableBankCash, Math.max(0, targetAmount - currentAmount));
 
-  // Reset transient feedback when active goal changes
   useEffect(() => {
     setTransferSuccessMsg('');
     if (currentGoal) {
@@ -275,12 +214,12 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
     if (amt <= 0) return;
     const ok = transferLumpSumToGoal(currentGoal.id, amt);
     if (ok) {
-      setTransferSuccessMsg(`Successfully seeded +${formatINR(amt)} from Bank Cash!`);
+      setTransferSuccessMsg(`Seeded +${formatINR(amt)} from Bank Cash`);
       setTimeout(() => setTransferSuccessMsg(''), 3500);
     }
   };
 
-  // Recommended monthly SIP to achieve target by deadline based on compounding math
+  // Recommended monthly SIP
   const recommendedSIP = useMemo(() => {
     if (!currentGoal) return 0;
     const r = (currentInst?.annualRate || 0.04) / 12;
@@ -297,10 +236,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
   }, [currentGoal, currentInst, monthsAway, currentAmount, targetAmount]);
 
   const feasibility = evaluateGoalFeasibility(currentGoal, currentSIP, currentInst.id);
-
   const hasHistory = Boolean(currentGoal?.history && currentGoal.history.length > 1);
 
-  // Multi-curve dataset: Invested Principal vs Compounded Fund Value vs Target
   const multiChartData = useMemo(() => {
     if (!currentGoal) return [];
 
@@ -325,7 +262,6 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
       }));
     }
 
-    // Default: Forward Compounding Projection
     const data = [];
     const totalMonths = Math.max(1, monthsAway);
     const steps = timeHorizon === 'yearly' ? Math.max(1, Math.ceil(totalMonths / 12)) : Math.min(24, Math.max(6, totalMonths));
@@ -371,100 +307,94 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
       ? '#D97706'
       : '#DC2626';
 
+  const selectedInstMeta = INSTRUMENT_OPTIONS.find((i) => i.id === (currentGoal?.instrumentId || 'savings')) || INSTRUMENT_OPTIONS[0];
+  const progressPct = Math.min(100, Math.round((currentAmount / targetAmount) * 100));
+
   return (
-    <div className={`min-h-screen bg-mesh-light text-slate-900 flex flex-col font-sans overflow-x-hidden ${isModal ? 'p-1 min-h-0' : ''}`}>
-      
-      {/* ─── Persistent Top Bar ─── */}
-      <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-slate-900 z-40 p-2 sm:p-3 shadow-sm">
-        <div className="max-w-2xl mx-auto space-y-2">
-          
-          {/* Top Row: Back to dashboard / Context (midgame only) */}
+    <div
+      className={`min-h-screen bg-mesh-light text-[#1B1A2B] flex flex-col font-body overflow-x-hidden ${
+        isModal ? 'p-1 min-h-0' : ''
+      }`}
+    >
+      {/* ─── Syluneo Paper Top Bar ─── */}
+      <header className="sticky top-0 bg-[#FFFDF6]/95 backdrop-blur-md border-b-[3px] border-[#1B1A2B] z-40 px-4 py-3">
+        <div className="max-w-xl mx-auto space-y-3">
           {(isMidGame || isModal) && (
-            <div className="flex justify-between items-center pb-1 border-b border-slate-200">
+            <div className="flex justify-between items-center">
               <button
                 type="button"
                 onClick={() => {
                   if (isModal && onClose) onClose();
                   else navigateTo('main_game');
                 }}
-                className="text-xs font-bold font-mono text-blue-600 hover:text-blue-800 flex items-center gap-1 transition-colors"
+                className="text-xs font-bold text-[#1B1A2B] hover:opacity-75 flex items-center gap-1.5 transition-opacity"
               >
                 <span>←</span>
                 <span>Back to Dashboard</span>
               </button>
-              <span className="text-[10px] font-mono font-bold bg-slate-100 border border-slate-300 px-2 py-0.5">
+              <span className="text-[11px] font-mono text-[#1B1A2B] bg-[#EFEBE0] border-2 border-[#1B1A2B] px-2.5 py-0.5 rounded-full font-semibold">
                 Age {simulation.currentAge} · Month {simulation.currentMonthIndex}
               </span>
             </div>
           )}
 
-          {/* Minimal 3-Column Surplus Stats */}
-          <div className="grid grid-cols-3 gap-2 text-center items-center">
-            <div className="text-left">
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
-                Monthly Surplus
-              </span>
-              <span className="text-base sm:text-xl font-mono font-black text-slate-900 truncate block">
+          {/* 3-Column Surplus Summary */}
+          <div className="grid grid-cols-3 gap-3 items-end">
+            <div>
+              <span className="text-[11px] font-bold text-[#5B5870] block">Monthly Surplus</span>
+              <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-[#1B1A2B]">
                 {formatINR(investableSurplus)}
               </span>
             </div>
-            <div>
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
-                Allocated
-              </span>
-              <span className={`text-base sm:text-xl font-mono font-black truncate block ${isOverAllocated ? 'text-rose-600' : 'text-slate-900'}`}>
+            <div className="text-center">
+              <span className="text-[11px] font-bold text-[#5B5870] block">Allocated</span>
+              <span
+                className={`text-base sm:text-lg font-mono font-extrabold tabular-nums ${
+                  isOverAllocated ? 'text-rose-600' : 'text-[#1B1A2B]'
+                }`}
+              >
                 {formatINR(totalAllocated)}
               </span>
             </div>
             <div className="text-right">
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
-                Remaining
-              </span>
-              <span className={`text-base sm:text-xl font-mono font-black truncate block ${
-                remainingSurplus > 0
-                  ? 'text-emerald-700'
-                  : isOverAllocated
-                  ? 'text-rose-600'
-                  : 'text-blue-700'
-              }`}>
+              <span className="text-[11px] font-bold text-[#5B5870] block">Remaining</span>
+              <span
+                className={`text-base sm:text-lg font-mono font-extrabold tabular-nums ${
+                  remainingSurplus > 0
+                    ? 'text-emerald-700'
+                    : isOverAllocated
+                    ? 'text-rose-600'
+                    : 'text-[#1B1A2B]'
+                }`}
+              >
                 {remainingSurplus < 0 ? `-${formatINR(Math.abs(remainingSurplus))}` : formatINR(remainingSurplus)}
               </span>
             </div>
           </div>
 
-          {/* Single Slim Allocation Progress Bar */}
+          {/* Slim Allocation Bar */}
           <div className="space-y-1">
-            <div
-              className={`w-full h-2.5 border-2 overflow-hidden relative transition-colors ${
-                isOverAllocated
-                  ? 'bg-rose-100 border-rose-600'
-                  : isBalanced
-                  ? 'bg-emerald-100 border-emerald-600'
-                  : 'bg-blue-100 border-slate-900'
-              }`}
-            >
+            <div className="w-full h-2.5 rounded-full bg-[#EFEBE0] border-2 border-[#1B1A2B] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   isOverAllocated
                     ? 'bg-rose-500'
                     : isBalanced
                     ? 'bg-emerald-500'
-                    : 'bg-blue-600'
+                    : 'bg-[#F6B23A]'
                 }`}
                 style={{ width: `${Math.min(100, (totalAllocated / (investableSurplus || 1)) * 100)}%` }}
               />
             </div>
-
-            {/* Compact 1-line Alert ONLY when strictly over-allocated */}
             {isOverAllocated && (
-              <div className="py-0.5 px-2 bg-rose-100 text-rose-800 text-[10px] font-mono font-bold text-center">
-                Over-allocated by +{formatINR(Math.abs(remainingSurplus))}/mo
-              </div>
+              <p className="text-[11px] font-bold text-rose-600 text-center">
+                Over-allocated by {formatINR(Math.abs(remainingSurplus))}/mo — reduce an allocation to continue
+              </p>
             )}
           </div>
 
-          {/* ─── Slidable Goal Chips Switcher Track ─── */}
-          <div className="flex items-center gap-1.5 overflow-x-auto py-1 no-scrollbar">
+          {/* Goal Switcher Pills (Syluneo Sticker Chips) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             {allocatableGoals.map((g, idx) => {
               const isSelected = idx === safeIndex;
               const isSkipped = skippedGoals.has(g.id);
@@ -485,27 +415,19 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                   key={g.id}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`px-2.5 py-1 text-xs font-mono font-bold border-2 transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 border-2 border-[#1B1A2B] ${
                     isSelected
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[2.5px_2.5px_0_#1B1A2B]'
                       : isSkipped
-                      ? 'bg-slate-100 text-slate-400 border-slate-300'
+                      ? 'bg-[#EFEBE0] text-[#5B5870]'
                       : hasSIP
-                      ? 'bg-emerald-50 text-emerald-950 border-emerald-600'
-                      : 'bg-white text-slate-700 border-slate-300 hover:border-slate-600'
+                      ? 'bg-emerald-100 text-emerald-950 shadow-[2px_2px_0_#1B1A2B]'
+                      : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
                   }`}
                 >
                   <span>{g.icon}</span>
-                  <span className="truncate max-w-[85px] sm:max-w-[120px]">{displayName}</span>
-                  <span className={`text-[10px] font-mono ${
-                    isSelected
-                      ? 'text-blue-200'
-                      : isSkipped
-                      ? 'text-slate-400'
-                      : hasSIP
-                      ? 'text-emerald-700 font-black'
-                      : 'text-slate-400'
-                  }`}>
+                  <span className="truncate max-w-[90px]">{displayName}</span>
+                  <span className="text-[11px] font-mono tabular-nums">
                     {isSkipped ? 'Skip' : hasSIP ? (sip >= 1000 ? `₹${(sip / 1000).toFixed(sip % 1000 === 0 ? 0 : 1)}k` : `₹${sip}`) : '₹0'}
                   </span>
                 </button>
@@ -515,514 +437,288 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
             <button
               type="button"
               onClick={() => setShowAddGoalModal(true)}
-              className="px-2 py-1 text-xs font-mono font-bold border-2 border-dashed border-slate-400 text-slate-600 hover:text-slate-900 hover:border-slate-900 shrink-0 ml-1 transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-bold border-2 border-dashed border-[#1B1A2B] text-[#1B1A2B] hover:bg-[#FFF6D6] shrink-0 transition-colors"
             >
               + Goal
             </button>
           </div>
-
         </div>
-      </div>
+      </header>
 
-      {/* ─── Insurance Protection Quick Bar (Compact 1-Liner, Month 0) ─── */}
-      {!isMidGame && (
-        <div className="max-w-2xl mx-auto w-full px-2.5 sm:px-4 pt-2">
-          <div className="card-neopop-sm p-2 sm:p-2.5 flex items-center justify-between gap-2 bg-blue-50/60">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-base sm:text-lg shrink-0">🛡️</span>
-              <span className="font-bold text-xs text-slate-900 block truncate">Health Insurance Cover</span>
+      {/* ─── Main Content Area ─── */}
+      <main className={`flex-1 max-w-xl mx-auto w-full px-4 py-4 space-y-4 ${isModal ? 'pb-4' : 'pb-24'}`}>
+        {/* Compact Health Insurance Pill (Month 0 only) */}
+        {!isMidGame && (
+          <div className="card-neopop-sm px-4 py-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="text-lg shrink-0">🛡️</span>
+              <div className="min-w-0">
+                <span className="text-xs font-extrabold text-[#1B1A2B] block truncate">Health Insurance Cover</span>
+                <span className="text-[11px] text-[#5B5870] block">Protects savings from medical shocks · ₹800/mo</span>
+              </div>
             </div>
             <button
               type="button"
               onClick={() => toggleInsurance('health')}
-              className={`px-2.5 py-1 text-xs font-mono font-bold border-2 border-slate-900 transition-colors btn-press-sm shrink-0 ${
+              className={`px-3.5 py-1.5 text-xs font-extrabold btn-press-sm transition-all shrink-0 ${
                 insurance.health.isPurchased
-                  ? 'bg-emerald-500 text-white'
-                  : 'bg-white text-slate-700 hover:bg-slate-100'
+                  ? 'bg-[#FFD84D] text-[#1B1A2B]'
+                  : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
               }`}
             >
-              {insurance.health.isPurchased ? '✓ ACTIVE (₹800/mo)' : '+ BUY (₹800/mo)'}
+              {insurance.health.isPurchased ? '✓ Active' : 'Enable'}
             </button>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* ─── Main Slidable Goal Card Carousel ─── */}
-      <div className={`flex-1 max-w-2xl mx-auto w-full p-2.5 sm:p-4 ${isModal ? 'pb-4' : 'pb-20 sm:pb-24'}`}>
         {allocatableGoals.length === 0 ? (
-          <div className="card-neopop p-6 text-center space-y-3 bg-white">
+          <div className="card-neopop p-8 text-center space-y-2">
             <div className="text-4xl">🎉</div>
-            <h3 className="font-display font-black text-xl text-slate-900">All Goals Achieved!</h3>
-            <p className="text-xs text-slate-600 font-mono">
-              All your life milestone goals have been successfully completed. 100% of your surplus cash flows directly into your bank cash reserves.
+            <h3 className="font-extrabold text-lg text-[#1B1A2B]">All Goals Achieved</h3>
+            <p className="text-xs text-[#5B5870] max-w-sm mx-auto">
+              All milestone goals are complete. Your surplus cash now flows directly into your bank reserves.
             </p>
           </div>
         ) : (
           <AnimatePresence mode="wait">
             <motion.div
               key={currentGoal.id}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.15}
-              onDragEnd={(_, { offset, velocity }) => {
-                const swipeThreshold = 50;
-                if ((offset.x > swipeThreshold || velocity.x > 300) && safeIndex > 0) {
-                  handlePrev();
-                } else if ((offset.x < -swipeThreshold || velocity.x < -300) && safeIndex < allocatableGoals.length - 1) {
-                  handleNext();
-                }
-              }}
-              className="card-neopop p-3 sm:p-5 space-y-3 sm:space-y-4 touch-pan-y bg-white"
+              className="card-neopop p-5 sm:p-6 space-y-5"
             >
-              {/* Minimal Card Header */}
-              <div className="flex items-start justify-between border-b-2 border-slate-900 pb-2.5 gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl sm:text-3xl shrink-0">{currentGoal.icon}</span>
-                    <h2 className="font-display text-lg sm:text-xl font-black text-slate-900 truncate">
-                      {currentGoal.name}
-                    </h2>
+              {/* Goal Header */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-2xl bg-[#EFEBE0] border-2 border-[#1B1A2B] flex items-center justify-center text-2xl shrink-0">
+                    {currentGoal.icon}
                   </div>
-                  <div className="flex items-center gap-1.5 mt-1">
-                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-slate-100 border border-slate-900 uppercase">
-                      {currentGoal.isMandatory ? 'CORE MANDATORY' : currentGoal.kind === 'recurring' ? 'ANNUAL CYCLE' : 'LIFE MILESTONE'}
+                  <div className="min-w-0">
+                    <h2 className="text-lg font-extrabold text-[#1B1A2B] truncate">{currentGoal.name}</h2>
+                    <span className="text-xs text-[#5B5870] font-medium">
+                      {currentGoal.isMandatory ? 'Core Mandatory' : currentGoal.kind === 'recurring' ? 'Annual Cycle' : 'Life Milestone'}
+                      {' · '}
+                      {currentGoal.targetAge ? `Age ${currentGoal.targetAge} (${monthsAway}m)` : `${monthsAway} mos`}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowHintModal(true)}
-                      className="text-[9px] font-mono font-bold px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-blue-900 border border-slate-900 flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
-                    >
-                      <span>💡</span>
-                      <span>Strategy Hint</span>
-                    </button>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
-                    Target
-                  </span>
-                  <span className="text-base sm:text-lg font-mono font-black text-slate-900">
+                  <span className="text-[11px] font-mono uppercase text-[#5B5870] block">Target</span>
+                  <span className="text-base font-mono font-extrabold tabular-nums text-[#1B1A2B]">
                     {formatINR(targetAmount)}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-600 block">
-                    {currentGoal.targetAge ? `By Age ${currentGoal.targetAge} (${monthsAway}m)` : `${monthsAway} mos`}
-                  </span>
                 </div>
               </div>
 
-              {/* ─── Corpus Accumulation Progress Bar ─── */}
-              <div className="space-y-1">
-                <div className="flex justify-between items-center text-[10px] font-mono">
-                  <span className="text-slate-600">
-                    Accumulated: <strong className="text-slate-900 font-black">{formatINR(currentAmount)}</strong>
-                  </span>
-                  <span className="text-slate-700 font-bold">
-                    {Math.min(100, Math.round((currentAmount / targetAmount) * 100))}% of {formatINR(targetAmount)}
-                  </span>
+              {/* Corpus Progress */}
+              {currentAmount > 0 && (
+                <div className="space-y-1.5">
+                  <div className="flex justify-between text-[11px] text-[#5B5870] font-mono font-semibold">
+                    <span>Saved: {formatINR(currentAmount)}</span>
+                    <span>{progressPct}%</span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-[#EFEBE0] border border-[#1B1A2B] overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-500 transition-all duration-300"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full h-2 bg-slate-100 border border-slate-900 overflow-hidden">
-                  <div
-                    className="h-full bg-emerald-500 transition-all duration-300"
-                    style={{ width: `${Math.min(100, Math.round((currentAmount / targetAmount) * 100))}%` }}
-                  />
-                </div>
-              </div>
+              )}
 
-              {/* Monthly Allocation Input with Steppers & Dual Mode */}
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 block">
-                    Monthly Allocation
-                  </label>
-
+              {/* ─── Single Streamlined Monthly Allocation Control ─── */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label className="text-xs font-extrabold text-[#1B1A2B]">Monthly SIP</label>
                   <div className="flex items-center gap-2">
+                    {recommendedSIP > 0 && recommendedSIP !== currentSIP && (
+                      <button
+                        type="button"
+                        onClick={() => handleSIPChange(recommendedSIP)}
+                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFD84D] text-[#1B1A2B] border-2 border-[#1B1A2B] shadow-[2px_2px_0_#1B1A2B] hover:brightness-95 transition-all"
+                      >
+                        Recommended: {formatINR(recommendedSIP)}
+                      </button>
+                    )}
+                    {remainingSurplus > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleFillRemaining}
+                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 border-2 border-[#1B1A2B] shadow-[2px_2px_0_#1B1A2B] hover:bg-emerald-200 transition-all"
+                      >
+                        Fill {formatINR(remainingSurplus)}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={handleSkip}
-                      className="text-[10px] font-mono font-bold text-slate-500 hover:text-slate-900 underline uppercase"
+                      className="text-[11px] font-bold text-[#5B5870] hover:text-[#1B1A2B] underline transition-colors"
                     >
                       Skip
                     </button>
-
-                    {/* Dual Mode Pill Toggle */}
-                    <div className="inline-flex bg-slate-100 border-2 border-slate-900 p-0.5">
-                      <button
-                        type="button"
-                        onClick={() => handleModeChange('fixed')}
-                        className={`px-2 py-0.5 text-[10px] font-mono font-bold transition-all ${
-                          currentMode === 'fixed'
-                            ? 'bg-slate-900 text-white shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        ₹ Amount
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleModeChange('percentage')}
-                        className={`px-2 py-0.5 text-[10px] font-mono font-bold transition-all ${
-                          currentMode === 'percentage'
-                            ? 'bg-slate-900 text-white shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        % Percentage
-                      </button>
-                    </div>
                   </div>
                 </div>
 
-                {currentMode === 'fixed' ? (
-                  /* ── Clean Fixed Rupee Mode with Steppers ── */
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handlePreset(-1000)}
-                        className="w-10 h-10 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 font-mono text-lg font-black btn-press-sm flex items-center justify-center shrink-0 cursor-pointer"
-                        title="Decrease by ₹1,000"
-                      >
-                        −
-                      </button>
-                      <div className="relative flex-1">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-lg font-black pointer-events-none">
-                          ₹
-                        </span>
-                        <input
-                          type="number"
-                          step="500"
-                          min="0"
-                          value={currentSIP || ''}
-                          onChange={(e) => handleSIPChange(e.target.value)}
-                          placeholder="0"
-                          className="w-full bg-white border-2 border-slate-900 py-2 pl-8 pr-3 font-mono font-black text-slate-900 text-lg sm:text-xl outline-none focus:ring-2 focus:ring-blue-600 text-center"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handlePreset(1000)}
-                        className="w-10 h-10 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 font-mono text-lg font-black btn-press-sm flex items-center justify-center shrink-0 cursor-pointer"
-                        title="Increase by ₹1,000"
-                      >
-                        +
-                      </button>
-                    </div>
+                {/* Single Clean Rupee Input */}
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#5B5870] font-mono text-lg font-bold pointer-events-none">
+                    ₹
+                  </span>
+                  <input
+                    type="number"
+                    step="500"
+                    min="0"
+                    value={currentSIP || ''}
+                    onChange={(e) => handleSIPChange(e.target.value)}
+                    placeholder="0"
+                    className="w-full bg-[#EFEBE0]/60 focus:bg-[#FFFDF6] border-[2.5px] border-[#1B1A2B] rounded-2xl py-3 pl-9 pr-16 font-mono font-extrabold text-[#1B1A2B] text-xl tabular-nums outline-none transition-all"
+                  />
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#5B5870] font-semibold pointer-events-none">
+                    / month
+                  </span>
+                </div>
 
-                    {/* Fast Presets Row */}
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <span className="text-[10px] font-mono text-slate-500 mr-0.5">Quick:</span>
-                      {[1000, 2000, 5000].map((amt) => (
-                        <button
-                          key={amt}
-                          type="button"
-                          onClick={() => handlePreset(amt)}
-                          className="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 font-mono text-xs font-bold btn-press-sm transition-colors text-slate-900 cursor-pointer"
-                        >
-                          +₹{amt.toLocaleString('en-IN')}
-                        </button>
-                      ))}
-                      {remainingSurplus > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleFillRemaining}
-                          className="py-1 px-2.5 bg-emerald-100 hover:bg-emerald-200 border-2 border-slate-900 font-mono text-xs font-bold text-emerald-950 btn-press-sm transition-colors cursor-pointer"
-                        >
-                          Fill Leftover {formatINR(remainingSurplus)}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  /* ── Percentage Mode ── */
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <div className="relative w-28 shrink-0">
-                        <input
-                          type="number"
-                          min="0"
-                          max="100"
-                          step="1"
-                          value={currentPercent || ''}
-                          onChange={(e) => handlePercentChange(e.target.value)}
-                          placeholder="0"
-                          className="w-full bg-white border-2 border-slate-900 py-1.5 pl-3 pr-7 font-mono font-black text-slate-900 text-lg outline-none focus:ring-2 focus:ring-blue-600"
-                        />
-                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-base font-black">
-                          %
-                        </span>
-                      </div>
-
-                      {/* Calculated ₹ Live Feedback Box */}
-                      <div className="flex-1 bg-slate-100 px-3 py-1.5 border-2 border-slate-900 flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase text-slate-600">Calculated SIP:</span>
-                        <span className="font-mono font-black text-base text-emerald-700">
-                          {formatINR(currentSIP)}/mo
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Percentage Slider */}
-                    <div className="space-y-0.5">
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        step="1"
-                        value={currentPercent || 0}
-                        onChange={(e) => handlePercentChange(e.target.value)}
-                        className="w-full accent-blue-600 h-2 bg-slate-200 border border-slate-900 cursor-pointer"
-                      />
-                      <div className="flex justify-between text-[9px] font-mono text-slate-500 px-0.5">
-                        <span>0%</span>
-                        <span>25%</span>
-                        <span>50%</span>
-                        <span>75%</span>
-                        <span>100%</span>
-                      </div>
-                    </div>
-
-                    {/* Quick % Presets */}
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {[5, 10, 20, 25, 50].map((pct) => (
-                        <button
-                          key={pct}
-                          type="button"
-                          onClick={() => handlePercentChange(pct)}
-                          className={`py-1 px-2.5 border-2 border-slate-900 font-mono text-xs font-bold btn-press-sm transition-colors text-center ${
-                            currentPercent === pct
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-slate-100 hover:bg-slate-200 text-slate-900'
-                          }`}
-                        >
-                          {pct}%
-                        </button>
-                      ))}
-                      {remainingSurplus > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleFillRemaining}
-                          className="py-1 px-2.5 bg-emerald-100 hover:bg-emerald-200 border-2 border-slate-900 font-mono text-xs font-bold text-emerald-950 btn-press-sm transition-colors"
-                        >
-                          Fill Remaining %
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                )}
+                {/* Single Smooth Slider */}
+                <input
+                  type="range"
+                  min="0"
+                  max={sliderMax}
+                  step="500"
+                  value={Math.min(currentSIP, sliderMax)}
+                  onChange={(e) => handleSIPChange(e.target.value)}
+                  className="w-full accent-[#1B1A2B] h-2 bg-[#EFEBE0] rounded-full cursor-pointer"
+                />
               </div>
 
-              {/* ─── Compact 4-Pill Instrument Selector ─── */}
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
-                  Investment Instrument
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  {[
-                    { id: 'savings', label: 'Liquid Savings', rate: '4%' },
-                    { id: 'fd', label: 'Fixed Deposit', rate: '7%' },
-                    { id: 'gold', label: 'Gold / SGB', rate: '8.5%' },
-                    { id: 'equity', label: '★ Mutual Funds', rate: '12%' },
-                  ].map((inst) => {
+              {/* ─── Clean 4-Pill Instrument Selector ─── */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-[#1B1A2B]">Where to Invest</span>
+                  <span className="text-[11px] text-[#5B5870] font-medium">{selectedInstMeta.note}</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {INSTRUMENT_OPTIONS.map((inst) => {
                     const isSelected = (currentGoal.instrumentId || 'savings') === inst.id;
                     return (
                       <button
                         key={inst.id}
                         type="button"
                         onClick={() => setGoalAllocation(currentGoal.id, { instrumentId: inst.id })}
-                        className={`py-1.5 px-2 border-2 text-center transition-all flex flex-col items-center justify-center rounded-sm cursor-pointer ${
+                        className={`py-2.5 px-2.5 rounded-2xl border-2 border-[#1B1A2B] text-center transition-all flex flex-col items-center justify-center ${
                           isSelected
-                            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                            : 'bg-white text-slate-800 border-slate-900 hover:bg-slate-100'
+                            ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B]'
+                            : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
                         }`}
                       >
                         <span className="font-bold text-xs truncate max-w-full">{inst.label}</span>
-                        <span className={`text-[10px] font-mono font-black ${isSelected ? 'text-emerald-300' : 'text-emerald-700'}`}>
+                        <span className="text-[11px] font-mono font-extrabold mt-0.5 text-emerald-800">
                           {inst.rate} p.a.
                         </span>
                       </button>
                     );
                   })}
                 </div>
-
-                {/* ─── Instrument Risk Profile Card ─── */}
-                <div className="p-2 bg-slate-50 border-2 border-slate-900 text-xs font-mono">
-                  {currentGoal.instrumentId === 'savings' && (
-                    <div className="flex items-center gap-1.5 text-emerald-900 font-bold text-[11px]">
-                      <span>🛡️</span>
-                      <span>LIQUID SAVINGS · ZERO VOLATILITY</span>
-                    </div>
-                  )}
-                  {currentGoal.instrumentId === 'fd' && (
-                    <div className="flex items-center gap-1.5 text-blue-900 font-bold text-[11px]">
-                      <span>🔒</span>
-                      <span>FIXED DEPOSIT · GUARANTEED COMPOUNDING</span>
-                    </div>
-                  )}
-                  {currentGoal.instrumentId === 'gold' && (
-                    <div className="flex items-center gap-1.5 text-amber-900 font-bold text-[11px]">
-                      <span>🟡</span>
-                      <span>GOLD / SGB · INFLATION HEDGE</span>
-                    </div>
-                  )}
-                  {currentGoal.instrumentId === 'equity' && (
-                    <div className="flex items-center gap-1.5 text-purple-900 font-bold text-[11px]">
-                      <span>★</span>
-                      <span>EQUITY MUTUAL FUNDS · WEALTH COMPOUNDER</span>
-                    </div>
-                  )}
-                </div>
               </div>
 
-              {/* ─── Clear & Concise Status Pill ─── */}
-              <div className="flex items-center justify-between text-xs py-0.5">
-                <span className="text-[10px] font-mono font-bold uppercase text-slate-500">Status:</span>
-                <div
-                  className={`px-2.5 py-0.5 border-2 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 ${
-                    currentSIP === 0
-                      ? 'bg-slate-100 border-slate-400 text-slate-700'
-                      : feasibility.status === 'on_track'
-                      ? 'bg-emerald-50 border-emerald-600 text-emerald-900'
-                      : feasibility.status === 'borderline'
-                      ? 'bg-amber-50 border-amber-600 text-amber-900'
-                      : 'bg-rose-50 border-rose-600 text-rose-900'
-                  }`}
-                >
-                  {currentSIP === 0 ? (
-                    <span>⚪ Unallocated (₹0/mo)</span>
-                  ) : feasibility.status === 'on_track' ? (
-                    <span>🟢 On Track (Projected {formatINR(feasibility.projectedAmount)})</span>
-                  ) : feasibility.status === 'borderline' ? (
-                    <span>🟡 Borderline (Short by {formatINR(feasibility.shortfall)})</span>
-                  ) : (
-                    <span>🔴 Underfunded (Short by {formatINR(feasibility.shortfall)})</span>
-                  )}
-                </div>
+              {/* ─── Status Line ─── */}
+              <div
+                className={`px-3.5 py-2.5 rounded-xl border-2 border-[#1B1A2B] text-xs font-bold flex items-center justify-between ${
+                  currentSIP === 0
+                    ? 'bg-[#EFEBE0] text-[#5B5870]'
+                    : feasibility.status === 'on_track'
+                    ? 'bg-emerald-100 text-emerald-950'
+                    : feasibility.status === 'borderline'
+                    ? 'bg-[#FFD84D] text-[#1B1A2B]'
+                    : 'bg-rose-100 text-rose-950'
+                }`}
+              >
+                <span>
+                  {currentSIP === 0
+                    ? 'Unallocated (₹0/mo)'
+                    : feasibility.status === 'on_track'
+                    ? `On track · Projected ${formatINR(feasibility.projectedAmount)}`
+                    : feasibility.status === 'borderline'
+                    ? `Borderline · Short by ${formatINR(feasibility.shortfall)}`
+                    : `Underfunded · Short by ${formatINR(feasibility.shortfall)}`}
+                </span>
+                {currentSIP > 0 && (
+                  <span className="font-mono text-[11px]">
+                    +{gainPercentage}% growth
+                  </span>
+                )}
               </div>
 
-              {/* ─── Collapsible Multi-Curve Growth Engine ─── */}
-              <div className="space-y-2 pt-1 border-t border-slate-200">
+              {/* ─── Collapsible Growth Chart (Collapsed by Default) ─── */}
+              <div className="pt-1 border-t-2 border-dashed border-[#EFEBE0]">
                 <button
                   type="button"
                   onClick={() => setIsChartOpen((prev) => !prev)}
-                  className="w-full py-2 px-3 bg-slate-50 hover:bg-slate-100 border-2 border-slate-900 font-mono text-xs font-bold flex items-center justify-between btn-press-sm text-slate-800 transition-colors cursor-pointer"
+                  className="w-full py-2 text-xs font-bold text-[#5B5870] hover:text-[#1B1A2B] flex items-center justify-between transition-colors"
                 >
-                  <span className="flex items-center gap-1.5">
-                    <span>📈</span>
-                    <span>{isChartOpen ? 'Hide Multi-Curve Growth Chart' : 'View Multi-Curve Growth Chart'}</span>
-                  </span>
-                  <span className="text-slate-500">{isChartOpen ? '▴' : '▾'}</span>
+                  <span>{isChartOpen ? 'Hide Growth Projection' : 'View Growth Projection'}</span>
+                  <span>{isChartOpen ? '▴' : '▾'}</span>
                 </button>
 
                 {isChartOpen && (
-                  <div className="bg-slate-50 border-2 border-slate-900 p-3 space-y-2.5">
-                    {/* Header Controls */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-1 border-b border-slate-200">
-                      <div>
-                        <h4 className="font-display font-black text-xs sm:text-sm text-slate-900">
-                          Invested Principal vs. Compounded Fund Value
-                        </h4>
+                  <div className="pt-3 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[11px] text-slate-500 font-mono">
+                        Projected: <strong className="text-slate-900">{formatINR(projectedFinalFV)}</strong> (Gain +{formatINR(projectedWealthGain)})
                       </div>
-
-                      <div className="flex items-center gap-1.5 self-start sm:self-auto">
+                      <div className="inline-flex bg-slate-100 rounded-lg p-0.5 text-[10px] font-medium">
                         {hasHistory && (
-                          <div className="inline-flex bg-slate-200 border border-slate-900 p-0.5 font-mono text-[9px] font-bold">
-                            <button
-                              type="button"
-                              onClick={() => setChartView('projection')}
-                              className={`px-2 py-0.5 transition-colors ${
-                                chartView === 'projection' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:text-slate-900'
-                              }`}
-                            >
-                              Projection
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setChartView('history')}
-                              className={`px-2 py-0.5 transition-colors ${
-                                chartView === 'history' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:text-slate-900'
-                              }`}
-                            >
-                              History
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setChartView(chartView === 'projection' ? 'history' : 'projection')}
+                            className="px-2 py-0.5 rounded-md text-slate-600 hover:text-slate-900"
+                          >
+                            {chartView === 'projection' ? 'History' : 'Projection'}
+                          </button>
                         )}
-
-                        <div className="inline-flex bg-slate-200 border border-slate-900 p-0.5 font-mono text-[9px] font-bold">
-                          <button
-                            type="button"
-                            onClick={() => setTimeHorizon('monthly')}
-                            className={`px-2 py-0.5 transition-colors ${
-                              timeHorizon === 'monthly' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:text-slate-900'
-                            }`}
-                          >
-                            ● Monthly
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setTimeHorizon('yearly')}
-                            className={`px-2 py-0.5 transition-colors ${
-                              timeHorizon === 'yearly' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:text-slate-900'
-                            }`}
-                          >
-                            ○ Yearly
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setTimeHorizon('monthly')}
+                          className={`px-2 py-0.5 rounded-md transition-colors ${
+                            timeHorizon === 'monthly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                          }`}
+                        >
+                          Monthly
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTimeHorizon('yearly')}
+                          className={`px-2 py-0.5 rounded-md transition-colors ${
+                            timeHorizon === 'yearly' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'
+                          }`}
+                        >
+                          Yearly
+                        </button>
                       </div>
                     </div>
 
-                    {/* 4 Multi-Metric Summary Cards */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center font-mono">
-                      <div className="bg-white border border-slate-300 p-1.5">
-                        <span className="text-[8px] uppercase text-slate-500 block">Invested Principal</span>
-                        <span className="font-bold text-xs text-slate-800">{formatINR(projectedFinalPrincipal)}</span>
-                      </div>
-                      <div className="bg-white border border-slate-300 p-1.5">
-                        <span className="text-[8px] uppercase text-slate-500 block">Projected Corpus</span>
-                        <span className="font-bold text-xs text-blue-900">{formatINR(projectedFinalFV)}</span>
-                      </div>
-                      <div className="bg-white border border-slate-300 p-1.5">
-                        <span className="text-[8px] uppercase text-slate-500 block">Net Growth</span>
-                        <span className={`font-black text-xs ${projectedWealthGain > 0 ? 'text-emerald-700' : 'text-slate-700'}`}>
-                          +{formatINR(projectedWealthGain)} ({gainPercentage}%)
-                        </span>
-                      </div>
-                      <div className="bg-white border border-slate-300 p-1.5">
-                        <span className="text-[8px] uppercase text-slate-500 block">Target Corpus</span>
-                        <span className="font-bold text-xs text-slate-900">{formatINR(targetAmount)}</span>
-                      </div>
-                    </div>
-
-                    {/* Multi-Area / Multi-Curve Chart */}
-                    <div className="h-40 sm:h-48 w-full pt-1 min-w-0 overflow-hidden bg-white border border-slate-300 p-1.5">
+                    <div className="h-44 w-full min-w-0 overflow-hidden bg-slate-50/60 rounded-xl border border-slate-200/70 p-2">
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={multiChartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                           <defs>
                             <linearGradient id="fundValueGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor={chartColor} stopOpacity={0.35} />
+                              <stop offset="5%" stopColor={chartColor} stopOpacity={0.28} />
                               <stop offset="95%" stopColor={chartColor} stopOpacity={0.0} />
                             </linearGradient>
                             <linearGradient id="principalGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#64748B" stopOpacity={0.25} />
-                              <stop offset="95%" stopColor="#64748B" stopOpacity={0.0} />
+                              <stop offset="5%" stopColor="#94A3B8" stopOpacity={0.2} />
+                              <stop offset="95%" stopColor="#94A3B8" stopOpacity={0.0} />
                             </linearGradient>
                           </defs>
-                          <XAxis
-                            dataKey="label"
-                            stroke="#475569"
-                            fontSize={9}
-                            fontFamily="JetBrains Mono"
-                            tickLine={false}
-                          />
+                          <XAxis dataKey="label" stroke="#64748B" fontSize={10} fontFamily="JetBrains Mono" tickLine={false} axisLine={false} />
                           <YAxis
-                            stroke="#475569"
-                            fontSize={9}
+                            stroke="#64748B"
+                            fontSize={10}
                             fontFamily="JetBrains Mono"
                             tickLine={false}
+                            axisLine={false}
                             tickFormatter={(val) =>
                               val >= 10000000
                                 ? `₹${(val / 10000000).toFixed(1)}Cr`
@@ -1034,35 +730,22 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                           <Tooltip
                             formatter={(val, name) => [formatINR(val), name]}
                             contentStyle={{
-                              backgroundColor: '#0f172a',
-                              borderColor: '#0f172a',
+                              backgroundColor: '#0F172A',
+                              border: 'none',
+                              borderRadius: '10px',
                               color: '#fff',
                               fontSize: '11px',
-                              fontFamily: 'monospace',
-                              borderRadius: '2px',
-                            }}
-                          />
-                          <Legend
-                            wrapperStyle={{ fontSize: '10px', fontFamily: 'monospace', paddingTop: '4px' }}
-                          />
-                          <ReferenceLine
-                            y={targetAmount}
-                            stroke="#0F172A"
-                            strokeDasharray="4 4"
-                            label={{
-                              value: `Target ${formatINR(targetAmount)}`,
-                              fill: '#0F172A',
-                              fontSize: 8,
                               fontFamily: 'JetBrains Mono',
-                              position: 'top',
                             }}
                           />
+                          <Legend wrapperStyle={{ fontSize: '10px', paddingTop: '4px' }} />
+                          <ReferenceLine y={targetAmount} stroke="#475569" strokeDasharray="4 4" />
                           <Area
                             type="monotone"
                             dataKey="investedPrincipal"
-                            name="Invested Principal"
-                            stroke="#64748B"
-                            strokeWidth={2}
+                            name="Principal"
+                            stroke="#94A3B8"
+                            strokeWidth={1.5}
                             strokeDasharray="3 3"
                             fillOpacity={1}
                             fill="url(#principalGrad)"
@@ -1070,9 +753,9 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                           <Area
                             type="monotone"
                             dataKey="fundValue"
-                            name="Compounded Fund Value"
+                            name="Projected Value"
                             stroke={chartColor}
-                            strokeWidth={2.5}
+                            strokeWidth={2}
                             fillOpacity={1}
                             fill="url(#fundValueGrad)"
                           />
@@ -1083,195 +766,115 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                 )}
               </div>
 
-              {/* ─── Collapsible Mid-Game Lump-Sum Bank Cash Seeding (Below Growth Chart) ─── */}
-              <div className="space-y-1.5 pt-1 border-t border-slate-200">
-                <button
-                  type="button"
-                  onClick={() => setIsSeedOpen((prev) => !prev)}
-                  className="w-full py-2 px-3 bg-emerald-50/80 hover:bg-emerald-100 border-2 border-slate-900 font-mono text-xs font-bold flex items-center justify-between btn-press-sm text-slate-800 transition-colors cursor-pointer"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <span>⚡</span>
-                    <span>{isSeedOpen ? 'Hide Bank Cash Seeding' : 'Seed Capital from Bank Cash'}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 bg-white border border-slate-900 text-emerald-800 font-black">
-                      Bank: {formatINR(availableBankCash)}
-                    </span>
-                  </span>
-                  <span className="text-slate-500">{isSeedOpen ? '▴' : '▾'}</span>
-                </button>
-
-                {isSeedOpen && (
-                  <div className="p-2.5 sm:p-3 bg-emerald-50/70 border-2 border-slate-900 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="font-display font-black text-xs text-slate-900 block truncate">
-                          Deposit Bank Reserves into Goal Corpus
-                        </span>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span className="text-[9px] font-mono font-bold uppercase text-slate-500 block">Bank Cash</span>
-                        <span className="text-xs sm:text-sm font-mono font-black text-emerald-800">
-                          {formatINR(availableBankCash)}
-                        </span>
-                      </div>
-                    </div>
-
-                    {transferSuccessMsg && (
-                      <div className="py-1 px-2.5 bg-emerald-100 border border-emerald-700 text-emerald-950 text-[11px] font-mono font-bold animate-fadeIn">
-                        ✓ {transferSuccessMsg}
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setSeedAmount(Math.max(1000, seedAmount - 5000))}
-                        className="w-8 h-8 bg-white hover:bg-slate-100 border-2 border-slate-900 font-mono font-bold text-sm btn-press-sm shrink-0"
-                      >
-                        −
-                      </button>
-                      <div className="relative flex-1">
-                        <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-xs font-black">
-                          ₹
-                        </span>
-                        <input
-                          type="number"
-                          step="1000"
-                          min="0"
-                          max={maxLumpSum}
-                          value={seedAmount || ''}
-                          onChange={(e) => setSeedAmount(Math.max(0, Math.min(maxLumpSum, Number(e.target.value) || 0)))}
-                          className="w-full bg-white border-2 border-slate-900 py-1 pl-6 pr-2 font-mono font-black text-slate-900 text-xs sm:text-sm outline-none text-center"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSeedAmount(Math.min(maxLumpSum, seedAmount + 5000))}
-                        className="w-8 h-8 bg-white hover:bg-slate-100 border-2 border-slate-900 font-mono font-bold text-sm btn-press-sm shrink-0"
-                      >
-                        +
-                      </button>
-                      <button
-                        type="button"
-                        disabled={maxLumpSum <= 0 || seedAmount <= 0}
-                        onClick={handleExecuteTransfer}
-                        className={`py-1.5 px-3 font-mono font-black text-xs uppercase border-2 border-slate-900 btn-press-sm transition-all shrink-0 ${
-                          maxLumpSum > 0 && seedAmount > 0
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-hard-sm'
-                            : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        }`}
-                      >
-                        Transfer
-                      </button>
-                    </div>
-
-                    {/* Quick Presets */}
-                    <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
-                      {[5000, 10000, 25000, 50000].map((preset) => (
-                        <button
-                          key={preset}
-                          type="button"
-                          disabled={preset > maxLumpSum}
-                          onClick={() => setSeedAmount(preset)}
-                          className="px-1.5 py-0.5 bg-white hover:bg-slate-100 border border-slate-900 font-bold disabled:opacity-40 disabled:cursor-not-allowed"
-                        >
-                          +{formatINR(preset)}
-                        </button>
-                      ))}
-                      {maxLumpSum > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => setSeedAmount(maxLumpSum)}
-                          className="px-1.5 py-0.5 bg-purple-100 hover:bg-purple-200 border border-purple-900 text-purple-900 font-bold ml-auto"
-                        >
-                          Max ({formatINR(maxLumpSum)})
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Fixed Mode: Waterfall Redirection Target */}
-              {currentMode === 'fixed' && (
-                <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-slate-100">
-                  <span className="text-[10px] font-mono font-bold text-slate-600 truncate">
-                    ↪️ On Completion Redirect To:
-                  </span>
-                  <select
-                    value={currentGoal.redirectGoalId || 'none'}
-                    onChange={(e) =>
-                      setGoalAllocation(currentGoal.id, {
-                        redirectGoalId: e.target.value === 'none' ? null : e.target.value,
-                      })
-                    }
-                    className="bg-white border-2 border-slate-900 text-slate-900 text-[11px] font-mono px-2 py-1 outline-none font-bold shrink-0 max-w-[200px] truncate"
+              {/* ─── Mid-Game Lump-Sum Bank Cash Seeding (Mid-game only) ─── */}
+              {isMidGame && (
+                <div className="pt-1 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setIsSeedOpen((prev) => !prev)}
+                    className="w-full py-2 text-xs font-medium text-emerald-700 hover:text-emerald-900 flex items-center justify-between transition-colors"
                   >
-                    <option value="none">-- None (Bank Cash) --</option>
-                    {allocatableGoals
-                      .filter((og) => og.id !== currentGoal.id)
-                      .map((og) => (
-                        <option key={og.id} value={og.id}>
-                          {og.icon} {og.name}
-                        </option>
-                      ))}
-                  </select>
+                    <span>Seed from Bank Cash ({formatINR(availableBankCash)} available)</span>
+                    <span>{isSeedOpen ? '▴' : '▾'}</span>
+                  </button>
+
+                  {isSeedOpen && (
+                    <div className="pt-2 space-y-2">
+                      {transferSuccessMsg && (
+                        <div className="py-1.5 px-3 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium">
+                          ✓ {transferSuccessMsg}
+                        </div>
+                      )}
+                      <div className="flex items-center gap-2">
+                        <div className="relative flex-1">
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-xs">₹</span>
+                          <input
+                            type="number"
+                            step="1000"
+                            min="0"
+                            max={maxLumpSum}
+                            value={seedAmount || ''}
+                            onChange={(e) => setSeedAmount(Math.max(0, Math.min(maxLumpSum, Number(e.target.value) || 0)))}
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 pl-7 pr-3 font-mono font-semibold text-sm outline-none focus:border-slate-900"
+                          />
+                        </div>
+                        {maxLumpSum > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setSeedAmount(maxLumpSum)}
+                            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors"
+                          >
+                            Max
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          disabled={maxLumpSum <= 0 || seedAmount <= 0}
+                          onClick={handleExecuteTransfer}
+                          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-semibold transition-colors"
+                        >
+                          Transfer
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
-
             </motion.div>
           </AnimatePresence>
         )}
-      </div>
+      </main>
 
-      {/* ─── Bottom Navigation Bar ─── */}
-      <div className={`${isModal ? 'sticky bottom-0 mt-2 bg-white' : 'fixed bottom-0 left-0 right-0 bg-white/95'} backdrop-blur-md border-t-2 border-slate-900 p-2.5 sm:p-3 z-40 shadow-lg`}>
-        <div className="max-w-2xl mx-auto flex items-center gap-2">
+      {/* ─── Syluneo Bottom Navigation Bar ─── */}
+      <footer
+        className={`${
+          isModal ? 'sticky bottom-0 mt-2 bg-[#FFFDF6]' : 'fixed bottom-0 left-0 right-0 bg-[#FFFDF6]/95'
+        } backdrop-blur-md border-t-[3px] border-[#1B1A2B] px-4 py-3 z-40`}
+      >
+        <div className="max-w-xl mx-auto flex items-center gap-2.5">
           <button
             type="button"
             disabled={safeIndex === 0}
             onClick={handlePrev}
-            className="px-3 sm:px-4 py-2.5 text-xs font-mono font-bold bg-white border-2 border-slate-900 disabled:opacity-40 disabled:cursor-not-allowed btn-press-sm text-slate-900 shrink-0"
+            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
           >
-            ◄ PREV
+            ← Prev
           </button>
 
           <button
             type="button"
             disabled={safeIndex >= allocatableGoals.length - 1}
             onClick={handleNext}
-            className="px-3 sm:px-4 py-2.5 text-xs font-mono font-bold bg-white border-2 border-slate-900 disabled:opacity-40 disabled:cursor-not-allowed btn-press-sm text-slate-900 shrink-0"
+            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
           >
-            NEXT ►
+            Next →
           </button>
 
           <button
             type="button"
             disabled={isOverAllocated}
             onClick={handleStartGame}
-            className={`flex-1 py-2.5 px-3 sm:px-4 font-display font-black text-xs sm:text-sm tracking-wider uppercase text-white btn-press transition-all truncate ${
+            className={`flex-1 py-2.5 px-4 font-extrabold text-sm btn-press transition-all truncate ${
               isOverAllocated
-                ? 'bg-slate-400 cursor-not-allowed opacity-60'
-                : 'bg-blue-600 hover:bg-blue-700 cursor-pointer shadow-hard'
+                ? 'bg-[#EFEBE0] text-[#5B5870] cursor-not-allowed'
+                : 'bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] cursor-pointer'
             }`}
           >
-            {isMidGame || isModal
-              ? 'Resume Simulation ▶'
-              : 'START LIFE SIMULATION 🚀'}
+            {isMidGame || isModal ? 'Resume Simulation →' : 'Start Life Simulation →'}
           </button>
         </div>
-      </div>
+      </footer>
 
       {/* ─── Add Custom Goal Modal ─── */}
       {showAddGoalModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card-neopop max-w-md w-full p-5 space-y-4 bg-white">
-            <div className="flex justify-between items-center border-b-2 border-slate-900 pb-2">
-              <h3 className="font-display font-black text-lg text-slate-900">Add Custom Life Goal</h3>
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 space-y-4 shadow-xl">
+            <div className="flex justify-between items-center">
+              <h3 className="font-semibold text-base text-slate-900">Add Custom Goal</h3>
               <button
                 type="button"
                 onClick={() => setShowAddGoalModal(false)}
-                className="font-mono text-base font-bold text-slate-500 hover:text-slate-900"
+                className="text-slate-400 hover:text-slate-700 text-sm px-2 py-1"
               >
                 ✕
               </button>
@@ -1279,40 +882,34 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-mono font-bold uppercase block text-slate-700 mb-1">
-                  Goal Name:
-                </label>
+                <label className="font-medium text-slate-600 block mb-1">Goal Name</label>
                 <input
                   type="text"
                   value={newGoalName}
                   onChange={(e) => setNewGoalName(e.target.value)}
-                  placeholder="e.g. Master's Degree, Dream Studio..."
-                  className="w-full bg-white border-2 border-slate-900 px-3 py-2 text-sm font-bold outline-none"
+                  placeholder="e.g. Master's Degree, Dream Studio"
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl px-3 py-2 text-sm outline-none"
                 />
               </div>
 
               <div>
-                <label className="font-mono font-bold uppercase block text-slate-700 mb-1">
-                  Target Corpus (₹):
-                </label>
+                <label className="font-medium text-slate-600 block mb-1">Target Amount (₹)</label>
                 <input
                   type="number"
                   value={newGoalTarget}
                   onChange={(e) => setNewGoalTarget(e.target.value)}
-                  className="w-full bg-white border-2 border-slate-900 px-3 py-2 text-sm font-mono font-bold outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl px-3 py-2 text-sm font-mono outline-none"
                 />
               </div>
 
               <div>
-                <label className="font-mono font-bold uppercase block text-slate-700 mb-1">
-                  Investment Vehicle:
-                </label>
+                <label className="font-medium text-slate-600 block mb-1">Instrument</label>
                 <select
                   value={newGoalInstrument}
                   onChange={(e) => setNewGoalInstrument(e.target.value)}
-                  className="w-full bg-white border-2 border-slate-900 px-3 py-2 text-sm font-bold outline-none"
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl px-3 py-2 text-sm outline-none"
                 >
-                  <option value="equity">★ Equity Mutual Funds (~12% p.a.)</option>
+                  <option value="equity">Mutual Funds (~12% p.a.)</option>
                   <option value="gold">Gold / SGB (~8.5% p.a.)</option>
                   <option value="fd">Fixed Deposit (~7% p.a.)</option>
                   <option value="savings">Liquid Savings (~4% p.a.)</option>
@@ -1320,84 +917,25 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               </div>
             </div>
 
-            <div className="pt-2 flex gap-2">
+            <div className="pt-1 flex gap-2">
               <button
                 type="button"
                 onClick={() => setShowAddGoalModal(false)}
-                className="flex-1 py-2 bg-slate-100 border-2 border-slate-900 font-mono text-xs font-bold btn-press-sm"
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleCreateCustomGoal}
-                className="flex-1 py-2 bg-blue-600 text-white border-2 border-slate-900 font-mono text-xs font-bold btn-press-sm"
+                className="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
               >
-                Create Goal ➔
+                Create Goal
               </button>
             </div>
           </div>
         </div>
       )}
-
-      {/* ─── Strategy Hint Modal ─── */}
-      {showHintModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="card-neopop max-w-md w-full p-4 sm:p-5 space-y-3 bg-white text-slate-900">
-            <div className="flex justify-between items-center border-b-2 border-slate-900 pb-2">
-              <div className="flex items-center gap-2">
-                <span className="text-xl">{currentGoal?.icon}</span>
-                <div>
-                  <h3 className="font-display font-black text-base sm:text-lg text-slate-900">
-                    {currentGoal?.name} — Strategy Hint
-                  </h3>
-                  <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">
-                    Target: {formatINR(targetAmount)} ({monthsAway} mos)
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowHintModal(false)}
-                className="font-mono text-lg font-black text-slate-500 hover:text-slate-900 px-2"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Recommended Target Pill */}
-            <div className="p-2.5 bg-blue-50 border-2 border-blue-600 flex items-center justify-between gap-2">
-              <div>
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-blue-900 block">
-                  Recommended Monthly SIP
-                </span>
-                <span className="font-mono font-black text-lg text-blue-950">
-                  {formatINR(recommendedSIP)}/mo
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  handleSIPChange(recommendedSIP);
-                  setShowHintModal(false);
-                }}
-                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs border-2 border-slate-900 btn-press-sm shrink-0"
-              >
-                Apply Recommended
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowHintModal(false)}
-              className="w-full py-2 bg-slate-900 text-white font-mono font-bold text-xs uppercase btn-press hover:bg-slate-800"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
     </div>
   );
 }

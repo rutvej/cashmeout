@@ -156,67 +156,71 @@ export default function LandingScreen() {
         initial="initial"
         animate="animate"
       >
-        {/* ─── Hero Title (CRED NeoPOP Light) ─── */}
-        <motion.div className="text-center space-y-2 sm:space-y-3" variants={fadeInUp}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 border-2 border-slate-900 bg-white text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] shadow-hard-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        {/* ─── Hero Title (Syluneo Marigold & Sticker) ─── */}
+        <motion.div className="text-center space-y-3 sm:space-y-4" variants={fadeInUp}>
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#1B1A2B] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#1B1A2B] animate-pulse" />
             CashMeOut · Life & Cashflow Simulator
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[0.98]">
-            Master Your{' '}
-            <span className="text-blue-600">Financial Life</span>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1B1A2B] tracking-tight leading-[1.02]">
+            Master your{' '}
+            <span className="sticker-highlight mt-1 sm:mt-0">financial life</span>
           </h1>
 
-          <div className="bar-gold w-20 sm:w-24 mx-auto" />
+          <div className="flex flex-wrap justify-center gap-2 pt-1">
+            <span className="sticker-pill text-xs -rotate-2">No finance jargon</span>
+            <span className="sticker-pill text-xs rotate-1">Real Indian ₹ math</span>
+            <span className="sticker-pill text-xs -rotate-1">Zero sign-up</span>
+          </div>
         </motion.div>
 
-        {/* ─── Phase 11: NeoPOP "Resume Active Life" Card ─── */}
+        {/* ─── Resume Active Life Card ─── */}
         {activeSession && (
           <motion.div
-            className="card-neopop p-4 sm:p-6 bg-gradient-to-br from-emerald-50 via-white to-blue-50 border-2 border-slate-900 shadow-hard-lg space-y-4"
+            className="card-neopop p-5 sm:p-6 bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 space-y-4"
             variants={fadeInUp}
             data-testid="resume-active-life-card"
           >
             {/* Header Badge */}
-            <div className="flex items-center justify-between border-b-2 border-slate-900 pb-3">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-emerald-100 border border-slate-900 text-[10px] sm:text-[11px] font-mono font-black uppercase tracking-wider text-emerald-950">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-100/80 text-[11px] font-medium text-emerald-900">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Active Life in Progress
               </div>
-              <span className="text-[10px] font-mono font-bold text-slate-500">
-                Month {sessionMonth} (Year {Math.floor(sessionMonth / 12) + 1})
+              <span className="text-xs font-mono text-slate-500">
+                Month {sessionMonth} · Year {Math.floor(sessionMonth / 12) + 1}
               </span>
             </div>
 
             {/* Character & Career Summary */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-black text-xl sm:text-2xl text-slate-900 leading-tight">
+                <h2 className="font-semibold text-xl sm:text-2xl text-slate-900 leading-tight">
                   {activeSession.character?.name}
                 </h2>
-                <div className="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">
+                <div className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   {activeSession.character?.jobTitle}{' '}
-                  <span className="text-slate-400 font-normal">at</span>{' '}
-                  <span className="text-blue-700 font-bold">{sessionCompany}</span>
+                  <span className="text-slate-400">at</span>{' '}
+                  <span className="text-emerald-700 font-medium">{sessionCompany}</span>
                 </div>
               </div>
 
               {/* Net Worth & Age Badges */}
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <div className="px-3 py-1.5 bg-white border-2 border-slate-900 text-right">
-                  <span className="text-[8px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
+                <div className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-right">
+                  <span className="text-[10px] font-medium text-slate-400 block">
                     Net Worth
                   </span>
-                  <span className="text-sm sm:text-base font-mono font-black text-slate-900">
+                  <span className="text-sm sm:text-base font-mono font-bold text-slate-900 tabular-nums">
                     {formatINR(sessionNetWorth)}
                   </span>
                 </div>
-                <div className="px-3 py-1.5 bg-white border-2 border-slate-900 text-center">
-                  <span className="text-[8px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
+                <div className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
+                  <span className="text-[10px] font-medium text-slate-400 block">
                     Age
                   </span>
-                  <span className="text-sm sm:text-base font-mono font-black text-blue-600">
+                  <span className="text-sm sm:text-base font-mono font-bold text-emerald-700 tabular-nums">
                     {sessionAge}
                   </span>
                 </div>
@@ -228,19 +232,19 @@ export default function LandingScreen() {
               <button
                 type="button"
                 onClick={handleResume}
-                className="w-full py-3.5 sm:py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-black text-sm sm:text-base tracking-wider uppercase btn-press shadow-hard flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base btn-press flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                ▶ RESUME LIFE (Age {sessionAge}, Month {sessionMonth})
+                ▶ Resume Life (Age {sessionAge}, Month {sessionMonth})
               </button>
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[10px] font-mono text-slate-500">
-                  Seed: <strong className="font-bold text-slate-800">{activeSession.config?.seed || activeSession.character?.seed}</strong>
+                <span className="text-[11px] font-mono text-slate-400">
+                  Seed: <strong className="font-medium text-slate-600">{activeSession.config?.seed || activeSession.character?.seed}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsOverwriteModalOpen(true)}
-                  className="text-xs font-mono font-bold text-rose-600 hover:text-rose-800 underline uppercase tracking-wider cursor-pointer"
+                  className="text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer"
                 >
                   Start New Life
                 </button>
@@ -250,9 +254,9 @@ export default function LandingScreen() {
         )}
 
         {/* ─── Seed Input ─── */}
-        <motion.div className="space-y-1.5 card-neopop p-3.5 sm:p-5 bg-white" variants={fadeInUp}>
-          <label className="block text-[10px] font-mono font-bold uppercase tracking-[0.15em] text-slate-600">
-            1. World Seed (Reproducible Runs)
+        <motion.div className="space-y-2 card-neopop p-4 sm:p-5 bg-white" variants={fadeInUp}>
+          <label className="block text-xs font-semibold text-slate-600">
+            1. World Seed <span className="text-slate-400 font-normal">(Reproducible Runs)</span>
           </label>
           <div className="flex gap-2">
             <input
@@ -261,12 +265,12 @@ export default function LandingScreen() {
               onChange={handleSeedChange}
               maxLength={24}
               placeholder="Enter seed or roll random..."
-              className="flex-1 min-w-0 bg-slate-50 border-2 border-slate-900 px-3 py-2 sm:px-4 sm:py-2.5 font-mono font-bold text-slate-900 text-xs sm:text-sm outline-none focus:bg-white"
+              className="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-mono font-semibold text-slate-900 text-xs sm:text-sm outline-none focus:bg-white focus:border-slate-900 transition-colors"
             />
             <button
               type="button"
               onClick={randomizeSeed}
-              className="px-3.5 py-2 sm:px-5 sm:py-2.5 bg-white border-2 border-slate-900 font-mono text-xs font-black tracking-wider uppercase btn-press hover:bg-slate-100 shrink-0"
+              className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 shrink-0 transition-colors"
             >
               🎲 Roll
             </button>
@@ -274,11 +278,11 @@ export default function LandingScreen() {
         </motion.div>
 
         {/* ─── City Tier ─── */}
-        <motion.div className="space-y-1.5" variants={fadeInUp}>
-          <label className="block text-[10px] font-mono font-bold uppercase tracking-[0.15em] text-slate-600">
+        <motion.div className="space-y-2" variants={fadeInUp}>
+          <label className="block text-xs font-semibold text-slate-600 px-1">
             2. Select City Tier
           </label>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
             {CITY_TIERS.map((tier) => {
               const isSelected = config.cityTier === tier.id;
 
@@ -287,24 +291,24 @@ export default function LandingScreen() {
                   key={tier.id}
                   type="button"
                   onClick={() => setConfig({ cityTier: tier.id })}
-                  className={`text-left p-2.5 sm:p-4 border-2 transition-all flex flex-col justify-between ${
+                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#1B1A2B] transition-all flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-blue-600 text-white border-slate-900 shadow-hard'
-                      : 'bg-white text-slate-900 border-slate-900 hover:bg-slate-50'
+                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[5px_5px_0_#1B1A2B] -translate-y-0.5'
+                      : 'bg-[#FFFDF6] text-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] hover:bg-[#FFF6D6]'
                   }`}
                 >
                   <div className="space-y-0.5 sm:space-y-1">
-                    <div className="font-display font-black text-sm sm:text-lg leading-tight">{tier.title}</div>
-                    <div className={`text-[11px] sm:text-xs font-bold ${isSelected ? 'text-blue-100' : 'text-slate-600'}`}>
+                    <div className="font-extrabold text-sm sm:text-base leading-tight">{tier.title}</div>
+                    <div className="text-[11px] sm:text-xs text-[#5B5870] font-medium">
                       {tier.subtitle}
                     </div>
                   </div>
-                  <div className="pt-2 sm:pt-3">
+                  <div className="pt-2.5 sm:pt-3">
                     <span
-                      className={`text-[8px] sm:text-[9px] font-mono font-bold px-1.5 sm:px-2 py-0.5 border ${
+                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#1B1A2B] ${
                         isSelected
-                          ? 'bg-white text-slate-950 border-white'
-                          : 'bg-slate-100 text-slate-700 border-slate-900'
+                          ? 'bg-[#1B1A2B] text-[#FFFDF6]'
+                          : 'bg-[#EFEBE0] text-[#1B1A2B]'
                       }`}
                     >
                       {tier.badge}
@@ -317,11 +321,11 @@ export default function LandingScreen() {
         </motion.div>
 
         {/* ─── Career Field ─── */}
-        <motion.div className="space-y-1.5" variants={fadeInUp}>
-          <label className="block text-[10px] font-mono font-bold uppercase tracking-[0.15em] text-slate-600">
+        <motion.div className="space-y-2" variants={fadeInUp}>
+          <label className="block text-xs font-bold text-[#1B1A2B] px-1">
             3. Career Field
           </label>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
             {CAREER_FIELDS.map((field) => {
               const isSelected = config.careerField === field.id;
 
@@ -330,22 +334,22 @@ export default function LandingScreen() {
                   key={field.id}
                   type="button"
                   onClick={() => setConfig({ careerField: field.id })}
-                  className={`text-left p-2.5 sm:p-4 border-2 transition-all flex flex-col justify-between ${
+                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#1B1A2B] transition-all flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-blue-600 text-white border-slate-900 shadow-hard'
-                      : 'bg-white text-slate-900 border-slate-900 hover:bg-slate-50'
+                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[5px_5px_0_#1B1A2B] -translate-y-0.5'
+                      : 'bg-[#FFFDF6] text-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] hover:bg-[#FFF6D6]'
                   }`}
                 >
                   <div className="space-y-0.5 sm:space-y-1">
                     <span className="text-xl sm:text-2xl">{field.icon}</span>
-                    <div className="font-display font-black text-xs sm:text-base pt-0.5 sm:pt-1 leading-tight">{field.title}</div>
+                    <div className="font-extrabold text-xs sm:text-sm pt-0.5 sm:pt-1 leading-tight">{field.title}</div>
                   </div>
-                  <div className="pt-2 sm:pt-3">
+                  <div className="pt-2.5 sm:pt-3">
                     <span
-                      className={`text-[8px] sm:text-[9px] font-mono font-bold px-1.5 sm:px-2 py-0.5 border ${
+                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#1B1A2B] ${
                         isSelected
-                          ? 'bg-white text-slate-950 border-white'
-                          : 'bg-slate-100 text-slate-700 border-slate-900'
+                          ? 'bg-[#1B1A2B] text-[#FFFDF6]'
+                          : 'bg-[#EFEBE0] text-[#1B1A2B]'
                       }`}
                     >
                       {field.tag}
@@ -363,13 +367,13 @@ export default function LandingScreen() {
             type="button"
             disabled={!isSeedValid}
             onClick={handleGenerate}
-            className={`w-full py-3.5 sm:py-4 px-6 sm:px-8 font-display font-black text-base sm:text-lg tracking-wider uppercase text-white btn-press transition-all ${
+            className={`w-full py-4 px-6 sm:px-8 rounded-2xl font-extrabold text-base sm:text-lg btn-press transition-all ${
               isSeedValid
-                ? 'bg-slate-900 hover:bg-slate-800 cursor-pointer shadow-hard'
-                : 'bg-slate-300 text-slate-500 cursor-not-allowed border-slate-400'
+                ? 'bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] cursor-pointer'
+                : 'bg-[#EFEBE0] text-[#5B5870] cursor-not-allowed'
             }`}
           >
-            Generate Character ➔
+            Let&apos;s play →
           </button>
         </motion.div>
 
@@ -378,32 +382,30 @@ export default function LandingScreen() {
       {/* ─── Overwrite Confirmation Modal ─── */}
       {isOverwriteModalOpen && activeSession && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
           data-testid="overwrite-confirmation-modal"
         >
-          <div className="bg-white border-2 border-slate-900 shadow-hard-lg max-w-md w-full p-5 sm:p-6 space-y-4">
-            <div className="flex items-center gap-2">
-              <h3 className="font-display font-black text-lg text-slate-900 tracking-tight">
-                Overwrite Saved Life?
-              </h3>
-            </div>
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-hard-lg max-w-md w-full p-5 sm:p-6 space-y-4">
+            <h3 className="font-semibold text-lg text-slate-900">
+              Overwrite Saved Life?
+            </h3>
 
-            <p className="text-xs font-mono text-slate-700">
-              Overwrite saved life for <strong className="font-bold text-slate-900">{activeSession.character?.name}</strong> (Age {sessionAge})?
+            <p className="text-xs text-slate-600">
+              Overwrite saved life for <strong className="font-semibold text-slate-900">{activeSession.character?.name}</strong> (Age {sessionAge})?
             </p>
 
             <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => setIsOverwriteModalOpen(false)}
-                className="flex-1 py-2.5 px-4 bg-white border-2 border-slate-900 font-mono font-bold text-xs uppercase tracking-wider text-slate-800 hover:bg-slate-50 btn-press"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-xs text-slate-700 transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmOverwrite}
-                className="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white border-2 border-slate-900 font-mono font-black text-xs uppercase tracking-wider btn-press shadow-hard-sm"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-colors"
               >
                 Overwrite & Start Fresh
               </button>

@@ -38,10 +38,10 @@ function PillarBar({ label, score, maxScore, delay = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="text-[11px] sm:text-xs font-mono font-bold text-slate-900">
+      <div className="text-[11px] sm:text-xs font-mono font-bold text-[#1B1A2B]">
         {score}/{maxScore}
       </div>
-      <div className="w-8 sm:w-11 h-20 sm:h-28 bg-slate-100 border-2 border-slate-900 relative overflow-hidden">
+      <div className="w-8 sm:w-11 h-20 sm:h-28 bg-slate-100 border-2 border-[#1B1A2B] relative overflow-hidden">
         <motion.div
           className="absolute bottom-0 left-0 right-0 bg-emerald-500"
           initial={{ height: 0 }}
@@ -99,7 +99,7 @@ export default function ScorecardScreen() {
 
   return (
     <motion.div
-      className="min-h-screen bg-mesh-light text-slate-900 flex flex-col justify-start items-center p-3 sm:p-6 lg:p-8 overflow-x-hidden"
+      className="min-h-screen bg-mesh-light text-[#1B1A2B] flex flex-col justify-start items-center p-3 sm:p-6 lg:p-8 overflow-x-hidden"
       {...pageSlideUp}
     >
       <motion.div
@@ -109,7 +109,7 @@ export default function ScorecardScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 sm:pb-3 border-b-2 border-slate-900 gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 sm:pb-3 border-b-2 border-[#1B1A2B] gap-2">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -117,7 +117,7 @@ export default function ScorecardScreen() {
                 Financial Life Retrospective (Age {finalAge || 60})
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
+            <h1 className="font-display text-2xl sm:text-4xl font-black text-[#1B1A2B]">
               {character.name}'s Strategic Debrief
             </h1>
           </div>
@@ -133,7 +133,7 @@ export default function ScorecardScreen() {
         >
           <div className="flex items-center gap-4 sm:gap-6 w-full sm:w-auto">
             <motion.div
-              className="w-20 h-20 sm:w-24 sm:h-24 border-3 border-slate-900 bg-amber-400 text-slate-950 flex items-center justify-center font-display font-black text-4xl sm:text-5xl shadow-hard shrink-0"
+              className="w-20 h-20 sm:w-24 sm:h-24 border-3 border-[#1B1A2B] bg-amber-400 text-slate-950 flex items-center justify-center font-display font-black text-4xl sm:text-5xl shadow-hard shrink-0"
               {...popIn}
             >
               {grade}
@@ -143,7 +143,7 @@ export default function ScorecardScreen() {
               <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
                 Lifetime Financial Assessment
               </span>
-              <h2 className="font-display text-lg sm:text-2xl font-black text-slate-900 leading-tight">
+              <h2 className="font-display text-lg sm:text-2xl font-black text-[#1B1A2B] leading-tight">
                 🌟 Grade {grade} ({animatedScore} / 100) — {title}
               </h2>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-700">
@@ -166,7 +166,7 @@ export default function ScorecardScreen() {
             </div>
           </div>
 
-          <div className="w-full sm:w-auto text-left sm:text-right bg-slate-50 border-2 border-slate-900 p-3 sm:p-4 shrink-0 font-mono flex sm:flex-col justify-between items-center sm:items-end">
+          <div className="w-full sm:w-auto text-left sm:text-right bg-slate-50 border-2 border-[#1B1A2B] p-3 sm:p-4 shrink-0 font-mono flex sm:flex-col justify-between items-center sm:items-end">
             <div>
               <span className="text-[9px] uppercase font-bold text-slate-500 block">FI/RE Ratio (4% Rule)</span>
               <div className={`text-xs sm:text-sm font-black ${isFinanciallyIndependent ? 'text-emerald-700' : 'text-amber-700'}`}>
@@ -194,12 +194,12 @@ export default function ScorecardScreen() {
         </div>
 
         {/* ─── Retrospective Navigation Tabs ─── */}
-        <div className="flex border-b-2 border-slate-900 gap-1 sm:gap-2">
+        <div className="flex border-b-2 border-[#1B1A2B] gap-1 sm:gap-2">
           <button
             type="button"
             data-tab="milestones"
             onClick={() => setActiveTab('milestones')}
-            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-slate-900 transition-colors ${
+            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-[#1B1A2B] transition-colors ${
               activeTab === 'milestones'
                 ? 'bg-amber-400 text-slate-950 font-black -mb-[2px] pb-[12px]'
                 : 'bg-white text-slate-700 hover:bg-slate-100'
@@ -211,7 +211,7 @@ export default function ScorecardScreen() {
             type="button"
             data-tab="career"
             onClick={() => setActiveTab('career')}
-            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-slate-900 transition-colors ${
+            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-[#1B1A2B] transition-colors ${
               activeTab === 'career'
                 ? 'bg-amber-400 text-slate-950 font-black -mb-[2px] pb-[12px]'
                 : 'bg-white text-slate-700 hover:bg-slate-100'
@@ -223,7 +223,7 @@ export default function ScorecardScreen() {
             type="button"
             data-tab="assets"
             onClick={() => setActiveTab('assets')}
-            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-slate-900 transition-colors ${
+            className={`py-2.5 px-3 sm:px-5 font-mono font-bold text-xs sm:text-sm border-t-2 border-x-2 border-[#1B1A2B] transition-colors ${
               activeTab === 'assets'
                 ? 'bg-amber-400 text-slate-950 font-black -mb-[2px] pb-[12px]'
                 : 'bg-white text-slate-700 hover:bg-slate-100'
@@ -262,7 +262,7 @@ export default function ScorecardScreen() {
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="text-2xl shrink-0">{item.icon}</span>
                         <div>
-                          <h3 className="font-display font-bold text-base sm:text-lg text-slate-900">
+                          <h3 className="font-display font-bold text-base sm:text-lg text-[#1B1A2B]">
                             {item.name}
                           </h3>
                           <div className="text-xs font-mono text-slate-600">
@@ -274,17 +274,17 @@ export default function ScorecardScreen() {
                       {/* Outcome Badge */}
                       <div className="shrink-0">
                         {isEarly && (
-                          <span className="inline-block px-2.5 py-1 bg-emerald-100 text-emerald-800 border-2 border-slate-900 font-mono font-bold text-xs">
+                          <span className="inline-block px-2.5 py-1 bg-emerald-100 text-emerald-800 border-2 border-[#1B1A2B] font-mono font-bold text-xs">
                             Filled Early (+{item.monthsDifference} mos)
                           </span>
                         )}
                         {isOnTime && (
-                          <span className="inline-block px-2.5 py-1 bg-blue-100 text-blue-800 border-2 border-slate-900 font-mono font-bold text-xs">
+                          <span className="inline-block px-2.5 py-1 bg-blue-100 text-blue-800 border-2 border-[#1B1A2B] font-mono font-bold text-xs">
                             ✓ Funded 100% On-Time
                           </span>
                         )}
                         {isShortfall && (
-                          <span className="inline-block px-2.5 py-1 bg-rose-100 text-rose-800 border-2 border-slate-900 font-mono font-bold text-xs">
+                          <span className="inline-block px-2.5 py-1 bg-rose-100 text-rose-800 border-2 border-[#1B1A2B] font-mono font-bold text-xs">
                             Shortfall (-{formatINR(item.shortfallAmount)})
                           </span>
                         )}
@@ -295,7 +295,7 @@ export default function ScorecardScreen() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                       <div className="bg-slate-50 border border-slate-300 p-2.5 rounded-none space-y-1">
                         <span className="text-[9px] uppercase font-bold text-slate-500 block">Resolution Taken</span>
-                        <div className="font-bold text-slate-900">
+                        <div className="font-bold text-[#1B1A2B]">
                           {item.resolutionTaken === 'postpone' && (
                             <span className="text-amber-700">
                               Postponed by +{Math.round(Math.abs(item.monthsDifference) / 12) || 2} Years
@@ -338,7 +338,7 @@ export default function ScorecardScreen() {
                     </div>
 
                     {/* Educational Verdict Callout */}
-                    <div className="p-3 bg-amber-50/70 border-2 border-slate-900 text-xs space-y-1">
+                    <div className="p-3 bg-amber-50/70 border-2 border-[#1B1A2B] text-xs space-y-1">
                       <div className="flex items-center gap-2">
                         {item.postponeEvaluation ? (
                           <>
@@ -390,7 +390,7 @@ export default function ScorecardScreen() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div className="card-neopop-sm bg-white p-3 space-y-1">
                 <span className="text-[9px] uppercase font-bold text-slate-500 block">Upskilling Courses</span>
-                <div className="text-xl font-mono font-black text-slate-900">
+                <div className="text-xl font-mono font-black text-[#1B1A2B]">
                   {careerAudit.totalUpskillingCoursesCompleted || 0} Completed
                 </div>
                 <div className="text-[10px] font-mono text-slate-600">Bootcamps & Certifications</div>
@@ -406,7 +406,7 @@ export default function ScorecardScreen() {
 
               <div className="card-neopop-sm bg-white p-3 space-y-1">
                 <span className="text-[9px] uppercase font-bold text-slate-500 block">Junior Tier Tenure</span>
-                <div className="text-xl font-mono font-black text-slate-900">
+                <div className="text-xl font-mono font-black text-[#1B1A2B]">
                   {careerAudit.yearsInTier1 || 0} Years
                 </div>
                 <div className="text-[10px] font-mono text-slate-600">Entry/Junior Role Duration</div>
@@ -467,7 +467,7 @@ export default function ScorecardScreen() {
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 border border-slate-900 bg-white">
+                          <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 border border-[#1B1A2B] bg-white">
                             {isPos ? '🟢 Strength' : (isNeg ? 'Cost Drag' : '💡 Opportunity')}
                           </span>
                           <span
@@ -480,7 +480,7 @@ export default function ScorecardScreen() {
                               : `-${formatINR(Math.abs(card.potentialNetWorthDelta))}`}
                           </span>
                         </div>
-                        <h4 className="font-display font-bold text-sm text-slate-900">{card.title}</h4>
+                        <h4 className="font-display font-bold text-sm text-[#1B1A2B]">{card.title}</h4>
                         <p className="text-[11px] font-mono text-slate-700 leading-relaxed">
                           {card.description}
                         </p>
@@ -506,7 +506,7 @@ export default function ScorecardScreen() {
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🛡️</span>
                   <div>
-                    <h3 className="font-display font-bold text-base text-slate-900">
+                    <h3 className="font-display font-bold text-base text-[#1B1A2B]">
                       Emergency Reserve Placement
                     </h3>
                     <div className="text-xs font-mono text-slate-600">
@@ -516,7 +516,7 @@ export default function ScorecardScreen() {
                 </div>
 
                 <span
-                  className={`px-3 py-1 font-mono font-bold text-xs border-2 border-slate-900 self-start sm:self-auto ${
+                  className={`px-3 py-1 font-mono font-bold text-xs border-2 border-[#1B1A2B] self-start sm:self-auto ${
                     assetAudit.emergencyFundCritique?.status === 'optimal'
                       ? 'bg-emerald-100 text-emerald-900'
                       : (assetAudit.emergencyFundCritique?.status === 'dangerous' ? 'bg-rose-100 text-rose-900' : 'bg-amber-100 text-amber-900')
@@ -536,7 +536,7 @@ export default function ScorecardScreen() {
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">🌴</span>
                   <div>
-                    <h3 className="font-display font-bold text-base text-slate-900">
+                    <h3 className="font-display font-bold text-base text-[#1B1A2B]">
                       Long-Term & Retirement Equity Ratio
                     </h3>
                     <div className="text-xs font-mono text-slate-600">
@@ -546,7 +546,7 @@ export default function ScorecardScreen() {
                 </div>
 
                 <div className="text-right font-mono">
-                  <div className="text-base font-black text-slate-900">
+                  <div className="text-base font-black text-[#1B1A2B]">
                     {assetAudit.longTermEquityRatio}% Equity Allocation
                   </div>
                   <div className="text-[10px] text-slate-500">Mutual Funds / Index Funds</div>
@@ -606,7 +606,7 @@ export default function ScorecardScreen() {
           <button
             type="button"
             onClick={handlePlayAgainSameSeed}
-            className="w-full sm:flex-1 py-3.5 px-6 bg-white border-2 border-slate-900 font-mono font-bold text-xs uppercase btn-press text-slate-900 shadow-hard hover:bg-slate-50 transition-colors"
+            className="w-full sm:flex-1 py-3.5 px-6 bg-white border-2 border-[#1B1A2B] font-mono font-bold text-xs uppercase btn-press text-[#1B1A2B] shadow-hard hover:bg-slate-50 transition-colors"
           >
             🔁 Play Again (Same Seed)
           </button>
@@ -614,7 +614,7 @@ export default function ScorecardScreen() {
           <button
             type="button"
             onClick={handleRollNewLife}
-            className="w-full sm:flex-1 py-3.5 px-6 bg-slate-900 text-white font-display font-black text-sm uppercase tracking-wider btn-press hover:bg-slate-800 transition-colors shadow-hard"
+            className="w-full sm:flex-1 py-3.5 px-6 bg-[#1B1A2B] text-white font-display font-black text-sm uppercase tracking-wider btn-press hover:bg-slate-800 transition-colors shadow-hard"
           >
             🎲 Roll New Life
           </button>

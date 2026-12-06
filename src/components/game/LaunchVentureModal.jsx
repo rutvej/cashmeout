@@ -26,18 +26,18 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
       <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 bg-[#1B1A2B]/60 backdrop-blur-sm"
           {...backdropFade}
           onClick={handleLater}
         />
 
         {/* Modal Dialog */}
         <motion.div
-          className="relative w-full max-w-xl bg-white border-2 border-slate-900 shadow-[4px_4px_0px_#0f172a] my-auto overflow-hidden z-10"
+          className="relative w-full max-w-xl bg-white border-2 border-[#1B1A2B] shadow-[4px_4px_0px_#0f172a] my-auto overflow-hidden z-10"
           {...sheetSlideUp}
         >
           {/* Top Banner */}
-          <div className="bg-emerald-500 text-slate-950 p-4 border-b-2 border-slate-900 flex items-center justify-between">
+          <div className="bg-emerald-500 text-slate-950 p-4 border-b-2 border-[#1B1A2B] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-2xl">{goal.icon || '🚀'}</span>
               <div>
@@ -59,7 +59,7 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
             </div>
 
             {/* Operational Cashflow Breakdown */}
-            <div className="border-2 border-slate-900 p-3.5 space-y-2 bg-slate-50">
+            <div className="border-2 border-[#1B1A2B] p-3.5 space-y-2 bg-slate-50">
               <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 Operational Stage Cash Flows
               </div>
@@ -72,7 +72,7 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Operating Outflow:</span>
-                    <span className="text-slate-900">₹0 (Sweat equity / micro-SaaS)</span>
+                    <span className="text-[#1B1A2B]">₹0 (Sweat equity / micro-SaaS)</span>
                   </div>
                   <div className="flex justify-between items-center py-1">
                     <span className="text-slate-600">Market Variance:</span>
@@ -85,7 +85,7 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
                 <div className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Gross Monthly Profit:</span>
-                    <span className="text-slate-900 font-bold">+₹45,000 / mo</span>
+                    <span className="text-[#1B1A2B] font-bold">+₹45,000 / mo</span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Store Manager Salary:</span>
@@ -102,11 +102,11 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
                 <div className="space-y-2 text-xs font-mono">
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Down Payment Funded:</span>
-                    <span className="text-slate-900 font-bold">{formatINR(goal.targetAmount)} (20%)</span>
+                    <span className="text-[#1B1A2B] font-bold">{formatINR(goal.targetAmount)} (20%)</span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Mortgage Loan Added:</span>
-                    <span className="text-slate-900 font-bold">₹40,00,000 @ 8.5% (15 yrs)</span>
+                    <span className="text-[#1B1A2B] font-bold">₹40,00,000 @ 8.5% (15 yrs)</span>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-slate-200">
                     <span className="text-slate-600">Monthly Mortgage EMI:</span>
@@ -130,18 +130,18 @@ export default function LaunchVentureModal({ goal, onAdjustAllocations }) {
           </div>
 
           {/* Action Footer */}
-          <div className="p-4 border-t-2 border-slate-900 bg-slate-50 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+          <div className="p-4 border-t-2 border-[#1B1A2B] bg-slate-50 flex flex-col sm:flex-row items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={handleLater}
-              className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-slate-100 border-2 border-slate-900 text-slate-700 font-mono font-bold text-xs uppercase btn-press-sm text-center"
+              className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-slate-100 border-2 border-[#1B1A2B] text-slate-700 font-mono font-bold text-xs uppercase btn-press-sm text-center"
             >
               Decide Later
             </button>
             <motion.button
               type="button"
               onClick={handleLaunch}
-              className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-black text-xs uppercase tracking-wider border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] btn-press text-center"
+              className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-black text-xs uppercase tracking-wider border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] btn-press text-center"
               {...hardPress}
             >
               🚀 Launch Venture & Start Cash Flow

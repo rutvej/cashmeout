@@ -49,26 +49,26 @@ export default function GoalSetupScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 sm:pb-3 border-b-2 border-slate-900 gap-2 sm:gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-[2.5px] border-[#1B1A2B] gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-slate-500">
-                Screen 3: Life Goals Roadmap
+              <span className="w-2.5 h-2.5 rounded-full bg-[#1B1A2B]" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#1B1A2B]">
+                Life Goals Roadmap
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-black text-slate-900">
-              Your Milestones & Targets
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1B1A2B]">
+              Your Milestones &amp; Targets
             </h1>
           </div>
 
-          <div className="bg-white px-3.5 py-1.5 sm:px-5 sm:py-2.5 border-2 border-slate-900 shadow-hard-sm flex justify-between sm:block sm:text-right items-center">
-            <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
+          <div className="bg-[#FFFDF6] px-4 py-2 rounded-2xl border-[2.5px] border-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] flex justify-between sm:block sm:text-right items-center">
+            <span className="text-[10px] font-mono uppercase font-bold text-[#5B5870] block">
               Monthly Surplus
             </span>
-            <span className="text-base sm:text-xl font-mono font-black text-emerald-700">
+            <span className="text-base sm:text-lg font-mono font-extrabold text-emerald-700 tabular-nums">
               {formatINR(character.monthlySurplus)}
-              <span className="text-xs font-normal text-slate-500 ml-1">/ mo</span>
+              <span className="text-xs font-normal text-[#5B5870] ml-1">/ mo</span>
             </span>
           </div>
         </div>
@@ -202,18 +202,18 @@ export default function GoalSetupScreen() {
         </div>
 
         {/* ─── Action Footer: Two-Way Onboarding Flow Choice ─── */}
-        <div className="pt-2 sm:pt-3 space-y-2.5 sm:space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+        <div className="pt-2 sm:pt-3 space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Option 1: Instant Start (Default to Bank Cash) */}
             <button
               type="button"
               onClick={() => startInstantSimulation()}
-              className="p-3.5 sm:p-4 bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
+              className="p-4 bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
             >
-              <span className="font-display font-black text-sm sm:text-base uppercase tracking-wider flex items-center gap-1.5">
-                <span>⚡</span> START SIMULATION INSTANTLY
+              <span className="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <span>⚡</span> Start Simulation Instantly
               </span>
-              <span className="text-xs font-mono font-bold group-hover:translate-x-1 transition-transform">➔</span>
+              <span className="text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
             </button>
 
             {/* Option 2: Pause & Plan Allocations First */}
@@ -223,12 +223,12 @@ export default function GoalSetupScreen() {
                 pause();
                 navigateTo('financial_setup');
               }}
-              className="p-3.5 sm:p-4 bg-white hover:bg-slate-50 text-slate-900 border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
+              className="p-4 bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
             >
-              <span className="font-display font-black text-sm sm:text-base uppercase tracking-wider flex items-center gap-1.5 text-slate-900">
-                <span>⏸️</span> PAUSE & PLAN ALLOCATIONS FIRST
+              <span className="font-extrabold text-sm sm:text-base flex items-center gap-2 text-[#1B1A2B]">
+                <span>⏸️</span> Plan Monthly Allocations
               </span>
-              <span className="text-xs font-mono font-bold group-hover:translate-x-1 transition-transform">➔</span>
+              <span className="text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
             </button>
           </div>
 
@@ -236,7 +236,7 @@ export default function GoalSetupScreen() {
             <button
               type="button"
               onClick={() => navigateTo('spawn_reveal')}
-              className="px-4 py-2 bg-transparent text-slate-600 hover:text-slate-900 font-mono font-bold text-xs uppercase transition-colors"
+              className="px-4 py-2 bg-transparent text-[#1B1A2B]/80 hover:text-[#1B1A2B] font-bold text-xs transition-colors"
             >
               ← Back to Profile
             </button>

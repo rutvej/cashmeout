@@ -20,18 +20,18 @@ export default function VentureIncubatorModal({ onClose }) {
       <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+          className="fixed inset-0 bg-[#1B1A2B]/60 backdrop-blur-sm"
           {...backdropFade}
           onClick={onClose}
         />
 
         {/* Modal Window */}
         <motion.div
-          className="relative w-full max-w-3xl bg-white border-2 border-slate-900 shadow-[4px_4px_0px_#0f172a] my-auto max-h-[92vh] flex flex-col z-10"
+          className="relative w-full max-w-3xl bg-white border-2 border-[#1B1A2B] shadow-[4px_4px_0px_#0f172a] my-auto max-h-[92vh] flex flex-col z-10"
           {...sheetSlideUp}
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b-2 border-slate-900 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+          <div className="p-4 sm:p-5 border-b-2 border-[#1B1A2B] bg-slate-50 flex items-center justify-between gap-3 shrink-0">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -39,14 +39,14 @@ export default function VentureIncubatorModal({ onClose }) {
                   Expansion Engine · Phase 4
                 </span>
               </div>
-              <h2 className="font-display font-black text-xl sm:text-2xl text-slate-900 flex items-center gap-2">
+              <h2 className="font-display font-black text-xl sm:text-2xl text-[#1B1A2B] flex items-center gap-2">
                 <span>🚀 Venture Incubator & Side Hustles</span>
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center border-2 border-slate-900 bg-white hover:bg-slate-100 font-mono font-bold text-slate-900 btn-press-sm shrink-0"
+              className="w-8 h-8 flex items-center justify-center border-2 border-[#1B1A2B] bg-white hover:bg-slate-100 font-mono font-bold text-[#1B1A2B] btn-press-sm shrink-0"
               aria-label="Close modal"
             >
               ✕
@@ -66,26 +66,26 @@ export default function VentureIncubatorModal({ onClose }) {
               return (
                 <div
                   key={venture.id}
-                  className={`border-2 border-slate-900 p-4 transition-all ${
+                  className={`border-2 border-[#1B1A2B] p-4 transition-all ${
                     isLaunched
                       ? 'bg-emerald-50/70 border-emerald-900 shadow-[3px_3px_0px_#065f46]'
                       : isAdded
                       ? 'bg-blue-50/70 border-blue-900 shadow-[3px_3px_0px_#1e3a8a]'
-                      : 'bg-white shadow-[3px_3px_0px_#0f172a] hover:bg-slate-50'
+                      : 'bg-white shadow-[4px_4px_0_#1B1A2B] hover:bg-slate-50'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     {/* Left Info */}
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <span className="text-2xl p-1.5 bg-white border border-slate-900 shrink-0">
+                        <span className="text-2xl p-1.5 bg-white border border-[#1B1A2B] shrink-0">
                           {venture.icon}
                         </span>
                         <div>
-                          <h3 className="font-display font-black text-base sm:text-lg text-slate-900">
+                          <h3 className="font-display font-black text-base sm:text-lg text-[#1B1A2B]">
                             {venture.name}
                           </h3>
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-100 border border-slate-900 text-slate-700 inline-block">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-100 border border-[#1B1A2B] text-slate-700 inline-block">
                             {venture.riskProfile}
                           </span>
                         </div>
@@ -101,7 +101,7 @@ export default function VentureIncubatorModal({ onClose }) {
                           <span className="text-[9px] uppercase tracking-wider text-slate-500 block">
                             {venture.ventureType === 'rental_property' ? 'Down Payment Target' : 'Capital Target'}
                           </span>
-                          <span className="font-black text-slate-900">
+                          <span className="font-black text-[#1B1A2B]">
                             {formatINR(venture.targetAmount)}
                           </span>
                         </div>
@@ -162,7 +162,7 @@ export default function VentureIncubatorModal({ onClose }) {
                         <motion.button
                           type="button"
                           onClick={() => handleAddVenture(venture.id)}
-                          className="w-full py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] btn-press text-center"
+                          className="w-full py-2.5 px-3 bg-[#1B1A2B] hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] btn-press text-center"
                           {...hardPress}
                         >
                           {justAddedId === venture.id ? '✓ Added to Goals!' : '+ Incubate Venture'}
@@ -184,14 +184,14 @@ export default function VentureIncubatorModal({ onClose }) {
           </div>
 
           {/* Footer */}
-          <div className="p-3 sm:p-4 border-t-2 border-slate-900 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+          <div className="p-3 sm:p-4 border-t-2 border-[#1B1A2B] bg-slate-50 flex items-center justify-between gap-3 shrink-0">
             <span className="text-[11px] font-mono text-slate-600">
               Monthly surplus available: <strong className="text-emerald-700">{formatINR(character?.monthlySurplus || 0)}/mo</strong>
             </span>
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 bg-white hover:bg-slate-100 border-2 border-slate-900 text-slate-900 font-mono font-bold text-xs uppercase btn-press-sm"
+              className="px-5 py-2 bg-white hover:bg-slate-100 border-2 border-[#1B1A2B] text-[#1B1A2B] font-mono font-bold text-xs uppercase btn-press-sm"
             >
               Done
             </button>

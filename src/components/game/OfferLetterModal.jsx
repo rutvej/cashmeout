@@ -39,20 +39,20 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
       {...backdropFade}
     >
       <motion.div
-        className="w-full max-w-lg bg-white border-3 border-slate-900 shadow-[8px_8px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto"
+        className="w-full max-w-lg bg-white border-3 border-[#1B1A2B] shadow-[8px_8px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto"
         {...sheetSlideUp}
       >
         {/* Letterhead Header */}
-        <div className="border-b-2 border-slate-900 pb-3 flex items-start justify-between gap-3">
+        <div className="border-b-2 border-[#1B1A2B] pb-3 flex items-start justify-between gap-3">
           <div className="space-y-0.5">
             <span className="px-2 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-900 font-mono font-bold text-[9px] uppercase tracking-wider inline-block">
               Official Offer Letter
             </span>
-            <h2 className="font-display font-black text-xl sm:text-2xl text-slate-900 tracking-tight">
+            <h2 className="font-display font-black text-xl sm:text-2xl text-[#1B1A2B] tracking-tight">
               {offer.companyName}
             </h2>
             <div className="text-xs font-mono font-bold text-slate-600 flex items-center gap-2">
@@ -61,28 +61,28 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
               <span className="uppercase">{offer.cityTier}</span>
             </div>
           </div>
-          <div className="w-12 h-12 bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-2xl shadow-[2px_2px_0px_#0f172a] shrink-0">
+          <div className="w-12 h-12 bg-emerald-500 border-2 border-[#1B1A2B] flex items-center justify-center text-2xl shadow-[3px_3px_0_#1B1A2B] shrink-0">
             🤝
           </div>
         </div>
 
         {/* Role & Position Details */}
-        <div className="p-3.5 bg-slate-50 border-2 border-slate-900 space-y-1.5">
+        <div className="p-3.5 bg-slate-50 border-2 border-[#1B1A2B] space-y-1.5">
           <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
             Offered Position
           </span>
           <div className="flex justify-between items-center">
-            <h3 className="font-display font-black text-base sm:text-lg text-slate-900">
+            <h3 className="font-display font-black text-base sm:text-lg text-[#1B1A2B]">
               {offer.title}
             </h3>
-            <span className="px-2 py-0.5 bg-slate-900 text-white font-mono font-bold text-[10px] uppercase">
+            <span className="px-2 py-0.5 bg-[#1B1A2B] text-white font-mono font-bold text-[10px] uppercase">
               {offer.tierName || `Tier ${offer.tier}`}
             </span>
           </div>
         </div>
 
         {/* Compensation Breakdown */}
-        <div className="border-2 border-slate-900 p-3.5 space-y-2.5 bg-white">
+        <div className="border-2 border-[#1B1A2B] p-3.5 space-y-2.5 bg-white">
           <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
             Compensation Package
           </span>
@@ -90,7 +90,7 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
           <div className="grid grid-cols-2 gap-3 text-xs font-mono">
             <div className="space-y-0.5">
               <span className="text-slate-500 text-[10px] uppercase">Annual CTC</span>
-              <div className="text-base font-black text-slate-900">
+              <div className="text-base font-black text-[#1B1A2B]">
                 {formatINR(offer.annualCTC || offer.grossMonthlySalary * 12)}
               </div>
               <span className="text-[10px] text-slate-500 font-bold">
@@ -122,7 +122,7 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
         </div>
 
         {/* Current vs New Comparison Strip */}
-        <div className="p-2.5 bg-slate-100 border border-slate-900 text-[11px] font-mono flex justify-between items-center">
+        <div className="p-2.5 bg-slate-100 border border-[#1B1A2B] text-[11px] font-mono flex justify-between items-center">
           <div>
             <span className="text-slate-500 block text-[9px] uppercase">Current Take-Home</span>
             <span className="font-bold text-slate-800 line-through">
@@ -154,14 +154,14 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
             <button
               type="button"
               onClick={() => acceptJobOffer(offer)}
-              className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a]"
+              className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B]"
             >
               🎉 Accept & Join
             </button>
             <button
               type="button"
               onClick={handleAcceptAndAdjust}
-              className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a]"
+              className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B]"
             >
               ⚙️ Accept & Rebalance SIPs
             </button>
@@ -169,7 +169,7 @@ export default function OfferLetterModal({ offer, onAdjustAllocations }) {
           <button
             type="button"
             onClick={declineJobOffer}
-            className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono font-bold text-xs uppercase tracking-wider btn-press-sm border border-slate-900"
+            className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono font-bold text-xs uppercase tracking-wider btn-press-sm border border-[#1B1A2B]"
           >
             Decline Offer & Stay at Current Firm
           </button>

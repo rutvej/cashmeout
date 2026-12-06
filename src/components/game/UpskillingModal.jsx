@@ -32,19 +32,19 @@ export default function UpskillingModal({ onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
       {...backdropFade}
     >
       <motion.div
-        className="w-full max-w-2xl bg-white border-3 border-slate-900 shadow-[6px_6px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto"
+        className="w-full max-w-2xl bg-white border-3 border-[#1B1A2B] shadow-[6px_6px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+        <div className="flex items-center justify-between border-b-2 border-[#1B1A2B] pb-3">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl">🎓</span>
             <div>
-              <h2 className="font-display font-black text-lg sm:text-xl text-slate-900 tracking-tight leading-tight">
+              <h2 className="font-display font-black text-lg sm:text-xl text-[#1B1A2B] tracking-tight leading-tight">
                 Upskilling & Certifications Hub
               </h2>
             </div>
@@ -52,20 +52,20 @@ export default function UpskillingModal({ onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center border-2 border-slate-900 bg-slate-100 hover:bg-slate-200 text-slate-900 font-mono font-black text-sm btn-press-sm"
+            className="w-8 h-8 flex items-center justify-center border-2 border-[#1B1A2B] bg-slate-100 hover:bg-slate-200 text-[#1B1A2B] font-mono font-black text-sm btn-press-sm"
           >
             ✕
           </button>
         </div>
 
         {/* Current Skill Gauge Card */}
-        <div className="p-3.5 bg-slate-50 border-2 border-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 bg-slate-50 border-2 border-[#1B1A2B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
               Candidate Skill Rating
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-mono font-black text-slate-900">
+              <span className="text-2xl font-mono font-black text-[#1B1A2B]">
                 {currentSkill.toFixed(1)}
               </span>
               <span className="text-xs font-mono font-bold text-slate-500">/ 5.0</span>
@@ -96,7 +96,7 @@ export default function UpskillingModal({ onClose }) {
                 <span className="px-1.5 py-0.5 bg-blue-600 text-white font-mono font-bold text-[9px] uppercase tracking-wider">
                   Active Enrollment
                 </span>
-                <h4 className="font-display font-black text-slate-900 text-sm pt-1">
+                <h4 className="font-display font-black text-[#1B1A2B] text-sm pt-1">
                   {activeCourse.courseName}
                 </h4>
                 <div className="text-xs font-mono text-slate-600">
@@ -173,17 +173,17 @@ export default function UpskillingModal({ onClose }) {
                   className={`p-3.5 border-2 transition-all ${
                     isCurrentlyEnrolled
                       ? 'border-blue-600 bg-blue-50/50'
-                      : 'border-slate-900 bg-white hover:bg-slate-50'
+                      : 'border-[#1B1A2B] bg-white hover:bg-slate-50'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xl">{course.icon}</span>
-                        <h4 className="font-display font-black text-slate-900 text-sm">
+                        <h4 className="font-display font-black text-[#1B1A2B] text-sm">
                           {course.name}
                         </h4>
-                        <span className="px-1.5 py-0.5 bg-slate-100 border border-slate-900 font-mono text-[9px] font-bold text-slate-800">
+                        <span className="px-1.5 py-0.5 bg-slate-100 border border-[#1B1A2B] font-mono text-[9px] font-bold text-slate-800">
                           {course.tierName}
                         </span>
                         {hasCompleted && (
@@ -213,7 +213,7 @@ export default function UpskillingModal({ onClose }) {
 
                     <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-1 sm:pt-0">
                       {isCurrentlyEnrolled ? (
-                        <span className="px-3 py-1.5 bg-blue-600 text-white text-xs font-mono font-bold tracking-wider uppercase border-2 border-slate-900">
+                        <span className="px-3 py-1.5 bg-blue-600 text-white text-xs font-mono font-bold tracking-wider uppercase border-2 border-[#1B1A2B]">
                           Enrolled
                         </span>
                       ) : (
@@ -221,12 +221,12 @@ export default function UpskillingModal({ onClose }) {
                           type="button"
                           onClick={() => handleEnroll(course.id)}
                           disabled={hasOtherActive}
-                          className={`px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase btn-press border-2 border-slate-900 transition-all ${
+                          className={`px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase btn-press border-2 border-[#1B1A2B] transition-all ${
                             hasOtherActive
                               ? 'bg-slate-200 text-slate-400 cursor-not-allowed border-slate-400'
                               : isAffordable
                               ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
-                              : 'bg-amber-400 hover:bg-amber-500 text-slate-900'
+                              : 'bg-amber-400 hover:bg-amber-500 text-[#1B1A2B]'
                           }`}
                         >
                           {hasOtherActive ? 'Course in Progress' : 'Enroll Now'}
@@ -250,7 +250,7 @@ export default function UpskillingModal({ onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-slate-900 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press"
+            className="px-5 py-2 bg-[#1B1A2B] text-white font-mono font-bold text-xs uppercase tracking-wider btn-press"
           >
             Done / Close Hub
           </button>

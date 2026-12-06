@@ -17,23 +17,23 @@ export default function MarketCrashModal({ data }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#1B1A2B]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-lg w-full p-4 sm:p-7 text-left space-y-4 sm:space-y-5 bg-white text-slate-900 border-2 border-rose-600 shadow-[4px_4px_0px_#e11d48]"
+        className="card-neopop max-w-lg w-full p-4 sm:p-7 text-left space-y-4 sm:space-y-5 bg-white text-[#1B1A2B] border-2 border-rose-600 shadow-[4px_4px_0px_#e11d48]"
         {...sheetSlideUp}
       >
         {/* Header Strip */}
-        <div className="flex items-center gap-3 border-b-2 border-slate-900 pb-3">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-rose-100 border-2 border-slate-900 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-hard-sm">
+        <div className="flex items-center gap-3 border-b-2 border-[#1B1A2B] pb-3">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-rose-100 border-2 border-[#1B1A2B] flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-hard-sm">
             📉
           </div>
           <div className="min-w-0">
             <span className="text-[9px] sm:text-[10px] font-mono font-black uppercase tracking-wider text-rose-700 block truncate">
               FINANCIAL TIMES BREAKING NEWS · AGE {crashAge}
             </span>
-            <h2 className="font-display text-lg sm:text-xl font-black text-slate-900 leading-tight">
+            <h2 className="font-display text-lg sm:text-xl font-black text-[#1B1A2B] leading-tight">
               {headline}
             </h2>
           </div>
@@ -73,7 +73,7 @@ export default function MarketCrashModal({ data }) {
           <button
             type="button"
             onClick={handleDismiss}
-            className="w-full py-3.5 px-6 bg-slate-900 hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] btn-press text-center cursor-pointer transition-colors"
+            className="w-full py-3.5 px-6 bg-[#1B1A2B] hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] btn-press text-center cursor-pointer transition-colors"
           >
             UNDERSTOOD / CONTINUE SIMULATION ▶
           </button>

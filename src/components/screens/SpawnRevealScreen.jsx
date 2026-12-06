@@ -91,38 +91,38 @@ export default function SpawnRevealScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex items-center justify-between pb-2 sm:pb-3 border-b-2 border-slate-900">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-slate-600">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-medium text-slate-500">
               Character Profile Revealed
             </span>
           </div>
-          <div className="text-xs font-mono font-bold text-slate-600">
-            Seed <span className="text-blue-700">#{seed}</span>
+          <div className="text-xs font-mono text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200/80">
+            Seed <span className="text-emerald-700 font-semibold">#{seed}</span>
           </div>
         </div>
 
         {/* ─── Identity Card ─── */}
         <motion.div
-          className="card-neopop p-3.5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5 bg-white"
+          className="card-neopop p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 bg-white"
           variants={scaleIn}
         >
-          <div className="w-14 h-14 sm:w-20 sm:h-20 bg-blue-600 border-2 border-slate-900 flex items-center justify-center text-white font-display font-black text-2xl sm:text-3xl shadow-hard shrink-0">
+          <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl bg-slate-900 flex items-center justify-center text-white font-display font-bold text-2xl sm:text-3xl shadow-hard-sm shrink-0">
             {initials}
           </div>
 
-          <div className="flex-1 space-y-0.5 sm:space-y-1 min-w-0">
+          <div className="flex-1 space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-xl sm:text-3xl font-black text-slate-900">{name}</h2>
-              <span className="px-2 py-0.5 bg-slate-100 border border-slate-900 text-[9px] sm:text-[10px] font-mono font-bold text-slate-800">
+              <h2 className="font-semibold text-xl sm:text-2xl text-slate-900">{name}</h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-medium text-slate-700">
                 Age {age}
               </span>
-              <span className="px-2 py-0.5 bg-slate-100 border border-slate-900 text-[9px] sm:text-[10px] font-mono font-bold text-slate-800">
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-medium text-slate-700">
                 📍 {city}
               </span>
             </div>
-            <div className="text-blue-700 font-bold text-xs sm:text-sm font-sans">{jobTitle}</div>
+            <div className="text-emerald-700 font-medium text-xs sm:text-sm">{jobTitle}</div>
           </div>
         </motion.div>
 
@@ -130,35 +130,35 @@ export default function SpawnRevealScreen() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           
           {/* Monthly Inflow */}
-          <div className="card-neopop-sm p-3.5 sm:p-5 space-y-1.5 sm:space-y-2 bg-white">
-            <div className="flex items-center justify-between pb-1.5 border-b-2 border-slate-900">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700">
+          <div className="card-neopop-sm p-4 sm:p-5 space-y-2 bg-white">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span className="text-xs font-semibold text-slate-700">
                 Monthly Inflow
               </span>
-              <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-emerald-100 text-emerald-900 border border-slate-900">
-                EARNINGS
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                Earnings
               </span>
             </div>
 
             <StatRow label="Gross Monthly CTC" value={formatINR(grossMonthlySalary)} />
             <StatRow label="Taxes & PF Deductions" value={`- ${formatINR(taxAndPFDeductions)}`} color="text-rose-600" />
 
-            <div className="pt-2 flex justify-between items-baseline border-t-2 border-slate-900">
-              <span className="font-bold text-slate-900 text-xs sm:text-sm">Take-Home Pay</span>
-              <span className="text-xl sm:text-2xl font-mono font-black text-emerald-700">
+            <div className="pt-2.5 flex justify-between items-baseline border-t border-slate-100">
+              <span className="font-semibold text-slate-900 text-xs sm:text-sm">Take-Home Pay</span>
+              <span className="text-xl sm:text-2xl font-mono font-bold text-emerald-600 tabular-nums">
                 {formatINR(animatedTakeHome)}
               </span>
             </div>
           </div>
 
           {/* Monthly Outflow */}
-          <div className="card-neopop-sm p-3.5 sm:p-5 space-y-1.5 sm:space-y-2 bg-white">
-            <div className="flex items-center justify-between pb-1.5 border-b-2 border-slate-900">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700">
+          <div className="card-neopop-sm p-4 sm:p-5 space-y-2 bg-white">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span className="text-xs font-semibold text-slate-700">
                 Monthly Outflow
               </span>
-              <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-slate-100 text-slate-800 border border-slate-900">
-                EXPENSES
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                Expenses
               </span>
             </div>
 
@@ -173,9 +173,9 @@ export default function SpawnRevealScreen() {
               <StatRow label="Loan EMIs" value={formatINR(totalLoanEMIs)} color="text-rose-600" />
             )}
 
-            <div className="pt-2 flex justify-between items-baseline border-t-2 border-slate-900">
-              <span className="font-bold text-slate-900 text-xs sm:text-sm">Total Outflow</span>
-              <span className="text-base sm:text-lg font-mono font-bold text-slate-900">
+            <div className="pt-2.5 flex justify-between items-baseline border-t border-slate-100">
+              <span className="font-semibold text-slate-900 text-xs sm:text-sm">Total Outflow</span>
+              <span className="text-base sm:text-lg font-mono font-bold text-slate-900 tabular-nums">
                 {formatINR(totalMonthlyOutflow)}
               </span>
             </div>
@@ -185,56 +185,56 @@ export default function SpawnRevealScreen() {
 
         {/* ─── Loan Notice ─── */}
         {loans.length > 0 && (
-          <div className="card-neopop-sm p-2 sm:p-2.5 bg-amber-50 border-2 border-slate-900 flex items-center justify-between text-xs font-mono">
-            <div className="flex items-center gap-1.5 font-bold text-amber-950">
+          <div className="card-neopop-sm p-3 bg-amber-50/70 border border-amber-200/80 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2 font-medium text-amber-900">
               <span>🎓</span>
               <span>{loans[0].name}</span>
             </div>
-            <div className="text-slate-800 font-bold">
+            <div className="text-amber-800 font-mono font-semibold">
               EMI {formatINR(loans[0].emi)}/mo · {loans[0].tenureMonthsRemaining}m left
             </div>
           </div>
         )}
 
-        {/* ─── Cashflow Surplus Banner ─── */}
+        {/* ─── Cashflow Surplus Banner (Syluneo Dark Callout Card) ─── */}
         <motion.div
-          className="card-neopop p-4 sm:p-6 bg-white border-2 border-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-5"
+          className="bg-[#1B1A2B] text-[#FFFDF6] border-[3px] border-[#1B1A2B] rounded-[22px] shadow-[7px_7px_0_rgba(27,26,43,0.35)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           variants={scaleIn}
         >
-          <div className="space-y-0.5 sm:space-y-1 text-left">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
+          <div className="space-y-1 text-left">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F6B23A] block">
               Net Monthly Surplus (Investable)
             </span>
-            <div className="text-3xl sm:text-5xl font-mono font-black text-emerald-700">
+            <div className="text-3xl sm:text-4xl font-mono font-extrabold text-[#FFD84D] tabular-nums">
               {formatINR(animatedSurplus)}
-              <span className="text-xs sm:text-sm font-normal text-slate-500 ml-1.5 font-sans">/ mo</span>
+              <span className="text-xs sm:text-sm font-normal text-slate-300 ml-1.5 font-body">/ mo</span>
             </div>
           </div>
 
-          <div className="w-full sm:w-auto text-left sm:text-right bg-slate-50 border-2 border-slate-900 p-2.5 sm:p-4 shrink-0 font-mono flex sm:flex-col justify-between items-center sm:items-end">
+          <div className="w-full sm:w-auto text-left sm:text-right bg-white/10 rounded-xl border border-white/20 p-3 sm:p-4 shrink-0 flex sm:flex-col justify-between items-center sm:items-end">
             <div>
-              <span className="text-[9px] uppercase font-bold text-slate-500 block">Liquid Buffer</span>
-              <div className="text-lg sm:text-xl font-black text-slate-900">{formatINR(liquidCash)}</div>
+              <span className="text-[11px] font-medium text-slate-300 block">Liquid Buffer</span>
+              <div className="text-lg sm:text-xl font-mono font-bold text-white tabular-nums">{formatINR(liquidCash)}</div>
             </div>
           </div>
         </motion.div>
 
         {/* ─── Action Buttons ─── */}
-        <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3 items-center">
+        <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row gap-3 items-center">
           <button
             type="button"
             onClick={resetGame}
-            className="w-full sm:w-auto px-5 py-3 sm:py-3.5 bg-white border-2 border-slate-900 text-slate-700 font-mono font-bold text-xs uppercase btn-press hover:bg-slate-50 transition-colors"
+            className="w-full sm:w-auto px-5 py-3.5 bg-[#FFFDF6] text-[#1B1A2B] font-bold text-sm btn-press hover:bg-[#FFF6D6] transition-colors"
           >
             ← Back / Reroll
           </button>
           <button
             type="button"
             onClick={() => navigateTo('goal_setup')}
-            className="w-full flex-1 py-3.5 sm:py-4 px-6 sm:px-8 bg-slate-900 text-white font-display font-black text-sm sm:text-base uppercase tracking-wider btn-press hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-full flex-1 py-3.5 px-6 sm:px-8 bg-[#1B1A2B] text-[#FFFDF6] font-extrabold text-sm sm:text-base btn-press hover:bg-[#2E2D45] transition-colors cursor-pointer"
           >
             <span>Continue to Financial Goals</span>
-            <span className="ml-2">➔</span>
+            <span className="ml-2">→</span>
           </button>
         </div>
 

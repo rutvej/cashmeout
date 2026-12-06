@@ -154,18 +154,18 @@ export default function MainGameScreen() {
 
   return (
     <motion.div
-      className="min-h-screen bg-mesh-light text-slate-900 flex flex-col p-2.5 sm:p-5 lg:p-6 font-sans overflow-x-hidden"
+      className="min-h-screen bg-mesh-light text-[#1B1A2B] flex flex-col p-2.5 sm:p-5 lg:p-6 font-sans overflow-x-hidden"
       {...pageTransition}
     >
       <div className="w-full max-w-5xl mx-auto space-y-3 sm:space-y-4 flex-1">
 
         {/* ─── Simulation Finished Banner (Guarantee user is never stuck) ─── */}
         {isRetirementReached && (
-          <div className="card-neopop p-3.5 sm:p-4 bg-amber-100 border-2 border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="card-neopop p-3.5 sm:p-4 bg-amber-100 border-2 border-[#1B1A2B] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="text-2xl">🏆</span>
               <div>
-                <span className="font-display font-black text-base sm:text-lg text-slate-900 block">
+                <span className="font-display font-black text-base sm:text-lg text-[#1B1A2B] block">
                   Career Simulation Complete! Reached Age {simulation.currentAge}
                 </span>
                 <span className="text-xs text-slate-700">
@@ -176,7 +176,7 @@ export default function MainGameScreen() {
             <button
               type="button"
               onClick={() => navigateTo('scorecard')}
-              className="w-full sm:w-auto px-5 py-2 sm:px-6 sm:py-2.5 bg-slate-900 text-white font-mono font-bold text-xs btn-press uppercase tracking-wider"
+              className="w-full sm:w-auto px-5 py-2 sm:px-6 sm:py-2.5 bg-[#1B1A2B] text-white font-mono font-bold text-xs btn-press uppercase tracking-wider"
             >
               View Final Scorecard ➔
             </button>
@@ -203,15 +203,15 @@ export default function MainGameScreen() {
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <div className="relative">
                   <ProgressRing percent={progressToRetirement} size={44} stroke={3.5} color="#2563EB" />
-                  <div className="absolute inset-0 flex items-center justify-center font-mono font-black text-base sm:text-lg text-slate-900">
+                  <div className="absolute inset-0 flex items-center justify-center font-mono font-black text-base sm:text-lg text-[#1B1A2B]">
                     {simulation.currentAge}
                   </div>
                 </div>
                 <div>
-                  <div className="font-display font-black text-slate-900 text-sm sm:text-base leading-tight flex items-center gap-1.5 flex-wrap">
+                  <div className="font-display font-black text-[#1B1A2B] text-sm sm:text-base leading-tight flex items-center gap-1.5 flex-wrap">
                     <span>Age {simulation.currentAge}</span>
                     {character.employmentStatus === 'unemployed' && (
-                      <span className="px-1.5 py-0.5 bg-rose-100 border border-slate-900 text-rose-900 text-[9px] sm:text-[10px] font-mono font-bold inline-block">
+                      <span className="px-1.5 py-0.5 bg-rose-100 border border-[#1B1A2B] text-rose-900 text-[9px] sm:text-[10px] font-mono font-bold inline-block">
                         Unemployed (M{character.unemploymentDurationMonths || 1})
                       </span>
                     )}
@@ -223,11 +223,11 @@ export default function MainGameScreen() {
               </div>
 
               {/* Net Worth Hero (compact on mobile) */}
-              <div className="text-right sm:text-left bg-slate-50 border-2 border-slate-900 px-3 py-1.5 sm:px-5 sm:py-2.5">
+              <div className="text-right sm:text-left bg-slate-50 border-2 border-[#1B1A2B] px-3 py-1.5 sm:px-5 sm:py-2.5">
                 <span className="text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
                   Net Worth
                 </span>
-                <span className="text-lg sm:text-2xl font-mono font-black text-slate-900">
+                <span className="text-lg sm:text-2xl font-mono font-black text-[#1B1A2B]">
                   {formatINR(netWorth)}
                 </span>
               </div>
@@ -247,7 +247,7 @@ export default function MainGameScreen() {
                 {simulation.isPaused ? '▶ PLAY' : '⏸ PAUSE'}
               </button>
 
-              <div className="flex bg-white border-2 border-slate-900 p-0.5 shrink-0">
+              <div className="flex bg-white border-2 border-[#1B1A2B] p-0.5 shrink-0">
                 {[1, 2, 5].map((spd) => (
                   <button
                     key={spd}
@@ -255,8 +255,8 @@ export default function MainGameScreen() {
                     onClick={() => setSpeed(spd)}
                     className={`px-2 sm:px-2.5 py-1 text-xs font-mono font-bold transition-all ${
                       simulation.gameSpeed === spd
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#1B1A2B] text-white'
+                        : 'text-slate-600 hover:text-[#1B1A2B]'
                     }`}
                   >
                     {spd}×
@@ -269,10 +269,10 @@ export default function MainGameScreen() {
                 type="button"
                 onClick={() => toggleAutoVacation()}
                 title="Toggle automatic annual vacation without stopping the simulation"
-                className={`px-2 sm:px-2.5 py-1.5 sm:py-2 text-[10px] font-mono font-bold border-2 border-slate-900 btn-press-sm transition-colors shrink-0 ${
+                className={`px-2 sm:px-2.5 py-1.5 sm:py-2 text-[10px] font-mono font-bold border-2 border-[#1B1A2B] btn-press-sm transition-colors shrink-0 ${
                   simulation.autoVacation
                     ? 'bg-blue-600 text-white'
-                    : 'bg-white text-slate-600 hover:text-slate-900'
+                    : 'bg-white text-slate-600 hover:text-[#1B1A2B]'
                 }`}
               >
                 {simulation.autoVacation ? '✈️ AUTO: ON' : '✈️ AUTO: OFF'}
@@ -280,7 +280,7 @@ export default function MainGameScreen() {
 
               {/* Auto-Saved Status Indicator */}
               <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 text-[10px] font-mono font-bold bg-slate-50 border-2 border-slate-900 text-slate-700 shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 text-[10px] font-mono font-bold bg-slate-50 border-2 border-[#1B1A2B] text-slate-700 shrink-0"
                 title="Simulation state is auto-saved to browser storage"
                 data-testid="auto-save-indicator"
               >
@@ -296,7 +296,7 @@ export default function MainGameScreen() {
               <span>Career Journey ({progressToRetirement}%)</span>
               <span>Retire @ {retirementAge}</span>
             </div>
-            <div className="w-full h-2 sm:h-2.5 bg-slate-100 border-2 border-slate-900 overflow-hidden">
+            <div className="w-full h-2 sm:h-2.5 bg-slate-100 border-2 border-[#1B1A2B] overflow-hidden">
               <div
                 className="h-full bg-blue-600 transition-all duration-300"
                 style={{ width: `${progressToRetirement}%` }}
@@ -356,7 +356,7 @@ export default function MainGameScreen() {
           </button>
           <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 min-w-0">
             <span className="text-slate-500 uppercase text-[9px] sm:text-[10px]">Bank Cash:</span>
-            <span className="text-slate-900 font-black truncate">{formatINR(character.liquidCash)}</span>
+            <span className="text-[#1B1A2B] font-black truncate">{formatINR(character.liquidCash)}</span>
           </div>
           {totalEMIs > 0 && (
             <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 min-w-0">
@@ -388,7 +388,7 @@ export default function MainGameScreen() {
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 min-w-0">
             <span className="text-slate-500 uppercase text-[9px] sm:text-[10px]">To Bank:</span>
-            <span className="text-slate-900 font-black truncate">
+            <span className="text-[#1B1A2B] font-black truncate">
               +{formatINR(Math.max(0, (character.monthlySurplus || 0) - totalSIPs))}/mo
             </span>
           </div>
@@ -401,28 +401,28 @@ export default function MainGameScreen() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="card-neopop p-3 sm:p-4 bg-slate-50 border-2 border-slate-900 shadow-hard-sm space-y-2.5 overflow-hidden text-xs font-mono"
+              className="card-neopop p-3 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] shadow-hard-sm space-y-2.5 overflow-hidden text-xs font-mono"
             >
               <div className="flex items-center justify-between border-b border-slate-300 pb-1.5">
                 <div className="flex items-center gap-2">
                   <span className="text-base">📋</span>
-                  <span className="font-display font-black text-xs sm:text-sm uppercase tracking-wider text-slate-900">
+                  <span className="font-display font-black text-xs sm:text-sm uppercase tracking-wider text-[#1B1A2B]">
                     Monthly Outflow Ledger (Itemized Ongoing Costs)
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsOutflowDrawerOpen(false)}
-                  className="px-2 py-0.5 text-[10px] font-bold bg-white border border-slate-900 hover:bg-slate-200 btn-press-sm"
+                  className="px-2 py-0.5 text-[10px] font-bold bg-white border border-[#1B1A2B] hover:bg-slate-200 btn-press-sm"
                 >
                   ✕ Close
                 </button>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
-                <div className="p-2 bg-white border border-slate-900">
+                <div className="p-2 bg-white border border-[#1B1A2B]">
                   <span className="text-[9px] uppercase font-bold text-slate-500 block">🏠 Base Living</span>
-                  <span className="text-xs sm:text-sm font-black text-slate-900">{formatINR(outflowBreakdown.baseLiving)}</span>
+                  <span className="text-xs sm:text-sm font-black text-[#1B1A2B]">{formatINR(outflowBreakdown.baseLiving)}</span>
                 </div>
                 <div className={`p-2 border ${outflowBreakdown.hasCar ? 'bg-blue-50 border-blue-900 text-blue-950' : 'bg-slate-100 border-slate-300 text-slate-400'}`}>
                   <span className="text-[9px] uppercase font-bold block">🚗 Car Upkeep</span>
@@ -436,7 +436,7 @@ export default function MainGameScreen() {
                   <span className="text-[9px] uppercase font-bold block">💍 Spouse Addon</span>
                   <span className="text-xs sm:text-sm font-black">{outflowBreakdown.isMarried ? formatINR(outflowBreakdown.spouseAddon) : '₹0'}</span>
                 </div>
-                <div className={`p-2 border ${outflowBreakdown.loanEMIs > 0 ? 'bg-rose-50 border-rose-900 text-rose-900' : 'bg-white border-slate-900 text-slate-900'} col-span-2 sm:col-span-1`}>
+                <div className={`p-2 border ${outflowBreakdown.loanEMIs > 0 ? 'bg-rose-50 border-rose-900 text-rose-900' : 'bg-white border-[#1B1A2B] text-[#1B1A2B]'} col-span-2 sm:col-span-1`}>
                   <span className="text-[9px] uppercase font-bold text-slate-500 block">💳 Loan EMIs</span>
                   <span className="text-xs sm:text-sm font-black">{formatINR(outflowBreakdown.loanEMIs)}</span>
                 </div>
@@ -444,10 +444,10 @@ export default function MainGameScreen() {
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-1 border-t border-slate-200 text-[11px] gap-1">
                 <span className="text-slate-600">
-                  Fixed Expenses: <strong className="text-slate-900">{formatINR(outflowBreakdown.totalFixed)}/mo</strong>
-                  {totalInsurance > 0 && <span> · Insurance: <strong className="text-slate-900">{formatINR(totalInsurance)}/mo</strong></span>}
+                  Fixed Expenses: <strong className="text-[#1B1A2B]">{formatINR(outflowBreakdown.totalFixed)}/mo</strong>
+                  {totalInsurance > 0 && <span> · Insurance: <strong className="text-[#1B1A2B]">{formatINR(totalInsurance)}/mo</strong></span>}
                 </span>
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-[#1B1A2B]">
                   Total Monthly Recurring Outflow: <span className="font-black text-rose-700">{formatINR(character.totalMonthlyOutflow)}/mo</span>
                 </span>
               </div>
@@ -456,7 +456,7 @@ export default function MainGameScreen() {
         </AnimatePresence>
 
         {/* ─── Tabs Navigation (Strict Grid: Zero Overflow Guarantee) ─── */}
-        <div className="grid grid-cols-4 border-b-2 border-slate-900 gap-0.5 sm:gap-1">
+        <div className="grid grid-cols-4 border-b-2 border-[#1B1A2B] gap-0.5 sm:gap-1">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -464,10 +464,10 @@ export default function MainGameScreen() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab((prev) => (prev === tab.id ? null : tab.id))}
-                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-tight sm:tracking-wider border-t-2 border-x-2 border-slate-900 transition-all text-center cursor-pointer ${
+                className={`flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-tight sm:tracking-wider border-t-2 border-x-2 border-[#1B1A2B] transition-all text-center cursor-pointer ${
                   isActive
-                    ? 'bg-white text-slate-900 -mb-[2px] shadow-sm font-black'
-                    : 'bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200'
+                    ? 'bg-white text-[#1B1A2B] -mb-[2px] shadow-sm font-black'
+                    : 'bg-slate-100 text-slate-500 hover:text-[#1B1A2B] hover:bg-slate-200'
                 }`}
               >
                 <span>{tab.icon}</span>
@@ -480,19 +480,19 @@ export default function MainGameScreen() {
 
         {/* ─── Tab 1: Goals ─── */}
         {activeTab === 'goals' && (
-          <div className="space-y-2.5 sm:space-y-3 bg-white p-3 sm:p-4 border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a]">
+          <div className="space-y-2.5 sm:space-y-3 bg-white p-3 sm:p-4 border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B]">
             {/* Header with Title & Explicit Close (X) button */}
-            <div className="flex items-center justify-between pb-2 border-b-2 border-slate-900">
+            <div className="flex items-center justify-between pb-2 border-b-2 border-[#1B1A2B]">
               <div className="flex items-center gap-2">
                 <span className="text-base sm:text-lg">🎯</span>
-                <h3 className="font-display font-black text-sm sm:text-base text-slate-900 uppercase">
+                <h3 className="font-display font-black text-sm sm:text-base text-[#1B1A2B] uppercase">
                   Financial Goals Portfolio
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab(null)}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-slate-900 text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
+                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-[#1B1A2B] text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
                 title="Hide Goals Panel (X)"
               >
                 <span>✕</span>
@@ -512,9 +512,9 @@ export default function MainGameScreen() {
                     key={f.id}
                     type="button"
                     onClick={() => setGoalFilter(f.id)}
-                    className={`px-2 py-1 border border-slate-900 transition-colors ${
+                    className={`px-2 py-1 border border-[#1B1A2B] transition-colors ${
                       goalFilter === f.id
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-[#1B1A2B] text-white'
                         : 'bg-white text-slate-700 hover:bg-slate-100'
                     }`}
                   >
@@ -530,7 +530,7 @@ export default function MainGameScreen() {
                     pause();
                     setIsVentureModalOpen(true);
                   }}
-                  className="flex-1 sm:flex-none px-3 sm:px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white border-2 border-slate-900 text-[11px] sm:text-xs font-mono font-bold btn-press shadow-[2px_2px_0px_#0f172a] text-center"
+                  className="flex-1 sm:flex-none px-3 sm:px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white border-2 border-[#1B1A2B] text-[11px] sm:text-xs font-mono font-bold btn-press shadow-[3px_3px_0_#1B1A2B] text-center"
                 >
                   + New Venture / Side Hustle
                 </button>
@@ -540,7 +540,7 @@ export default function MainGameScreen() {
                     pause();
                     setIsAdjustingAllocations(true);
                   }}
-                  className="flex-1 sm:flex-none px-3 sm:px-3.5 py-1.5 bg-white border-2 border-slate-900 text-[11px] sm:text-xs font-mono font-bold btn-press-sm hover:bg-slate-50 text-center"
+                  className="flex-1 sm:flex-none px-3 sm:px-3.5 py-1.5 bg-white border-2 border-[#1B1A2B] text-[11px] sm:text-xs font-mono font-bold btn-press-sm hover:bg-slate-50 text-center"
                 >
                   ⚙️ Adjust SIPs & Redirections
                 </button>
@@ -578,7 +578,7 @@ export default function MainGameScreen() {
                             {goal.icon}
                           </span>
                           <div className="min-w-0">
-                            <div className="font-display font-black text-xs sm:text-sm text-slate-900 truncate">
+                            <div className="font-display font-black text-xs sm:text-sm text-[#1B1A2B] truncate">
                               {goal.name}
                             </div>
                             <div className="text-[10px] sm:text-[11px] font-mono font-bold text-emerald-800 truncate">
@@ -614,7 +614,7 @@ export default function MainGameScreen() {
                           <span className="text-[9px] uppercase tracking-wider text-slate-500 block">
                             Lifetime Generated
                           </span>
-                          <span className="text-sm sm:text-base font-black text-slate-900 block">
+                          <span className="text-sm sm:text-base font-black text-[#1B1A2B] block">
                             +{formatINR(goal.lifetimeEarnings || 0)}
                           </span>
                         </div>
@@ -665,9 +665,9 @@ export default function MainGameScreen() {
                             type="button"
                             onClick={() => scaleVenture(goal.id)}
                             disabled={!canScale}
-                            className={`w-full py-1.5 px-3 text-[10px] sm:text-xs font-mono font-bold uppercase border border-slate-900 text-center transition-all ${
+                            className={`w-full py-1.5 px-3 text-[10px] sm:text-xs font-mono font-bold uppercase border border-[#1B1A2B] text-center transition-all ${
                               canScale
-                                ? 'bg-purple-600 hover:bg-purple-700 text-white btn-press shadow-[2px_2px_0px_#0f172a]'
+                                ? 'bg-purple-600 hover:bg-purple-700 text-white btn-press shadow-[3px_3px_0_#1B1A2B]'
                                 : 'bg-slate-200 text-slate-500 cursor-not-allowed'
                             }`}
                           >
@@ -687,7 +687,7 @@ export default function MainGameScreen() {
                     <div
                       key={goal.id}
                       className={`card-neopop-sm p-3 sm:p-4 space-y-2 sm:space-y-3 bg-white border-2 ${
-                        isReadyToLaunch ? 'border-emerald-600 shadow-[3px_3px_0px_#059669]' : 'border-slate-900'
+                        isReadyToLaunch ? 'border-emerald-600 shadow-[3px_3px_0px_#059669]' : 'border-[#1B1A2B]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -699,7 +699,7 @@ export default function MainGameScreen() {
                             </div>
                           </div>
                           <div className="min-w-0">
-                            <div className="font-display font-black text-xs sm:text-sm text-slate-900 truncate">
+                            <div className="font-display font-black text-xs sm:text-sm text-[#1B1A2B] truncate">
                               {goal.name}
                             </div>
                             <div className="text-[10px] sm:text-[11px] font-mono font-bold text-purple-700 truncate">
@@ -713,12 +713,12 @@ export default function MainGameScreen() {
                             <button
                               type="button"
                               onClick={() => launchVenture(goal.id)}
-                              className="text-[9px] sm:text-[10px] font-mono font-black px-2 py-0.5 bg-emerald-500 text-white border border-slate-900 animate-pulse uppercase tracking-wider btn-press"
+                              className="text-[9px] sm:text-[10px] font-mono font-black px-2 py-0.5 bg-emerald-500 text-white border border-[#1B1A2B] animate-pulse uppercase tracking-wider btn-press"
                             >
                               🚀 LAUNCH NOW!
                             </button>
                           ) : (
-                            <span className="text-[8px] sm:text-[9px] font-mono font-bold px-1.5 sm:px-2 py-0.5 bg-purple-100 border border-slate-900 text-purple-900">
+                            <span className="text-[8px] sm:text-[9px] font-mono font-bold px-1.5 sm:px-2 py-0.5 bg-purple-100 border border-[#1B1A2B] text-purple-900">
                               🌱 INCUBATING ({pct}%)
                             </span>
                           )}
@@ -731,7 +731,7 @@ export default function MainGameScreen() {
                           <span className="text-emerald-700">{formatINR(goal.currentAmount || 0)}</span>
                           <span className="text-slate-600">Target: {formatINR(target)}</span>
                         </div>
-                        <div className="w-full h-1.5 sm:h-2 bg-slate-100 border border-slate-900 overflow-hidden">
+                        <div className="w-full h-1.5 sm:h-2 bg-slate-100 border border-[#1B1A2B] overflow-hidden">
                           <div
                             className="h-full transition-all duration-300"
                             style={{ width: `${pct}%`, backgroundColor: ringColor }}
@@ -744,14 +744,14 @@ export default function MainGameScreen() {
                         <button
                           type="button"
                           onClick={() => launchVenture(goal.id)}
-                          className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-black text-xs uppercase tracking-wider border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a] btn-press text-center"
+                          className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-black text-xs uppercase tracking-wider border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] btn-press text-center"
                         >
                           🚀 Launch Active Asset ({goal.projectedNetMonthly})
                         </button>
                       ) : (
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-1 border-t border-slate-200 text-[10px] sm:text-xs font-mono gap-0.5 sm:gap-1">
                           <div className="text-slate-600 truncate">
-                            SIP: <strong className="text-slate-900 font-bold">{formatINR(effectiveSIP)}</strong>
+                            SIP: <strong className="text-[#1B1A2B] font-bold">{formatINR(effectiveSIP)}</strong>
                             {bonusSIP > 0 && (
                               <span className="text-emerald-700 font-bold ml-1">(+{formatINR(bonusSIP)} ↪)</span>
                             )}
@@ -771,7 +771,7 @@ export default function MainGameScreen() {
                       setSelectedGoalIdForSetup(goal.id);
                       setIsAdjustingAllocations(true);
                     }}
-                    className="card-neopop-sm p-3 bg-white hover:bg-slate-50 border-2 border-slate-900 cursor-pointer transition-all space-y-2 group shadow-[2px_2px_0px_#0f172a]"
+                    className="card-neopop-sm p-3 bg-white hover:bg-slate-50 border-2 border-[#1B1A2B] cursor-pointer transition-all space-y-2 group shadow-[3px_3px_0_#1B1A2B]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -783,10 +783,10 @@ export default function MainGameScreen() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-display font-black text-xs sm:text-sm text-slate-900 truncate">
+                            <span className="font-display font-black text-xs sm:text-sm text-[#1B1A2B] truncate">
                               {goal.name}
                             </span>
-                            <span className="text-[8px] font-mono font-bold px-1.5 py-0.2 bg-slate-100 border border-slate-900 text-slate-700 uppercase">
+                            <span className="text-[8px] font-mono font-bold px-1.5 py-0.2 bg-slate-100 border border-[#1B1A2B] text-slate-700 uppercase">
                               {goal.category}
                             </span>
                           </div>
@@ -798,17 +798,17 @@ export default function MainGameScreen() {
 
                       {/* Right summary stats */}
                       <div className="text-right shrink-0">
-                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 bg-slate-100 border border-slate-900 text-slate-800">
+                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 bg-slate-100 border border-[#1B1A2B] text-slate-800">
                           {pct}% {goal.targetAge ? `· Age ${goal.targetAge}` : ''}
                         </span>
-                        <div className="text-[11px] font-mono font-black text-slate-900 mt-0.5">
+                        <div className="text-[11px] font-mono font-black text-[#1B1A2B] mt-0.5">
                           {formatINR(current)} / {formatINR(target)}
                         </div>
                       </div>
                     </div>
 
                     {/* Amount Progress Bar */}
-                    <div className="w-full h-1.5 bg-slate-100 border border-slate-900 overflow-hidden">
+                    <div className="w-full h-1.5 bg-slate-100 border border-[#1B1A2B] overflow-hidden">
                       <div
                         className="h-full transition-all duration-300"
                         style={{ width: `${pct}%`, backgroundColor: ringColor }}
@@ -825,12 +825,12 @@ export default function MainGameScreen() {
         {activeTab === 'career' && (
           <div className="card-neopop p-3.5 sm:p-5 space-y-4 bg-white">
             {/* Header & Status */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-slate-900 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#1B1A2B] pb-3">
               <div>
                 <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
                   Current Career Profile
                 </span>
-                <h3 className="font-display font-black text-lg text-slate-900 flex items-center gap-2 flex-wrap">
+                <h3 className="font-display font-black text-lg text-[#1B1A2B] flex items-center gap-2 flex-wrap">
                   <span>{character.jobTitle}</span>
                   {character.employmentStatus === 'unemployed' ? (
                     <span className="px-2 py-0.5 bg-rose-100 border border-rose-900 text-rose-900 text-[10px] font-mono font-bold">
@@ -852,7 +852,7 @@ export default function MainGameScreen() {
                     pause();
                     setIsUpskillingModalOpen(true);
                   }}
-                  className="px-3 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a]"
+                  className="px-3 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B]"
                 >
                   🎓 Upskill Hub
                 </button>
@@ -862,14 +862,14 @@ export default function MainGameScreen() {
                     pause();
                     setIsJobMarketModalOpen(true);
                   }}
-                  className="px-3 sm:px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a]"
+                  className="px-3 sm:px-4 py-2 bg-[#1B1A2B] hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B]"
                 >
                   💼 Job Market
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab(null)}
-                  className="px-2.5 py-2 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-slate-900 text-xs font-mono font-black uppercase btn-press-sm cursor-pointer transition-colors"
+                  className="px-2.5 py-2 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-[#1B1A2B] text-xs font-mono font-black uppercase btn-press-sm cursor-pointer transition-colors"
                   title="Hide Career Tab (X)"
                 >
                   ✕
@@ -880,16 +880,16 @@ export default function MainGameScreen() {
             {/* Experience Meter & Skill Rating Gauge Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Experience Meter */}
-              <div className="p-3.5 bg-slate-50 border-2 border-slate-900 space-y-2">
+              <div className="p-3.5 bg-slate-50 border-2 border-[#1B1A2B] space-y-2">
                 <div className="flex justify-between items-center text-xs font-mono">
                   <span className="text-slate-500 text-[10px] uppercase font-bold">Years of Experience</span>
-                  <span className="text-sm font-black text-slate-900">
+                  <span className="text-sm font-black text-[#1B1A2B]">
                     {character.yearsOfExperience || 0} Years
                   </span>
                 </div>
                 {/* Progress bar towards Senior (3y), Lead (6y), Principal (10y) */}
                 <div className="space-y-1">
-                  <div className="w-full h-2.5 bg-white border border-slate-900 overflow-hidden">
+                  <div className="w-full h-2.5 bg-white border border-[#1B1A2B] overflow-hidden">
                     <div
                       className="h-full bg-blue-600 transition-all duration-300"
                       style={{
@@ -907,11 +907,11 @@ export default function MainGameScreen() {
               </div>
 
               {/* Skill Rating Gauge */}
-              <div className="p-3.5 bg-slate-50 border-2 border-slate-900 space-y-2">
+              <div className="p-3.5 bg-slate-50 border-2 border-[#1B1A2B] space-y-2">
                 <div className="flex justify-between items-center text-xs font-mono">
                   <span className="text-slate-500 text-[10px] uppercase font-bold">Skill Level Rating</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-base font-black text-slate-900">
+                    <span className="text-base font-black text-[#1B1A2B]">
                       {(character.skillLevel || 1.0).toFixed(1)}
                     </span>
                     <span className="text-xs text-slate-500">/ 5.0</span>
@@ -926,7 +926,7 @@ export default function MainGameScreen() {
                 </div>
 
                 <div className="flex items-center justify-between text-[10px] font-mono pt-0.5">
-                  <span className="px-1.5 py-0.5 bg-slate-900 text-white font-bold uppercase text-[9px]">
+                  <span className="px-1.5 py-0.5 bg-[#1B1A2B] text-white font-bold uppercase text-[9px]">
                     {(character.skillLevel || 1.0) >= 4.2
                       ? 'Tier 4: Principal / Director'
                       : (character.skillLevel || 1.0) >= 3.2
@@ -947,7 +947,7 @@ export default function MainGameScreen() {
                     <span className="px-1.5 py-0.5 bg-purple-600 text-white font-mono font-bold text-[9px] uppercase tracking-wider">
                       Course In Progress
                     </span>
-                    <h4 className="font-display font-black text-slate-900 text-sm pt-1">
+                    <h4 className="font-display font-black text-[#1B1A2B] text-sm pt-1">
                       {character.activeCourse.courseName}
                     </h4>
                     <div className="text-xs font-mono text-slate-600">
@@ -996,7 +996,7 @@ export default function MainGameScreen() {
                 ].map(([label, val]) => (
                   <div key={label} className="flex justify-between py-1 border-b border-slate-200">
                     <span className="text-slate-600 font-medium">{label}</span>
-                    <span className="text-slate-900 font-bold capitalize truncate max-w-[180px] text-right">{val}</span>
+                    <span className="text-[#1B1A2B] font-bold capitalize truncate max-w-[180px] text-right">{val}</span>
                   </div>
                 ))}
               </div>
@@ -1017,13 +1017,13 @@ export default function MainGameScreen() {
 
             {/* Phase 5: Household Partner Economics (if married) */}
             {character.assetMaintenanceState?.isMarried && character.assetMaintenanceState?.spouse && (
-              <div className="p-3 sm:p-4 bg-rose-50/60 border-2 border-slate-900 shadow-hard-sm space-y-2 mt-2">
+              <div className="p-3 sm:p-4 bg-rose-50/60 border-2 border-[#1B1A2B] shadow-hard-sm space-y-2 mt-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-rose-200 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xl">💍</span>
                     <div>
                       <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Married Household Economics</span>
-                      <h4 className="font-display font-black text-sm text-slate-900">
+                      <h4 className="font-display font-black text-sm text-[#1B1A2B]">
                         {character.assetMaintenanceState.spouse.name} · <span className="text-slate-700 font-mono text-xs">{character.assetMaintenanceState.spouse.profession}</span>
                       </h4>
                     </div>
@@ -1034,40 +1034,40 @@ export default function MainGameScreen() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center pt-1">
-                  <div className="p-1.5 bg-white border border-slate-900">
+                  <div className="p-1.5 bg-white border border-[#1B1A2B]">
                     <span className="text-[8px] uppercase text-slate-500 block">Spouse Take-Home</span>
                     <span className="font-bold text-emerald-700">+{formatINR(character.assetMaintenanceState.spouse.monthlyTakeHome)}/mo</span>
                   </div>
-                  <div className="p-1.5 bg-white border border-slate-900">
+                  <div className="p-1.5 bg-white border border-[#1B1A2B]">
                     <span className="text-[8px] uppercase text-slate-500 block">Spouse Living Addon</span>
                     <span className="font-bold text-rose-700">+{formatINR(character.assetMaintenanceState.spouse.addedHouseholdExpenses)}/mo</span>
                   </div>
-                  <div className="p-1.5 bg-white border border-slate-900">
+                  <div className="p-1.5 bg-white border border-[#1B1A2B]">
                     <span className="text-[8px] uppercase text-slate-500 block">Surplus Impact</span>
                     <span className={`font-black ${character.assetMaintenanceState.spouse.netSurplusDelta >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
                       {character.assetMaintenanceState.spouse.netSurplusDelta >= 0 ? `+${formatINR(character.assetMaintenanceState.spouse.netSurplusDelta)}/mo` : `-${formatINR(Math.abs(character.assetMaintenanceState.spouse.netSurplusDelta))}/mo`}
                     </span>
                   </div>
-                  <div className="p-1.5 bg-white border border-slate-900">
+                  <div className="p-1.5 bg-white border border-[#1B1A2B]">
                     <span className="text-[8px] uppercase text-slate-500 block">Joint Household CTC</span>
-                    <span className="font-black text-slate-900">{formatINR((character.monthlyTakeHome || 0) + (character.assetMaintenanceState.spouse.monthlyTakeHome || 0))}/mo</span>
+                    <span className="font-black text-[#1B1A2B]">{formatINR((character.monthlyTakeHome || 0) + (character.assetMaintenanceState.spouse.monthlyTakeHome || 0))}/mo</span>
                   </div>
                 </div>
               </div>
             )}
 
             {/* Phase 5: Itemized Outflow Ledger in Profile Tab */}
-            <div className="p-3 sm:p-4 bg-slate-50 border-2 border-slate-900 space-y-2 mt-2 font-mono text-xs">
+            <div className="p-3 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] space-y-2 mt-2 font-mono text-xs">
               <div className="flex items-center justify-between border-b border-slate-300 pb-1">
-                <span className="font-display font-black text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                <span className="font-display font-black text-xs uppercase tracking-wider text-[#1B1A2B] flex items-center gap-1.5">
                   <span>📊</span> Monthly Recurring Outflows Breakdown
                 </span>
                 <span className="text-[10px] text-slate-500 font-bold">Ledger</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center pt-1">
-                <div className="p-1.5 bg-white border border-slate-900">
+                <div className="p-1.5 bg-white border border-[#1B1A2B]">
                   <span className="text-[8px] uppercase text-slate-500 block">Base Living</span>
-                  <span className="font-bold text-slate-900">{formatINR(outflowBreakdown.baseLiving)}</span>
+                  <span className="font-bold text-[#1B1A2B]">{formatINR(outflowBreakdown.baseLiving)}</span>
                 </div>
                 <div className={`p-1.5 border ${outflowBreakdown.hasCar ? 'bg-blue-50 border-blue-900 text-blue-950 font-bold' : 'bg-slate-100 border-slate-300 text-slate-400'}`}>
                   <span className="text-[8px] uppercase block">Car Upkeep</span>
@@ -1081,7 +1081,7 @@ export default function MainGameScreen() {
                   <span className="text-[8px] uppercase block">Spouse Addon</span>
                   <span>{outflowBreakdown.isMarried ? formatINR(outflowBreakdown.spouseAddon) : '₹0'}</span>
                 </div>
-                <div className={`p-1.5 border ${outflowBreakdown.loanEMIs > 0 ? 'bg-rose-50 border-rose-900 text-rose-900 font-bold' : 'bg-white border-slate-900 text-slate-900'} col-span-2 sm:col-span-1`}>
+                <div className={`p-1.5 border ${outflowBreakdown.loanEMIs > 0 ? 'bg-rose-50 border-rose-900 text-rose-900 font-bold' : 'bg-white border-[#1B1A2B] text-[#1B1A2B]'} col-span-2 sm:col-span-1`}>
                   <span className="text-[8px] uppercase text-slate-500 block">Loan EMIs</span>
                   <span>{formatINR(outflowBreakdown.loanEMIs)}</span>
                 </div>
@@ -1097,14 +1097,14 @@ export default function MainGameScreen() {
         {/* ─── Tab 3: Loans ─── */}
         {activeTab === 'loans' && (
           <div className="card-neopop p-3.5 sm:p-5 space-y-3 sm:space-y-4 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-              <h3 className="font-display font-black text-sm uppercase tracking-wider text-slate-900">
+            <div className="flex items-center justify-between border-b-2 border-[#1B1A2B] pb-2">
+              <h3 className="font-display font-black text-sm uppercase tracking-wider text-[#1B1A2B]">
                 Active Debt & Liabilities
               </h3>
               <button
                 type="button"
                 onClick={() => setActiveTab(null)}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-slate-900 text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
+                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-[#1B1A2B] text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
                 title="Hide Loans Tab (X)"
               >
                 <span>✕</span>
@@ -1118,12 +1118,12 @@ export default function MainGameScreen() {
                 {character.loans.map((loan) => (
                   <div
                     key={loan.id}
-                    className="p-3 sm:p-4 bg-slate-50 border-2 border-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
+                    className="p-3 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
                   >
                     <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                      <div className="font-bold text-slate-900 text-sm truncate">{loan.name}</div>
+                      <div className="font-bold text-[#1B1A2B] text-sm truncate">{loan.name}</div>
                       <div className="text-slate-600 text-[11px] sm:text-xs">
-                        Remaining: <strong className="text-slate-900 font-mono">{formatINR(loan.principalRemaining)}</strong> at {formatPercent(loan.interestRateAnnual)} p.a.
+                        Remaining: <strong className="text-[#1B1A2B] font-mono">{formatINR(loan.principalRemaining)}</strong> at {formatPercent(loan.interestRateAnnual)} p.a.
                       </div>
                       <div className="text-slate-500 font-mono text-[10px] sm:text-[11px]">
                         EMI: {formatINR(loan.emi)}/mo · {loan.tenureMonthsRemaining} mos left
@@ -1151,14 +1151,14 @@ export default function MainGameScreen() {
         {/* ─── Tab 4: Insurance ─── */}
         {activeTab === 'insurance' && (
           <div className="card-neopop p-3.5 sm:p-5 space-y-3 sm:space-y-4 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-slate-900 pb-2">
-              <h3 className="font-display font-black text-sm uppercase tracking-wider text-slate-900">
+            <div className="flex items-center justify-between border-b-2 border-[#1B1A2B] pb-2">
+              <h3 className="font-display font-black text-sm uppercase tracking-wider text-[#1B1A2B]">
                 Risk Protection Status
               </h3>
               <button
                 type="button"
                 onClick={() => setActiveTab(null)}
-                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-slate-900 text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
+                className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 hover:text-rose-900 border-2 border-[#1B1A2B] text-xs font-mono font-black uppercase flex items-center gap-1 btn-press-sm cursor-pointer transition-colors"
                 title="Hide Insurance Tab (X)"
               >
                 <span>✕</span>
@@ -1167,16 +1167,16 @@ export default function MainGameScreen() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {[insurance.health, insurance.termLife].map((ins) => (
-                <div key={ins.name} className="p-3 sm:p-4 bg-slate-50 border-2 border-slate-900 space-y-1.5 sm:space-y-2 text-xs">
+                <div key={ins.name} className="p-3 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] space-y-1.5 sm:space-y-2 text-xs">
                   <div className="flex justify-between items-center gap-2">
-                    <span className="font-bold text-slate-900 truncate">{ins.name}</span>
-                    <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-2 py-0.5 border border-slate-900 shrink-0 ${
+                    <span className="font-bold text-[#1B1A2B] truncate">{ins.name}</span>
+                    <span className={`text-[9px] sm:text-[10px] font-mono font-bold px-2 py-0.5 border border-[#1B1A2B] shrink-0 ${
                       ins.isPurchased ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-600'
                     }`}>
                       {ins.isPurchased ? 'ACTIVE' : 'INACTIVE'}
                     </span>
                   </div>
-                  <div className="text-slate-900 font-mono font-bold pt-1 text-[11px] sm:text-xs">
+                  <div className="text-[#1B1A2B] font-mono font-bold pt-1 text-[11px] sm:text-xs">
                     Premium: {formatINR(ins.monthlyPremium)}/mo · Cover: {formatINR(ins.sumInsured)}
                   </div>
                 </div>
@@ -1257,7 +1257,7 @@ export default function MainGameScreen() {
 
       {/* ─── Allocation Adjustment & Goal Growth Modal ─── */}
       {isAdjustingAllocations && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
           <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto card-neopop bg-white overflow-x-hidden">
             <FinancialSetupScreen
               isModal={true}
