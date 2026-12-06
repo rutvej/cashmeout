@@ -15,7 +15,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Reset (CashMeOut Sky-Mist & Deep Ink) ─── */
+/* ─── Base Reset (Dark Midnight Ink + Warm Yellow) ─── */
 html, body {
   margin: 0;
   padding: 0;
@@ -23,15 +23,15 @@ html, body {
   max-width: 100%;
   -webkit-text-size-adjust: 100%;
   box-sizing: border-box;
-  background-color: #E8F0FE;
+  background-color: #121624;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #E8F0FE;
-  color: #141B29;
+  background-color: #121624;
+  color: #FFFDF9;
 }
 
 *, *:before, *:after {
@@ -47,23 +47,24 @@ body {
   scrollbar-width: none;
 }
 
-/* ─── CashMeOut Cool Sky-Mist Stage with Subtle Dot-Grid ─── */
+/* ─── Dark Stage Background with Cash PNG Pattern & Yellow Glow ─── */
 .bg-mesh-light {
-  background-color: #E8F0FE;
+  background-color: #121624;
   background-image:
-    radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.75) 0%, transparent 50%),
-    radial-gradient(ellipse at 85% 90%, rgba(147, 197, 253, 0.35) 0%, transparent 50%),
-    radial-gradient(#141B29 0.85px, transparent 0.85px);
-  background-size: 100% 100%, 100% 100%, 22px 22px;
+    url('./assets/cash-bg-tile.png'),
+    radial-gradient(ellipse at 20% 15%, rgba(246, 178, 58, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, rgba(52, 211, 153, 0.08) 0%, transparent 50%);
+  background-size: 380px 380px, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
 }
 
-/* ─── CashMeOut Tactile Paper Cards ─── */
+/* ─── Crisp Paper Cards with Warm Yellow Offset Shadow ─── */
 .card-neopop {
   background-color: #FFFDF9;
   color: #141B29;
-  border: 2.5px solid #141B29;
+  border: 2.5px solid #0B0E18;
   border-radius: 20px;
-  box-shadow: 5px 5px 0px #141B29;
+  box-shadow: 5px 5px 0px #F6B23A;
   max-width: 100%;
   box-sizing: border-box;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -71,70 +72,70 @@ body {
 
 .card-neopop:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0px #141B29;
+  box-shadow: 6px 6px 0px #F6B23A;
 }
 
 .card-neopop-sm {
   background-color: #FFFDF9;
   color: #141B29;
-  border: 2px solid #141B29;
+  border: 2px solid #0B0E18;
   border-radius: 16px;
-  box-shadow: 4px 4px 0px #141B29;
+  box-shadow: 4px 4px 0px #F6B23A;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* ─── CashMeOut Tactile Buttons ─── */
+/* ─── Tactile Buttons with Yellow Offset Shadow ─── */
 .btn-press {
-  border: 2.5px solid #141B29;
+  border: 2.5px solid #0B0E18;
   border-radius: 14px;
-  box-shadow: 0 5px 0px #141B29;
+  box-shadow: 0 5px 0px #F6B23A;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
 }
 
 .btn-press:hover {
   transform: translateY(-1.5px);
-  box-shadow: 0 6.5px 0px #141B29;
+  box-shadow: 0 6.5px 0px #F6B23A;
 }
 
 .btn-press:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0px #141B29;
+  box-shadow: 0 1px 0px #F6B23A;
 }
 
 .btn-press-sm {
-  border: 2px solid #141B29;
+  border: 2px solid #0B0E18;
   border-radius: 9999px;
-  box-shadow: 0 3px 0px #141B29;
+  box-shadow: 0 3px 0px #F6B23A;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .btn-press-sm:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0px #141B29;
+  box-shadow: 0 1px 0px #F6B23A;
 }
 
 .sticker-highlight {
   display: inline-block;
-  background-color: #FDE68A;
+  background-color: #F6B23A;
   color: #141B29;
-  border: 2.5px solid #141B29;
+  border: 2.5px solid #0B0E18;
   border-radius: 12px;
-  padding: 0 0.2em;
-  box-shadow: 4px 4px 0px #141B29;
+  padding: 0 0.22em;
+  box-shadow: 4px 4px 0px #FFFDF9;
   transform: rotate(-1.5deg);
 }
 
 .sticker-pill {
   display: inline-flex;
   align-items: center;
-  background-color: #FFFDF9;
-  color: #141B29;
-  border: 2px solid #141B29;
+  background-color: #1C2236;
+  color: #FDE68A;
+  border: 2px solid #F6B23A;
   border-radius: 999px;
   padding: 4px 12px;
   font-weight: 700;
-  box-shadow: 2.5px 2.5px 0px #141B29;
+  box-shadow: 2.5px 2.5px 0px #0B0E18;
 }
 
 /* ─── Gold Bar ─── */

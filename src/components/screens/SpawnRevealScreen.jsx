@@ -91,15 +91,15 @@ export default function SpawnRevealScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
+        <div className="flex items-center justify-between pb-3 border-b border-white/15">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-medium text-slate-500">
+            <span className="w-2 h-2 rounded-full bg-[#F6B23A] animate-pulse" />
+            <span className="text-xs font-semibold text-[#FDE68A]">
               Character Profile Revealed
             </span>
           </div>
-          <div className="text-xs font-mono text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200/80">
-            Seed <span className="text-emerald-700 font-semibold">#{seed}</span>
+          <div className="text-xs font-mono text-[#FFFDF9] bg-[#1C2236] px-2.5 py-1 rounded-full border border-[#F6B23A]/60">
+            Seed <span className="text-[#F6B23A] font-semibold">#{seed}</span>
           </div>
         </div>
 
@@ -231,7 +231,7 @@ export default function SpawnRevealScreen() {
           <button
             type="button"
             onClick={() => navigateTo('goal_setup')}
-            className="w-full flex-1 py-3.5 px-6 sm:px-8 bg-[#141B29] text-[#FFFDF9] font-extrabold text-sm sm:text-base btn-press hover:bg-[#283347] transition-colors cursor-pointer"
+            className="w-full flex-1 py-3.5 px-6 sm:px-8 bg-[#F6B23A] text-[#141B29] font-extrabold text-sm sm:text-base btn-press hover:bg-[#FDE68A] transition-colors cursor-pointer"
           >
             <span>Continue to Financial Goals</span>
             <span className="ml-2">→</span>

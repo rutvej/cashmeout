@@ -49,15 +49,15 @@ export default function GoalSetupScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-[2.5px] border-[#141B29] gap-2 sm:gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-white/15 gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#141B29]" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#141B29]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F6B23A]" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#FDE68A]">
                 Life Goals Roadmap
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#141B29]">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#FFFDF9]">
               Your Milestones &amp; Targets
             </h1>
           </div>
@@ -75,7 +75,7 @@ export default function GoalSetupScreen() {
 
         {/* ─── Recurring & Dynamic Goals ─── */}
         <div className="space-y-2.5 sm:space-y-3">
-          <div className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-700 flex items-center gap-2">
+          <div className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#FDE68A] flex items-center gap-2">
             <span>🔄</span> Recurring & Dynamic Goals
           </div>
 
@@ -154,7 +154,7 @@ export default function GoalSetupScreen() {
 
         {/* ─── One-Time Milestones ─── */}
         <div className="space-y-2.5 sm:space-y-3">
-          <div className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-700 flex items-center gap-2">
+          <div className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#FDE68A] flex items-center gap-2">
             <span>🎯</span> One-Time Milestones (Target Dates)
           </div>
 
@@ -208,7 +208,7 @@ export default function GoalSetupScreen() {
             <button
               type="button"
               onClick={() => startInstantSimulation()}
-              className="p-4 bg-[#141B29] hover:bg-[#283347] text-[#FFFDF9] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
+              className="p-4 bg-[#F6B23A] hover:bg-[#FDE68A] text-[#141B29] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
             >
               <span className="font-extrabold text-sm sm:text-base flex items-center gap-2">
                 <span>⚡</span> Start Simulation Instantly
@@ -236,7 +236,7 @@ export default function GoalSetupScreen() {
             <button
               type="button"
               onClick={() => navigateTo('spawn_reveal')}
-              className="px-4 py-2 bg-transparent text-[#141B29]/80 hover:text-[#141B29] font-bold text-xs transition-colors"
+              className="px-4 py-2 bg-transparent text-[#FDE68A]/80 hover:text-[#FDE68A] font-bold text-xs transition-colors"
             >
               ← Back to Profile
             </button>

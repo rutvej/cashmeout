@@ -156,14 +156,14 @@ export default function LandingScreen() {
         initial="initial"
         animate="animate"
       >
-        {/* ─── Hero Title (Syluneo Marigold & Sticker) ─── */}
+        {/* ─── Hero Title (Dark + Yellow Sticker) ─── */}
         <motion.div className="text-center space-y-3 sm:space-y-4" variants={fadeInUp}>
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#141B29] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#141B29] animate-pulse" />
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#FDE68A] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#6EE7B7] animate-pulse" />
             CashMeOut · Life & Cashflow Simulator
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#141B29] tracking-tight leading-[1.02]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#FFFDF9] tracking-tight leading-[1.02]">
             Master your{' '}
             <span className="sticker-highlight mt-1 sm:mt-0">financial life</span>
           </h1>
@@ -279,7 +279,7 @@ export default function LandingScreen() {
 
         {/* ─── City Tier ─── */}
         <motion.div className="space-y-2" variants={fadeInUp}>
-          <label className="block text-xs font-semibold text-slate-600 px-1">
+          <label className="block text-xs font-bold text-[#FDE68A] px-1">
             2. Select City Tier
           </label>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -322,7 +322,7 @@ export default function LandingScreen() {
 
         {/* ─── Career Field ─── */}
         <motion.div className="space-y-2" variants={fadeInUp}>
-          <label className="block text-xs font-bold text-[#141B29] px-1">
+          <label className="block text-xs font-bold text-[#FDE68A] px-1">
             3. Career Field
           </label>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -369,8 +369,8 @@ export default function LandingScreen() {
             onClick={handleGenerate}
             className={`w-full py-4 px-6 sm:px-8 rounded-2xl font-extrabold text-base sm:text-lg btn-press transition-all ${
               isSeedValid
-                ? 'bg-[#141B29] hover:bg-[#283347] text-[#FFFDF9] cursor-pointer'
-                : 'bg-[#EEF7F2] text-[#526075] cursor-not-allowed'
+                ? 'bg-[#F6B23A] hover:bg-[#FDE68A] text-[#141B29] cursor-pointer'
+                : 'bg-[#1C2236] text-slate-500 cursor-not-allowed'
             }`}
           >
             Let&apos;s play →
