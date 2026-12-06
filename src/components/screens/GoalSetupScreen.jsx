@@ -49,26 +49,26 @@ export default function GoalSetupScreen() {
         animate="animate"
       >
         {/* ─── Header ─── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-[2.5px] border-[#1B1A2B] gap-2 sm:gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-[2.5px] border-[#141B29] gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1B1A2B]" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#1B1A2B]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#141B29]" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#141B29]">
                 Life Goals Roadmap
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1B1A2B]">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#141B29]">
               Your Milestones &amp; Targets
             </h1>
           </div>
 
-          <div className="bg-[#FFFDF6] px-4 py-2 rounded-2xl border-[2.5px] border-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] flex justify-between sm:block sm:text-right items-center">
-            <span className="text-[10px] font-mono uppercase font-bold text-[#5B5870] block">
+          <div className="bg-[#FFFDF9] px-4 py-2 rounded-2xl border-[2.5px] border-[#141B29] shadow-[4px_4px_0_#141B29] flex justify-between sm:block sm:text-right items-center">
+            <span className="text-[10px] font-mono uppercase font-bold text-[#526075] block">
               Monthly Surplus
             </span>
             <span className="text-base sm:text-lg font-mono font-extrabold text-emerald-700 tabular-nums">
               {formatINR(character.monthlySurplus)}
-              <span className="text-xs font-normal text-[#5B5870] ml-1">/ mo</span>
+              <span className="text-xs font-normal text-[#526075] ml-1">/ mo</span>
             </span>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function GoalSetupScreen() {
             <button
               type="button"
               onClick={() => startInstantSimulation()}
-              className="p-4 bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
+              className="p-4 bg-[#141B29] hover:bg-[#283347] text-[#FFFDF9] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
             >
               <span className="font-extrabold text-sm sm:text-base flex items-center gap-2">
                 <span>⚡</span> Start Simulation Instantly
@@ -223,9 +223,9 @@ export default function GoalSetupScreen() {
                 pause();
                 navigateTo('financial_setup');
               }}
-              className="p-4 bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
+              className="p-4 bg-[#FFFDF9] hover:bg-[#FEF9C3] text-[#141B29] text-left btn-press transition-all cursor-pointer group flex items-center justify-between"
             >
-              <span className="font-extrabold text-sm sm:text-base flex items-center gap-2 text-[#1B1A2B]">
+              <span className="font-extrabold text-sm sm:text-base flex items-center gap-2 text-[#141B29]">
                 <span>⏸️</span> Plan Monthly Allocations
               </span>
               <span className="text-sm font-bold group-hover:translate-x-1 transition-transform">→</span>
@@ -236,7 +236,7 @@ export default function GoalSetupScreen() {
             <button
               type="button"
               onClick={() => navigateTo('spawn_reveal')}
-              className="px-4 py-2 bg-transparent text-[#1B1A2B]/80 hover:text-[#1B1A2B] font-bold text-xs transition-colors"
+              className="px-4 py-2 bg-transparent text-[#141B29]/80 hover:text-[#141B29] font-bold text-xs transition-colors"
             >
               ← Back to Profile
             </button>

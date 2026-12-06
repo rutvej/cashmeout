@@ -105,16 +105,16 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-left space-y-4 bg-white text-[#1B1A2B] border-2 border-[#1B1A2B] shadow-[6px_6px_0px_#0f172a]"
+        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-left space-y-4 bg-white text-[#141B29] border-2 border-[#141B29] shadow-[6px_6px_0px_#0f172a]"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 border-b-2 border-[#1B1A2B] pb-3">
-          <div className="w-12 h-12 bg-amber-100 border-2 border-[#1B1A2B] flex items-center justify-center text-2xl shrink-0 shadow-[3px_3px_0_#1B1A2B]">
+        <div className="flex items-center gap-3 border-b-2 border-[#141B29] pb-3">
+          <div className="w-12 h-12 bg-amber-100 border-2 border-[#141B29] flex items-center justify-center text-2xl shrink-0 shadow-[3px_3px_0_#141B29]">
             🏡
           </div>
           <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                 </span>
               )}
             </div>
-            <h2 className="text-lg sm:text-xl font-display font-black text-[#1B1A2B] truncate">
+            <h2 className="text-lg sm:text-xl font-display font-black text-[#141B29] truncate">
               Real Estate Financing &amp; Purchase
             </h2>
             <p className="text-xs text-slate-600 font-mono">
@@ -138,10 +138,10 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
         </div>
 
         {/* Property Valuation Hero Card */}
-        <div className="p-3 bg-slate-50 border-2 border-[#1B1A2B] space-y-2">
+        <div className="p-3 bg-slate-50 border-2 border-[#141B29] space-y-2">
           <div className="flex justify-between items-center text-xs font-mono">
             <span className="text-slate-600 font-bold uppercase text-[10px]">Property Valuation (V_home)</span>
-            <span className="text-[#1B1A2B] font-black text-sm">{formatINR(activePropertyCost)}</span>
+            <span className="text-[#141B29] font-black text-sm">{formatINR(activePropertyCost)}</span>
           </div>
           <div className="flex justify-between items-center text-xs font-mono">
             <span className="text-slate-600">Current Accumulated Down Payment:</span>
@@ -170,7 +170,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                 }}
                 className={`block p-2.5 border-2 cursor-pointer transition-all ${
                   underfundedChoice === 'postpone'
-                    ? 'border-[#1B1A2B] bg-white shadow-[4px_4px_0_#1B1A2B]'
+                    ? 'border-[#141B29] bg-white shadow-[4px_4px_0_#141B29]'
                     : 'border-slate-300 bg-slate-50 hover:bg-slate-100'
                 }`}
               >
@@ -183,7 +183,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                     className="mt-0.5"
                   />
                   <div className="text-xs space-y-1">
-                    <div className="font-bold text-[#1B1A2B]">Decision 1: Postpone Purchase (Recommended)</div>
+                    <div className="font-bold text-[#141B29]">Decision 1: Postpone Purchase (Recommended)</div>
                     <div className="text-[10px] text-slate-600">
                       Delay home purchase by 2–3 years to continue saving down payment via regular monthly SIP.
                     </div>
@@ -200,7 +200,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                             }}
                             className={`px-2 py-0.5 text-[10px] font-bold border ${
                               postponeYears === yrs
-                                ? 'bg-[#1B1A2B] text-white border-[#1B1A2B]'
+                                ? 'bg-[#141B29] text-white border-[#141B29]'
                                 : 'bg-slate-100 text-slate-800 border-slate-400'
                             }`}
                           >
@@ -225,7 +225,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                   canCoverShortfall ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed'
                 } ${
                   underfundedChoice === 'dip_funds'
-                    ? 'border-[#1B1A2B] bg-white shadow-[4px_4px_0_#1B1A2B]'
+                    ? 'border-[#141B29] bg-white shadow-[4px_4px_0_#141B29]'
                     : 'border-slate-300 bg-slate-50 hover:bg-slate-100'
                 }`}
               >
@@ -239,7 +239,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                     className="mt-0.5"
                   />
                   <div className="text-xs space-y-1">
-                    <div className="font-bold text-[#1B1A2B]">Decision 2: Dip into Other Funds</div>
+                    <div className="font-bold text-[#141B29]">Decision 2: Dip into Other Funds</div>
                     <div className="text-[10px] text-slate-600">
                       Transfer shortfall of {formatINR(shortfall)} from Bank Cash ({formatINR(liquidCashAvailable)}) and Emergency Fund ({formatINR(emergencyAvailable)}).
                     </div>
@@ -261,7 +261,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                 }}
                 className={`block p-2.5 border-2 cursor-pointer transition-all ${
                   underfundedChoice === 'downsize'
-                    ? 'border-[#1B1A2B] bg-white shadow-[4px_4px_0_#1B1A2B]'
+                    ? 'border-[#141B29] bg-white shadow-[4px_4px_0_#141B29]'
                     : 'border-slate-300 bg-slate-50 hover:bg-slate-100'
                 }`}
               >
@@ -274,7 +274,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                     className="mt-0.5"
                   />
                   <div className="text-xs space-y-1">
-                    <div className="font-bold text-[#1B1A2B]">
+                    <div className="font-bold text-[#141B29]">
                       Decision 3: Downsize Property ({downsizedData.label})
                     </div>
                     <div className="text-[10px] text-slate-600">
@@ -289,7 +289,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
 
         {/* ── INTERACTIVE FINANCING CALCULATOR ── */}
         {(isFunded || isEarly || underfundedChoice !== 'postpone') && (
-          <div className="space-y-3.5 border-2 border-[#1B1A2B] p-3.5 bg-white shadow-[4px_4px_0_#1B1A2B]">
+          <div className="space-y-3.5 border-2 border-[#141B29] p-3.5 bg-white shadow-[4px_4px_0_#141B29]">
             <div className="flex justify-between items-center">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-700">
                 Down Payment Allocation Slider
@@ -308,7 +308,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                 step="1"
                 value={downPaymentPct}
                 onChange={(e) => setDownPaymentPct(Number(e.target.value))}
-                className="w-full h-2.5 bg-slate-200 border border-[#1B1A2B] rounded-none appearance-none cursor-pointer accent-indigo-600"
+                className="w-full h-2.5 bg-slate-200 border border-[#141B29] rounded-none appearance-none cursor-pointer accent-indigo-600"
               />
               <div className="flex justify-between text-[10px] font-mono text-slate-500">
                 <span>20% (Minimum: {formatINR(Math.round(activePropertyCost * 0.20))})</span>
@@ -319,9 +319,9 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
 
             {/* Live Recalculation Grid */}
             <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-1">
-              <div className="p-2.5 bg-slate-50 border border-[#1B1A2B]">
+              <div className="p-2.5 bg-slate-50 border border-[#141B29]">
                 <span className="text-[9px] uppercase text-slate-500 block">Mortgage Loan (80%–50%)</span>
-                <span className="text-sm font-black text-[#1B1A2B]">{formatINR(mortgageMetrics.loanPrincipal)}</span>
+                <span className="text-sm font-black text-[#141B29]">{formatINR(mortgageMetrics.loanPrincipal)}</span>
                 <span className="text-[10px] text-slate-500 block">20 Yrs @ 8.5% p.a.</span>
               </div>
 
@@ -352,7 +352,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
             </div>
 
             {/* Monthly Cash Flow Ledger Delta */}
-            <div className="p-2.5 bg-slate-50 border border-[#1B1A2B] text-[11px] font-mono space-y-1">
+            <div className="p-2.5 bg-slate-50 border border-[#141B29] text-[11px] font-mono space-y-1">
               <span className="text-[9px] font-bold uppercase text-slate-500 block">Monthly Outflow Impact</span>
               <div className="flex justify-between text-slate-600">
                 <span>• Eliminated Rent:</span>
@@ -366,7 +366,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
                 <span>• Mortgage EMI:</span>
                 <span className="text-indigo-800 font-bold">+{formatINR(mortgageMetrics.emi)}/mo</span>
               </div>
-              <div className="border-t border-slate-300 pt-1 flex justify-between font-bold text-[#1B1A2B]">
+              <div className="border-t border-slate-300 pt-1 flex justify-between font-bold text-[#141B29]">
                 <span>Net Monthly Outflow Delta:</span>
                 <span className={netMonthlyDelta > 0 ? 'text-amber-800' : 'text-emerald-800'}>
                   {netMonthlyDelta > 0 ? `+${formatINR(netMonthlyDelta)}/mo` : `${formatINR(netMonthlyDelta)}/mo`}
@@ -382,7 +382,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
             <button
               type="button"
               onClick={handleFinalize}
-              className="w-full py-3 px-4 bg-[#1B1A2B] hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#1B1A2B] shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer transition-all"
+              className="w-full py-3 px-4 bg-[#141B29] hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#141B29] shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer transition-all"
             >
               Postpone Purchase by {postponeYears} Years ⏳
             </button>
@@ -390,7 +390,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
             <button
               type="button"
               onClick={handleFinalize}
-              className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#1B1A2B] shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer transition-all"
+              className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#141B29] shadow-[4px_4px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer transition-all"
             >
               Finalize Home Purchase &amp; Mortgage ➔
             </button>
@@ -399,7 +399,7 @@ export default function HomePurchaseModal({ goal: propGoal, isEarly = false }) {
           <button
             type="button"
             onClick={closeModal}
-            className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 border border-[#1B1A2B] text-slate-700 font-mono font-bold text-xs cursor-pointer transition-colors"
+            className="w-full py-2 px-4 bg-slate-100 hover:bg-slate-200 border border-[#141B29] text-slate-700 font-mono font-bold text-xs cursor-pointer transition-colors"
           >
             Review Later / Dismiss
           </button>

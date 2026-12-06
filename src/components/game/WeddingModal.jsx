@@ -51,30 +51,30 @@ export default function WeddingModal({ data, goal }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-7 text-left space-y-4 sm:space-y-5 bg-white text-[#1B1A2B]"
+        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-7 text-left space-y-4 sm:space-y-5 bg-white text-[#141B29]"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 border-b-2 border-[#1B1A2B] pb-3">
-          <div className="w-13 h-13 sm:w-16 sm:h-16 bg-rose-100 border-2 border-[#1B1A2B] flex items-center justify-center text-3xl sm:text-4xl shrink-0 shadow-hard-sm">
+        <div className="flex items-center gap-3 border-b-2 border-[#141B29] pb-3">
+          <div className="w-13 h-13 sm:w-16 sm:h-16 bg-rose-100 border-2 border-[#141B29] flex items-center justify-center text-3xl sm:text-4xl shrink-0 shadow-hard-sm">
             💍
           </div>
           <div className="min-w-0">
             <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-rose-700 block truncate">
               Major Life Milestone · Wedding Ceremony (Age {modalGoal?.targetAge || 29})
             </span>
-            <h2 className="font-display text-xl sm:text-2xl font-black text-[#1B1A2B] truncate">
+            <h2 className="font-display text-xl sm:text-2xl font-black text-[#141B29] truncate">
               Just Married! Congratulations!
             </h2>
           </div>
         </div>
 
         {/* Meet Your Partner NeoPOP Card */}
-        <div className="p-3.5 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] shadow-hard-sm space-y-2.5">
+        <div className="p-3.5 sm:p-4 bg-slate-50 border-2 border-[#141B29] shadow-hard-sm space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-300 pb-2">
             <div className="flex items-center gap-2.5">
               <span className="text-2xl">💐</span>
@@ -82,10 +82,10 @@ export default function WeddingModal({ data, goal }) {
                 <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">
                   {spouseProfile.gender === 'female' ? 'Meet Your Wife' : spouseProfile.gender === 'male' ? 'Meet Your Husband' : 'Life Partner'}
                 </span>
-                <h3 className="font-display font-black text-base sm:text-lg text-[#1B1A2B]">{spouseProfile.name}</h3>
+                <h3 className="font-display font-black text-base sm:text-lg text-[#141B29]">{spouseProfile.name}</h3>
               </div>
             </div>
-            <span className={`text-[10px] sm:text-[11px] font-mono font-bold px-2 py-0.5 border ${spouseProfile.badgeBg || 'bg-slate-100 text-[#1B1A2B] border-slate-800'} self-start sm:self-auto`}>
+            <span className={`text-[10px] sm:text-[11px] font-mono font-bold px-2 py-0.5 border ${spouseProfile.badgeBg || 'bg-slate-100 text-[#141B29] border-slate-800'} self-start sm:self-auto`}>
               {spouseProfile.archetype}
             </span>
           </div>
@@ -93,7 +93,7 @@ export default function WeddingModal({ data, goal }) {
           <div className="grid grid-cols-2 gap-2 text-xs font-mono">
             <div>
               <span className="text-[9px] uppercase font-bold text-slate-500 block">Career & Role</span>
-              <span className="font-bold text-[#1B1A2B]">{spouseProfile.profession}</span>
+              <span className="font-bold text-[#141B29]">{spouseProfile.profession}</span>
             </div>
             <div>
               <span className="text-[9px] uppercase font-bold text-slate-500 block">Monthly Take-Home</span>
@@ -114,9 +114,9 @@ export default function WeddingModal({ data, goal }) {
             Household Cash Flow Economics (Before vs After Wedding):
           </span>
 
-          <div className="border-2 border-[#1B1A2B] overflow-hidden text-xs font-mono">
+          <div className="border-2 border-[#141B29] overflow-hidden text-xs font-mono">
             {/* Table Header */}
-            <div className="grid grid-cols-3 bg-[#1B1A2B] text-white font-bold text-[10px] p-2 text-center uppercase tracking-wider">
+            <div className="grid grid-cols-3 bg-[#141B29] text-white font-bold text-[10px] p-2 text-center uppercase tracking-wider">
               <span className="text-left">Cash Flow Metric</span>
               <span>Individual</span>
               <span>Joint Household</span>
@@ -170,7 +170,7 @@ export default function WeddingModal({ data, goal }) {
         <button
           type="button"
           onClick={handleConfirm}
-          className="w-full py-3.5 px-6 bg-amber-400 hover:bg-amber-500 text-slate-950 font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#1B1A2B] shadow-hard btn-press cursor-pointer transition-colors"
+          className="w-full py-3.5 px-6 bg-amber-400 hover:bg-amber-500 text-slate-950 font-display font-black text-xs sm:text-sm tracking-wider uppercase border-2 border-[#141B29] shadow-hard btn-press cursor-pointer transition-colors"
         >
           Embark on Married Life Together ➔
         </button>

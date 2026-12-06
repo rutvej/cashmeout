@@ -59,19 +59,19 @@ export default function JobMarketModal({ onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
       {...backdropFade}
     >
       <motion.div
-        className="w-full max-w-3xl bg-white border-3 border-[#1B1A2B] shadow-[8px_8px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-3xl bg-white border-3 border-[#141B29] shadow-[8px_8px_0px_#0f172a] p-4 sm:p-6 space-y-4 my-auto max-h-[92vh] flex flex-col"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b-2 border-[#1B1A2B] pb-3 shrink-0">
+        <div className="flex items-center justify-between border-b-2 border-[#141B29] pb-3 shrink-0">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl">💼</span>
             <div>
-              <h2 className="font-display font-black text-lg sm:text-xl text-[#1B1A2B] tracking-tight leading-tight">
+              <h2 className="font-display font-black text-lg sm:text-xl text-[#141B29] tracking-tight leading-tight">
                 Dynamic Job Market
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-600 font-mono">
@@ -82,28 +82,28 @@ export default function JobMarketModal({ onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center border-2 border-[#1B1A2B] bg-slate-100 hover:bg-slate-200 text-[#1B1A2B] font-mono font-black text-sm btn-press-sm"
+            className="w-8 h-8 flex items-center justify-center border-2 border-[#141B29] bg-slate-100 hover:bg-slate-200 text-[#141B29] font-mono font-black text-sm btn-press-sm"
           >
             ✕
           </button>
         </div>
 
         {/* Candidate Profile Bar */}
-        <div className="p-3 bg-slate-50 border-2 border-[#1B1A2B] flex flex-wrap items-center justify-between gap-3 text-xs font-mono shrink-0">
+        <div className="p-3 bg-slate-50 border-2 border-[#141B29] flex flex-wrap items-center justify-between gap-3 text-xs font-mono shrink-0">
           <div className="flex items-center gap-4">
             <div>
               <span className="text-slate-500 text-[9px] uppercase block">Experience</span>
-              <strong className="text-[#1B1A2B] font-bold">{currentExp} Years</strong>
+              <strong className="text-[#141B29] font-bold">{currentExp} Years</strong>
             </div>
             <div className="h-6 w-px bg-slate-300" />
             <div>
               <span className="text-slate-500 text-[9px] uppercase block">Skill Rating</span>
-              <strong className="text-[#1B1A2B] font-bold">{currentSkill.toFixed(1)} / 5.0</strong>
+              <strong className="text-[#141B29] font-bold">{currentSkill.toFixed(1)} / 5.0</strong>
             </div>
             <div className="h-6 w-px bg-slate-300" />
             <div>
               <span className="text-slate-500 text-[9px] uppercase block">Current Role</span>
-              <strong className="text-[#1B1A2B] font-bold truncate max-w-[150px] inline-block">
+              <strong className="text-[#141B29] font-bold truncate max-w-[150px] inline-block">
                 {character.jobTitle}
               </strong>
             </div>
@@ -149,9 +149,9 @@ export default function JobMarketModal({ onClose }) {
           <button
             type="button"
             onClick={() => setSelectedTierFilter('all')}
-            className={`px-3 py-1.5 border-2 border-[#1B1A2B] transition-colors shrink-0 ${
+            className={`px-3 py-1.5 border-2 border-[#141B29] transition-colors shrink-0 ${
               selectedTierFilter === 'all'
-                ? 'bg-[#1B1A2B] text-white'
+                ? 'bg-[#141B29] text-white'
                 : 'bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
@@ -162,9 +162,9 @@ export default function JobMarketModal({ onClose }) {
               key={tier}
               type="button"
               onClick={() => setSelectedTierFilter(String(tier))}
-              className={`px-3 py-1.5 border-2 border-[#1B1A2B] transition-colors shrink-0 ${
+              className={`px-3 py-1.5 border-2 border-[#141B29] transition-colors shrink-0 ${
                 selectedTierFilter === String(tier)
-                  ? 'bg-[#1B1A2B] text-white'
+                  ? 'bg-[#141B29] text-white'
                   : 'bg-white text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -224,21 +224,21 @@ export default function JobMarketModal({ onClose }) {
               return (
                 <div
                   key={job.id}
-                  className="p-3.5 sm:p-4 bg-white border-2 border-[#1B1A2B] space-y-3 hover:shadow-[4px_4px_0_#1B1A2B] transition-all"
+                  className="p-3.5 sm:p-4 bg-white border-2 border-[#141B29] space-y-3 hover:shadow-[4px_4px_0_#141B29] transition-all"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-display font-black text-[#1B1A2B] text-sm sm:text-base">
+                        <h4 className="font-display font-black text-[#141B29] text-sm sm:text-base">
                           {job.title}
                         </h4>
-                        <span className="px-1.5 py-0.5 bg-[#1B1A2B] text-white font-mono text-[9px] font-bold uppercase">
+                        <span className="px-1.5 py-0.5 bg-[#141B29] text-white font-mono text-[9px] font-bold uppercase">
                           Tier {job.tier}: {job.tierName}
                         </span>
                       </div>
 
                       <div className="text-xs font-mono font-bold text-slate-700 flex items-center gap-2 flex-wrap">
-                        <span className="text-[#1B1A2B] font-black">{job.companyName}</span>
+                        <span className="text-[#141B29] font-black">{job.companyName}</span>
                         <span>·</span>
                         <span>{job.city} ({job.cityTier.toUpperCase()})</span>
                         {job.signingBonus > 0 && (
@@ -274,7 +274,7 @@ export default function JobMarketModal({ onClose }) {
                   </div>
 
                   {/* Requirements & Probability Strip */}
-                  <div className="p-2.5 bg-slate-50 border border-[#1B1A2B] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+                  <div className="p-2.5 bg-slate-50 border border-[#141B29] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
                     <div className="flex items-center gap-3 flex-wrap">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-500 text-[10px]">Exp Req:</span>
@@ -296,7 +296,7 @@ export default function JobMarketModal({ onClose }) {
                     {/* Acceptance Odds */}
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500 text-[10px] uppercase">Acceptance Odds:</span>
-                      <div className="w-16 h-2 bg-slate-200 border border-[#1B1A2B] overflow-hidden">
+                      <div className="w-16 h-2 bg-slate-200 border border-[#141B29] overflow-hidden">
                         <div
                           className={`h-full ${
                             oddsPercent >= 60 ? 'bg-emerald-500' : oddsPercent >= 35 ? 'bg-amber-500' : 'bg-rose-500'
@@ -304,7 +304,7 @@ export default function JobMarketModal({ onClose }) {
                           style={{ width: `${oddsPercent}%` }}
                         />
                       </div>
-                      <span className="font-bold text-[#1B1A2B]">{oddsPercent}%</span>
+                      <span className="font-bold text-[#141B29]">{oddsPercent}%</span>
                     </div>
                   </div>
 
@@ -329,7 +329,7 @@ export default function JobMarketModal({ onClose }) {
                     </div>
 
                     {isCurrentRole ? (
-                      <span className="px-3 py-1.5 bg-slate-200 text-slate-700 font-mono text-xs font-bold border border-[#1B1A2B]">
+                      <span className="px-3 py-1.5 bg-slate-200 text-slate-700 font-mono text-xs font-bold border border-[#141B29]">
                         Current Role
                       </span>
                     ) : (
@@ -337,10 +337,10 @@ export default function JobMarketModal({ onClose }) {
                         type="button"
                         onClick={() => handleApply(job)}
                         disabled={!isQualified || isCooldownActive || isSubmittingId === job.id}
-                        className={`px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#1B1A2B] transition-all ${
+                        className={`px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider border-2 border-[#141B29] transition-all ${
                           !isQualified || isCooldownActive
                             ? 'bg-slate-200 text-slate-400 cursor-not-allowed border-slate-300'
-                            : 'bg-[#1B1A2B] hover:bg-slate-800 text-white btn-press shadow-[3px_3px_0_#1B1A2B]'
+                            : 'bg-[#141B29] hover:bg-slate-800 text-white btn-press shadow-[3px_3px_0_#141B29]'
                         }`}
                       >
                         {isSubmittingId === job.id
@@ -367,7 +367,7 @@ export default function JobMarketModal({ onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-[#1B1A2B] text-white font-mono font-bold text-xs uppercase tracking-wider btn-press"
+            className="px-5 py-2 bg-[#141B29] text-white font-mono font-bold text-xs uppercase tracking-wider btn-press"
           >
             Close Market
           </button>

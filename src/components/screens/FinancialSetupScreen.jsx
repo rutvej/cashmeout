@@ -312,12 +312,12 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
   return (
     <div
-      className={`min-h-screen bg-mesh-light text-[#1B1A2B] flex flex-col font-body overflow-x-hidden ${
+      className={`min-h-screen bg-mesh-light text-[#141B29] flex flex-col font-body overflow-x-hidden ${
         isModal ? 'p-1 min-h-0' : ''
       }`}
     >
       {/* ─── Syluneo Paper Top Bar ─── */}
-      <header className="sticky top-0 bg-[#FFFDF6]/95 backdrop-blur-md border-b-[3px] border-[#1B1A2B] z-40 px-4 py-3">
+      <header className="sticky top-0 bg-[#FFFDF9]/95 backdrop-blur-md border-b-[3px] border-[#141B29] z-40 px-4 py-3">
         <div className="max-w-xl mx-auto space-y-3">
           {(isMidGame || isModal) && (
             <div className="flex justify-between items-center">
@@ -327,12 +327,12 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                   if (isModal && onClose) onClose();
                   else navigateTo('main_game');
                 }}
-                className="text-xs font-bold text-[#1B1A2B] hover:opacity-75 flex items-center gap-1.5 transition-opacity"
+                className="text-xs font-bold text-[#141B29] hover:opacity-75 flex items-center gap-1.5 transition-opacity"
               >
                 <span>←</span>
                 <span>Back to Dashboard</span>
               </button>
-              <span className="text-[11px] font-mono text-[#1B1A2B] bg-[#EFEBE0] border-2 border-[#1B1A2B] px-2.5 py-0.5 rounded-full font-semibold">
+              <span className="text-[11px] font-mono text-[#141B29] bg-[#EEF7F2] border-2 border-[#141B29] px-2.5 py-0.5 rounded-full font-semibold">
                 Age {simulation.currentAge} · Month {simulation.currentMonthIndex}
               </span>
             </div>
@@ -341,30 +341,30 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
           {/* 3-Column Surplus Summary */}
           <div className="grid grid-cols-3 gap-3 items-end">
             <div>
-              <span className="text-[11px] font-bold text-[#5B5870] block">Monthly Surplus</span>
-              <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-[#1B1A2B]">
+              <span className="text-[11px] font-bold text-[#526075] block">Monthly Surplus</span>
+              <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-[#141B29]">
                 {formatINR(investableSurplus)}
               </span>
             </div>
             <div className="text-center">
-              <span className="text-[11px] font-bold text-[#5B5870] block">Allocated</span>
+              <span className="text-[11px] font-bold text-[#526075] block">Allocated</span>
               <span
                 className={`text-base sm:text-lg font-mono font-extrabold tabular-nums ${
-                  isOverAllocated ? 'text-rose-600' : 'text-[#1B1A2B]'
+                  isOverAllocated ? 'text-rose-600' : 'text-[#141B29]'
                 }`}
               >
                 {formatINR(totalAllocated)}
               </span>
             </div>
             <div className="text-right">
-              <span className="text-[11px] font-bold text-[#5B5870] block">Remaining</span>
+              <span className="text-[11px] font-bold text-[#526075] block">Remaining</span>
               <span
                 className={`text-base sm:text-lg font-mono font-extrabold tabular-nums ${
                   remainingSurplus > 0
                     ? 'text-emerald-700'
                     : isOverAllocated
                     ? 'text-rose-600'
-                    : 'text-[#1B1A2B]'
+                    : 'text-[#141B29]'
                 }`}
               >
                 {remainingSurplus < 0 ? `-${formatINR(Math.abs(remainingSurplus))}` : formatINR(remainingSurplus)}
@@ -374,14 +374,14 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
           {/* Slim Allocation Bar */}
           <div className="space-y-1">
-            <div className="w-full h-2.5 rounded-full bg-[#EFEBE0] border-2 border-[#1B1A2B] overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-[#EEF7F2] border-2 border-[#141B29] overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   isOverAllocated
                     ? 'bg-rose-500'
                     : isBalanced
                     ? 'bg-emerald-500'
-                    : 'bg-[#F6B23A]'
+                    : 'bg-[#6EE7B7]'
                 }`}
                 style={{ width: `${Math.min(100, (totalAllocated / (investableSurplus || 1)) * 100)}%` }}
               />
@@ -415,14 +415,14 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                   key={g.id}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 border-2 border-[#1B1A2B] ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 border-2 border-[#141B29] ${
                     isSelected
-                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[2.5px_2.5px_0_#1B1A2B]'
+                      ? 'bg-[#FDE68A] text-[#141B29] shadow-[2.5px_2.5px_0_#141B29]'
                       : isSkipped
-                      ? 'bg-[#EFEBE0] text-[#5B5870]'
+                      ? 'bg-[#EEF7F2] text-[#526075]'
                       : hasSIP
-                      ? 'bg-emerald-100 text-emerald-950 shadow-[2px_2px_0_#1B1A2B]'
-                      : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
+                      ? 'bg-emerald-100 text-emerald-950 shadow-[2px_2px_0_#141B29]'
+                      : 'bg-[#FFFDF9] text-[#141B29] hover:bg-[#FEF9C3]'
                   }`}
                 >
                   <span>{g.icon}</span>
@@ -437,7 +437,7 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
             <button
               type="button"
               onClick={() => setShowAddGoalModal(true)}
-              className="px-3 py-1.5 rounded-full text-xs font-bold border-2 border-dashed border-[#1B1A2B] text-[#1B1A2B] hover:bg-[#FFF6D6] shrink-0 transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-bold border-2 border-dashed border-[#141B29] text-[#141B29] hover:bg-[#FEF9C3] shrink-0 transition-colors"
             >
               + Goal
             </button>
@@ -453,8 +453,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-lg shrink-0">🛡️</span>
               <div className="min-w-0">
-                <span className="text-xs font-extrabold text-[#1B1A2B] block truncate">Health Insurance Cover</span>
-                <span className="text-[11px] text-[#5B5870] block">Protects savings from medical shocks · ₹800/mo</span>
+                <span className="text-xs font-extrabold text-[#141B29] block truncate">Health Insurance Cover</span>
+                <span className="text-[11px] text-[#526075] block">Protects savings from medical shocks · ₹800/mo</span>
               </div>
             </div>
             <button
@@ -462,8 +462,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               onClick={() => toggleInsurance('health')}
               className={`px-3.5 py-1.5 text-xs font-extrabold btn-press-sm transition-all shrink-0 ${
                 insurance.health.isPurchased
-                  ? 'bg-[#FFD84D] text-[#1B1A2B]'
-                  : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
+                  ? 'bg-[#FDE68A] text-[#141B29]'
+                  : 'bg-[#FFFDF9] text-[#141B29] hover:bg-[#FEF9C3]'
               }`}
             >
               {insurance.health.isPurchased ? '✓ Active' : 'Enable'}
@@ -474,8 +474,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
         {allocatableGoals.length === 0 ? (
           <div className="card-neopop p-8 text-center space-y-2">
             <div className="text-4xl">🎉</div>
-            <h3 className="font-extrabold text-lg text-[#1B1A2B]">All Goals Achieved</h3>
-            <p className="text-xs text-[#5B5870] max-w-sm mx-auto">
+            <h3 className="font-extrabold text-lg text-[#141B29]">All Goals Achieved</h3>
+            <p className="text-xs text-[#526075] max-w-sm mx-auto">
               All milestone goals are complete. Your surplus cash now flows directly into your bank reserves.
             </p>
           </div>
@@ -492,12 +492,12 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               {/* Goal Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-11 h-11 rounded-2xl bg-[#EFEBE0] border-2 border-[#1B1A2B] flex items-center justify-center text-2xl shrink-0">
+                  <div className="w-11 h-11 rounded-2xl bg-[#EEF7F2] border-2 border-[#141B29] flex items-center justify-center text-2xl shrink-0">
                     {currentGoal.icon}
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-lg font-extrabold text-[#1B1A2B] truncate">{currentGoal.name}</h2>
-                    <span className="text-xs text-[#5B5870] font-medium">
+                    <h2 className="text-lg font-extrabold text-[#141B29] truncate">{currentGoal.name}</h2>
+                    <span className="text-xs text-[#526075] font-medium">
                       {currentGoal.isMandatory ? 'Core Mandatory' : currentGoal.kind === 'recurring' ? 'Annual Cycle' : 'Life Milestone'}
                       {' · '}
                       {currentGoal.targetAge ? `Age ${currentGoal.targetAge} (${monthsAway}m)` : `${monthsAway} mos`}
@@ -506,8 +506,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-[11px] font-mono uppercase text-[#5B5870] block">Target</span>
-                  <span className="text-base font-mono font-extrabold tabular-nums text-[#1B1A2B]">
+                  <span className="text-[11px] font-mono uppercase text-[#526075] block">Target</span>
+                  <span className="text-base font-mono font-extrabold tabular-nums text-[#141B29]">
                     {formatINR(targetAmount)}
                   </span>
                 </div>
@@ -516,11 +516,11 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               {/* Corpus Progress */}
               {currentAmount > 0 && (
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] text-[#5B5870] font-mono font-semibold">
+                  <div className="flex justify-between text-[11px] text-[#526075] font-mono font-semibold">
                     <span>Saved: {formatINR(currentAmount)}</span>
                     <span>{progressPct}%</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-[#EFEBE0] border border-[#1B1A2B] overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-[#EEF7F2] border border-[#141B29] overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 transition-all duration-300"
                       style={{ width: `${progressPct}%` }}
@@ -532,13 +532,13 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               {/* ─── Single Streamlined Monthly Allocation Control ─── */}
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <label className="text-xs font-extrabold text-[#1B1A2B]">Monthly SIP</label>
+                  <label className="text-xs font-extrabold text-[#141B29]">Monthly SIP</label>
                   <div className="flex items-center gap-2">
                     {recommendedSIP > 0 && recommendedSIP !== currentSIP && (
                       <button
                         type="button"
                         onClick={() => handleSIPChange(recommendedSIP)}
-                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFD84D] text-[#1B1A2B] border-2 border-[#1B1A2B] shadow-[2px_2px_0_#1B1A2B] hover:brightness-95 transition-all"
+                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FDE68A] text-[#141B29] border-2 border-[#141B29] shadow-[2px_2px_0_#141B29] hover:brightness-95 transition-all"
                       >
                         Recommended: {formatINR(recommendedSIP)}
                       </button>
@@ -547,7 +547,7 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                       <button
                         type="button"
                         onClick={handleFillRemaining}
-                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 border-2 border-[#1B1A2B] shadow-[2px_2px_0_#1B1A2B] hover:bg-emerald-200 transition-all"
+                        className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-950 border-2 border-[#141B29] shadow-[2px_2px_0_#141B29] hover:bg-emerald-200 transition-all"
                       >
                         Fill {formatINR(remainingSurplus)}
                       </button>
@@ -555,7 +555,7 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                     <button
                       type="button"
                       onClick={handleSkip}
-                      className="text-[11px] font-bold text-[#5B5870] hover:text-[#1B1A2B] underline transition-colors"
+                      className="text-[11px] font-bold text-[#526075] hover:text-[#141B29] underline transition-colors"
                     >
                       Skip
                     </button>
@@ -564,7 +564,7 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
                 {/* Single Clean Rupee Input */}
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#5B5870] font-mono text-lg font-bold pointer-events-none">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#526075] font-mono text-lg font-bold pointer-events-none">
                     ₹
                   </span>
                   <input
@@ -574,9 +574,9 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                     value={currentSIP || ''}
                     onChange={(e) => handleSIPChange(e.target.value)}
                     placeholder="0"
-                    className="w-full bg-[#EFEBE0]/60 focus:bg-[#FFFDF6] border-[2.5px] border-[#1B1A2B] rounded-2xl py-3 pl-9 pr-16 font-mono font-extrabold text-[#1B1A2B] text-xl tabular-nums outline-none transition-all"
+                    className="w-full bg-[#EEF7F2]/60 focus:bg-[#FFFDF9] border-[2.5px] border-[#141B29] rounded-2xl py-3 pl-9 pr-16 font-mono font-extrabold text-[#141B29] text-xl tabular-nums outline-none transition-all"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#5B5870] font-semibold pointer-events-none">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#526075] font-semibold pointer-events-none">
                     / month
                   </span>
                 </div>
@@ -589,15 +589,15 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                   step="500"
                   value={Math.min(currentSIP, sliderMax)}
                   onChange={(e) => handleSIPChange(e.target.value)}
-                  className="w-full accent-[#1B1A2B] h-2 bg-[#EFEBE0] rounded-full cursor-pointer"
+                  className="w-full accent-[#141B29] h-2 bg-[#EEF7F2] rounded-full cursor-pointer"
                 />
               </div>
 
               {/* ─── Clean 4-Pill Instrument Selector ─── */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-[#1B1A2B]">Where to Invest</span>
-                  <span className="text-[11px] text-[#5B5870] font-medium">{selectedInstMeta.note}</span>
+                  <span className="text-xs font-extrabold text-[#141B29]">Where to Invest</span>
+                  <span className="text-[11px] text-[#526075] font-medium">{selectedInstMeta.note}</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {INSTRUMENT_OPTIONS.map((inst) => {
@@ -607,10 +607,10 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
                         key={inst.id}
                         type="button"
                         onClick={() => setGoalAllocation(currentGoal.id, { instrumentId: inst.id })}
-                        className={`py-2.5 px-2.5 rounded-2xl border-2 border-[#1B1A2B] text-center transition-all flex flex-col items-center justify-center ${
+                        className={`py-2.5 px-2.5 rounded-2xl border-2 border-[#141B29] text-center transition-all flex flex-col items-center justify-center ${
                           isSelected
-                            ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B]'
-                            : 'bg-[#FFFDF6] text-[#1B1A2B] hover:bg-[#FFF6D6]'
+                            ? 'bg-[#FDE68A] text-[#141B29] shadow-[3px_3px_0_#141B29]'
+                            : 'bg-[#FFFDF9] text-[#141B29] hover:bg-[#FEF9C3]'
                         }`}
                       >
                         <span className="font-bold text-xs truncate max-w-full">{inst.label}</span>
@@ -625,13 +625,13 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
 
               {/* ─── Status Line ─── */}
               <div
-                className={`px-3.5 py-2.5 rounded-xl border-2 border-[#1B1A2B] text-xs font-bold flex items-center justify-between ${
+                className={`px-3.5 py-2.5 rounded-xl border-2 border-[#141B29] text-xs font-bold flex items-center justify-between ${
                   currentSIP === 0
-                    ? 'bg-[#EFEBE0] text-[#5B5870]'
+                    ? 'bg-[#EEF7F2] text-[#526075]'
                     : feasibility.status === 'on_track'
                     ? 'bg-emerald-100 text-emerald-950'
                     : feasibility.status === 'borderline'
-                    ? 'bg-[#FFD84D] text-[#1B1A2B]'
+                    ? 'bg-[#FDE68A] text-[#141B29]'
                     : 'bg-rose-100 text-rose-950'
                 }`}
               >
@@ -652,11 +652,11 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
               </div>
 
               {/* ─── Collapsible Growth Chart (Collapsed by Default) ─── */}
-              <div className="pt-1 border-t-2 border-dashed border-[#EFEBE0]">
+              <div className="pt-1 border-t-2 border-dashed border-[#EEF7F2]">
                 <button
                   type="button"
                   onClick={() => setIsChartOpen((prev) => !prev)}
-                  className="w-full py-2 text-xs font-bold text-[#5B5870] hover:text-[#1B1A2B] flex items-center justify-between transition-colors"
+                  className="w-full py-2 text-xs font-bold text-[#526075] hover:text-[#141B29] flex items-center justify-between transition-colors"
                 >
                   <span>{isChartOpen ? 'Hide Growth Projection' : 'View Growth Projection'}</span>
                   <span>{isChartOpen ? '▴' : '▾'}</span>
@@ -828,15 +828,15 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
       {/* ─── Syluneo Bottom Navigation Bar ─── */}
       <footer
         className={`${
-          isModal ? 'sticky bottom-0 mt-2 bg-[#FFFDF6]' : 'fixed bottom-0 left-0 right-0 bg-[#FFFDF6]/95'
-        } backdrop-blur-md border-t-[3px] border-[#1B1A2B] px-4 py-3 z-40`}
+          isModal ? 'sticky bottom-0 mt-2 bg-[#FFFDF9]' : 'fixed bottom-0 left-0 right-0 bg-[#FFFDF9]/95'
+        } backdrop-blur-md border-t-[3px] border-[#141B29] px-4 py-3 z-40`}
       >
         <div className="max-w-xl mx-auto flex items-center gap-2.5">
           <button
             type="button"
             disabled={safeIndex === 0}
             onClick={handlePrev}
-            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
+            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF9] hover:bg-[#FEF9C3] text-[#141B29] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
           >
             ← Prev
           </button>
@@ -845,7 +845,7 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
             type="button"
             disabled={safeIndex >= allocatableGoals.length - 1}
             onClick={handleNext}
-            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF6] hover:bg-[#FFF6D6] text-[#1B1A2B] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
+            className="px-4 py-2.5 text-xs font-extrabold bg-[#FFFDF9] hover:bg-[#FEF9C3] text-[#141B29] btn-press disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0"
           >
             Next →
           </button>
@@ -856,8 +856,8 @@ export default function FinancialSetupScreen({ isModal = false, onClose, initial
             onClick={handleStartGame}
             className={`flex-1 py-2.5 px-4 font-extrabold text-sm btn-press transition-all truncate ${
               isOverAllocated
-                ? 'bg-[#EFEBE0] text-[#5B5870] cursor-not-allowed'
-                : 'bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] cursor-pointer'
+                ? 'bg-[#EEF7F2] text-[#526075] cursor-not-allowed'
+                : 'bg-[#141B29] hover:bg-[#283347] text-[#FFFDF9] cursor-pointer'
             }`}
           >
             {isMidGame || isModal ? 'Resume Simulation →' : 'Start Life Simulation →'}

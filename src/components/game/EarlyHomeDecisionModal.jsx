@@ -14,23 +14,23 @@ export default function EarlyHomeDecisionModal({ goal, currentAge }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-left space-y-4 bg-white text-[#1B1A2B] border-2 border-[#1B1A2B] shadow-[6px_6px_0px_#0f172a]"
+        className="card-neopop max-w-xl w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-left space-y-4 bg-white text-[#141B29] border-2 border-[#141B29] shadow-[6px_6px_0px_#0f172a]"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 border-b-2 border-[#1B1A2B] pb-3">
-          <div className="w-12 h-12 bg-emerald-100 border-2 border-[#1B1A2B] flex items-center justify-center text-2xl shrink-0 shadow-[3px_3px_0_#1B1A2B]">
+        <div className="flex items-center gap-3 border-b-2 border-[#141B29] pb-3">
+          <div className="w-12 h-12 bg-emerald-100 border-2 border-[#141B29] flex items-center justify-center text-2xl shrink-0 shadow-[3px_3px_0_#141B29]">
             🎯
           </div>
           <div className="min-w-0 flex-1">
             <span className="text-[10px] font-mono font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-1.5 py-0.5 border border-emerald-600 inline-block mb-1">
               Early Down Payment Achieved!
             </span>
-            <h2 className="text-lg sm:text-xl font-display font-black text-[#1B1A2B] truncate">
+            <h2 className="text-lg sm:text-xl font-display font-black text-[#141B29] truncate">
               Early Down Payment Dilemma
             </h2>
             <p className="text-xs text-slate-600 font-mono">
@@ -55,7 +55,7 @@ export default function EarlyHomeDecisionModal({ goal, currentAge }) {
             <button
               type="button"
               onClick={() => chooseEarlyHomeDecision({ goalId: goal?.id || 'goal_home', decision: 'buy_now' })}
-              className="w-full mt-1.5 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+              className="w-full mt-1.5 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#141B29] shadow-[3px_3px_0_#141B29] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
             >
               Option A: Buy Immediately Now ➔
             </button>
@@ -75,7 +75,7 @@ export default function EarlyHomeDecisionModal({ goal, currentAge }) {
             <button
               type="button"
               onClick={() => chooseEarlyHomeDecision({ goalId: goal?.id || 'goal_home', decision: 'scale_dp' })}
-              className="w-full mt-1.5 py-2.5 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+              className="w-full mt-1.5 py-2.5 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#141B29] shadow-[3px_3px_0_#141B29] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
             >
               Option B: Keep Saving &amp; Scale Down Payment ➔
             </button>
@@ -95,7 +95,7 @@ export default function EarlyHomeDecisionModal({ goal, currentAge }) {
             <button
               type="button"
               onClick={() => chooseEarlyHomeDecision({ goalId: goal?.id || 'goal_home', decision: 'lock_redirect' })}
-              className="w-full mt-1.5 py-2.5 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-black text-xs uppercase tracking-wider border border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+              className="w-full mt-1.5 py-2.5 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-black text-xs uppercase tracking-wider border border-[#141B29] shadow-[3px_3px_0_#141B29] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
             >
               Option C: Lock DP &amp; Redirect SIP ➔
             </button>

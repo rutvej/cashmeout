@@ -8,16 +8,16 @@ export default {
     extend: {
       colors: {
         surface: {
-          0: '#F6B23A',   // Syluneo marigold stage
-          1: '#FFFDF6',   // Warm paper cards
-          2: '#EFEBE0',   // Soft warm beige
-          3: '#FFD84D',   // Highlight pick yellow
-          dark: '#1B1A2B', // Syluneo deep ink
+          0: '#E8F0FE',   // CashMeOut cool sky-mist stage
+          1: '#FFFFFF',   // Crisp white cards
+          2: '#F1F5F9',   // Soft slate-tint
+          3: '#FDE68A',   // Warm amber pick highlight
+          dark: '#141B29', // Deep navy-slate ink
         },
         brand: {
-          black: '#1B1A2B',
-          charcoal: '#2E2D45',
-          muted: '#5B5870',
+          black: '#141B29',
+          charcoal: '#283347',
+          muted: '#526075',
         },
         accent: {
           emerald: '#059669',
@@ -32,11 +32,11 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        hard: '7px 7px 0px #1B1A2B',
-        'hard-sm': '4px 4px 0px #1B1A2B',
-        'hard-lg': '9px 9px 0px #1B1A2B',
+        hard: '5px 5px 0px #141B29',
+        'hard-sm': '3px 3px 0px #141B29',
+        'hard-lg': '7px 7px 0px #141B29',
         'hard-emerald': '5px 5px 0px #059669',
-        'hard-gold': '5px 5px 0px #1B1A2B',
+        'hard-gold': '5px 5px 0px #141B29',
         'hard-blue': '5px 5px 0px #2563EB',
       },
     },

@@ -42,7 +42,7 @@ const SHOCK_META = {
 function BarMeter({ value, max, color = 'bg-emerald-500' }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
-    <div className="w-full h-2.5 bg-slate-100 border border-[#1B1A2B] overflow-hidden">
+    <div className="w-full h-2.5 bg-slate-100 border border-[#141B29] overflow-hidden">
       <div
         className={`h-full transition-all duration-500 ${color}`}
         style={{ width: `${pct}%` }}
@@ -94,23 +94,23 @@ export default function ShockModal({ data, onReviewAllocations }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#141B29]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className={`card-neopop max-w-md w-full max-h-[90vh] overflow-y-auto overflow-x-hidden bg-white text-[#1B1A2B] border-2 ${meta.borderColor}`}
+        className={`card-neopop max-w-md w-full max-h-[90vh] overflow-y-auto overflow-x-hidden bg-white text-[#141B29] border-2 ${meta.borderColor}`}
         {...sheetSlideUp}
       >
         {/* ── Warning Header Banner ── */}
         <div className={`${meta.accentBg} border-b-2 ${meta.borderColor} px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-3`}>
-          <div className={`w-12 h-12 sm:w-14 sm:h-14 ${meta.iconBg} border-2 border-[#1B1A2B] flex items-center justify-center text-2xl sm:text-3xl shrink-0`}>
+          <div className={`w-12 h-12 sm:w-14 sm:h-14 ${meta.iconBg} border-2 border-[#141B29] flex items-center justify-center text-2xl sm:text-3xl shrink-0`}>
             {meta.icon}
           </div>
           <div className="min-w-0">
             <span className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest block ${meta.labelColor}`}>
               {meta.label}
             </span>
-            <h2 className="font-display text-lg sm:text-xl font-black text-[#1B1A2B] leading-tight truncate">
+            <h2 className="font-display text-lg sm:text-xl font-black text-[#141B29] leading-tight truncate">
               {data?.title}
             </h2>
           </div>
@@ -143,7 +143,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
                   <button
                     type="button"
                     onClick={() => resolveHousingEvictionShock({ decision: 'emergency_buy' })}
-                    className="w-full mt-2.5 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+                    className="w-full mt-2.5 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-black text-xs uppercase tracking-wider border border-[#141B29] shadow-[3px_3px_0_#141B29] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                   >
                     Choice 1: Emergency Home Purchase 🏠
                   </button>
@@ -155,12 +155,12 @@ export default function ShockModal({ data, onReviewAllocations }) {
               </div>
 
               {/* Choice 2: Relocate to New Rental */}
-              <div className="p-3.5 border-2 border-[#1B1A2B] bg-white space-y-2 hover:shadow-[4px_4px_0_#1B1A2B] transition-all">
+              <div className="p-3.5 border-2 border-[#141B29] bg-white space-y-2 hover:shadow-[4px_4px_0_#141B29] transition-all">
                 <div className="flex justify-between items-center pb-1">
-                  <span className="text-[10px] font-black uppercase px-1.5 py-0.5 bg-slate-100 border border-slate-700 text-[#1B1A2B]">
+                  <span className="text-[10px] font-black uppercase px-1.5 py-0.5 bg-slate-100 border border-slate-700 text-[#141B29]">
                     Choice 2 · Relocate
                   </span>
-                  <span className="text-xs font-bold text-[#1B1A2B]">New Rental</span>
+                  <span className="text-xs font-bold text-[#141B29]">New Rental</span>
                 </div>
                 <div className="text-[10px] text-slate-600 space-y-0.5">
                   <div>• Moving fee: -₹60,000</div>
@@ -169,7 +169,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
                 <button
                   type="button"
                   onClick={() => resolveHousingEvictionShock({ decision: 'relocate' })}
-                  className="w-full mt-2.5 py-2.5 px-3 bg-[#1B1A2B] hover:bg-slate-800 text-white font-display font-black text-xs uppercase tracking-wider border border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+                  className="w-full mt-2.5 py-2.5 px-3 bg-[#141B29] hover:bg-slate-800 text-white font-display font-black text-xs uppercase tracking-wider border border-[#141B29] shadow-[3px_3px_0_#141B29] active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                 >
                   Choice 2: Relocate to New Rental (-₹60k &amp; +₹3k/mo) 🚚
                 </button>
@@ -178,7 +178,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
           ) : (
             <>
               {/* ── Damage Assessment Card ── */}
-              <div className="p-3 sm:p-4 bg-slate-50 border-2 border-[#1B1A2B] space-y-2 font-mono text-xs">
+              <div className="p-3 sm:p-4 bg-slate-50 border-2 border-[#141B29] space-y-2 font-mono text-xs">
             <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
               Damage Assessment
             </span>
@@ -194,7 +194,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
                   <span className="font-black text-emerald-700">+{formatINR(data?.severancePaid)}</span>
                 </div>
                 <div className="pt-1.5 flex justify-between items-baseline">
-                  <span className="font-bold text-[#1B1A2B] font-sans">Income Loss (est.)</span>
+                  <span className="font-bold text-[#141B29] font-sans">Income Loss (est.)</span>
                   <span className="font-black text-rose-700 text-sm">
                     −{formatINR(data?.grossAmount)}
                   </span>
@@ -237,7 +237,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
                   </div>
                 )}
                 <div className="pt-2 flex justify-between items-baseline">
-                  <span className="font-bold text-[#1B1A2B] font-sans">Net Out-of-Pocket</span>
+                  <span className="font-bold text-[#141B29] font-sans">Net Out-of-Pocket</span>
                   <span className="font-black text-rose-700 text-sm">{formatINR(data?.netOutflow)}</span>
                 </div>
               </>
@@ -250,7 +250,7 @@ export default function ShockModal({ data, onReviewAllocations }) {
               <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block">
                 Emergency Fund Status
               </span>
-              <div className="p-3 bg-slate-50 border-2 border-[#1B1A2B] space-y-2">
+              <div className="p-3 bg-slate-50 border-2 border-[#141B29] space-y-2">
                 <div className="flex justify-between text-[10px] sm:text-xs font-mono font-bold">
                   <span className="text-slate-600">Before shock</span>
                   <span className="text-slate-800">{formatINR(emergencyBefore)}</span>
@@ -290,14 +290,14 @@ export default function ShockModal({ data, onReviewAllocations }) {
                 <button
                   type="button"
                   onClick={acknowledgeShock}
-                  className="w-full py-3 sm:py-3.5 px-4 bg-[#1B1A2B] hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase btn-press cursor-pointer transition-colors"
+                  className="w-full py-3 sm:py-3.5 px-4 bg-[#141B29] hover:bg-slate-800 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase btn-press cursor-pointer transition-colors"
                 >
                   Acknowledge &amp; Mobilize Funds ➔
                 </button>
                 <button
                   type="button"
                   onClick={handleReview}
-                  className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 border-2 border-[#1B1A2B] text-slate-700 font-mono font-bold text-xs btn-press-sm transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 border-2 border-[#141B29] text-slate-700 font-mono font-bold text-xs btn-press-sm transition-colors cursor-pointer"
                 >
                   Review Allocations ⚙️
                 </button>

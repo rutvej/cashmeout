@@ -30,31 +30,31 @@ export default function VacationModal({ data }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-lg w-full max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 sm:p-7 text-left space-y-3.5 sm:space-y-5 bg-white text-[#1B1A2B]"
+        className="card-neopop max-w-lg w-full max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 sm:p-7 text-left space-y-3.5 sm:space-y-5 bg-white text-[#141B29]"
         {...sheetSlideUp}
       >
         {/* Header */}
-        <div className="flex items-center gap-2.5 sm:gap-3 border-b-2 border-[#1B1A2B] pb-2.5 sm:pb-3">
-          <span className="text-3xl sm:text-4xl p-1.5 sm:p-2 bg-blue-100 border-2 border-[#1B1A2B] shrink-0">✈️</span>
+        <div className="flex items-center gap-2.5 sm:gap-3 border-b-2 border-[#141B29] pb-2.5 sm:pb-3">
+          <span className="text-3xl sm:text-4xl p-1.5 sm:p-2 bg-blue-100 border-2 border-[#141B29] shrink-0">✈️</span>
           <div>
             <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
               Annual Vacation Milestone · Year {currentYear}
             </span>
-            <h2 className="font-display text-xl sm:text-2xl font-black text-[#1B1A2B] leading-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-black text-[#141B29] leading-tight">
               {wasSuccessful ? 'Vacation Fully Funded! 🎉' : 'Vacation Fund Shortfall'}
             </h2>
           </div>
         </div>
 
         {/* Financial Numbers Bar */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 p-2 sm:p-3 bg-slate-100 border-2 border-[#1B1A2B] text-center font-mono">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 p-2 sm:p-3 bg-slate-100 border-2 border-[#141B29] text-center font-mono">
           <div>
             <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-500 block">Target Cost</span>
-            <span className="text-xs sm:text-sm font-black text-[#1B1A2B]">{formatINR(targetAmount)}</span>
+            <span className="text-xs sm:text-sm font-black text-[#141B29]">{formatINR(targetAmount)}</span>
           </div>
           <div>
             <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-500 block">Accumulated</span>
@@ -83,11 +83,11 @@ export default function VacationModal({ data }) {
                 className={`w-full p-2.5 sm:p-3 border-2 text-left transition-all ${
                   selectedResolution === 'acquired_only'
                     ? 'bg-blue-50 border-blue-600 shadow-hard-sm'
-                    : 'bg-white border-[#1B1A2B] hover:bg-slate-50'
+                    : 'bg-white border-[#141B29] hover:bg-slate-50'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between font-bold gap-1">
-                  <span className="text-[#1B1A2B] flex items-center gap-1.5 min-w-0">
+                  <span className="text-[#141B29] flex items-center gap-1.5 min-w-0">
                     <span className="shrink-0">🎒</span>
                     <span className="truncate">Budget Trip with Acquired Funds</span>
                   </span>
@@ -102,11 +102,11 @@ export default function VacationModal({ data }) {
                 className={`w-full p-2.5 sm:p-3 border-2 text-left transition-all ${
                   selectedResolution === 'other_fund'
                     ? 'bg-blue-50 border-blue-600 shadow-hard-sm'
-                    : 'bg-white border-[#1B1A2B] hover:bg-slate-50'
+                    : 'bg-white border-[#141B29] hover:bg-slate-50'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between font-bold gap-1">
-                  <span className="text-[#1B1A2B] flex items-center gap-1.5 min-w-0">
+                  <span className="text-[#141B29] flex items-center gap-1.5 min-w-0">
                     <span className="shrink-0">🛡️</span>
                     <span className="truncate">Pay from Bank / Emergency Fund</span>
                   </span>
@@ -121,11 +121,11 @@ export default function VacationModal({ data }) {
                 className={`w-full p-2.5 sm:p-3 border-2 text-left transition-all ${
                   selectedResolution === 'loan'
                     ? 'bg-blue-50 border-blue-600 shadow-hard-sm'
-                    : 'bg-white border-[#1B1A2B] hover:bg-slate-50'
+                    : 'bg-white border-[#141B29] hover:bg-slate-50'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between font-bold gap-1">
-                  <span className="text-[#1B1A2B] flex items-center gap-1.5 min-w-0">
+                  <span className="text-[#141B29] flex items-center gap-1.5 min-w-0">
                     <span className="shrink-0">💳</span>
                     <span className="truncate">Take a Travel Loan</span>
                   </span>
@@ -137,7 +137,7 @@ export default function VacationModal({ data }) {
         )}
 
         {/* Plan Next Year's Vacation */}
-        <div className="p-2.5 sm:p-3.5 bg-slate-50 border-2 border-[#1B1A2B] space-y-1.5 sm:space-y-2">
+        <div className="p-2.5 sm:p-3.5 bg-slate-50 border-2 border-[#141B29] space-y-1.5 sm:space-y-2">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 block">
             Plan Upcoming Year Trip Package:
           </span>
@@ -147,8 +147,8 @@ export default function VacationModal({ data }) {
               onClick={() => setNextYearTrip('domestic')}
               className={`p-2 sm:p-2.5 border-2 text-left transition-all ${
                 nextYearTrip === 'domestic'
-                  ? 'bg-blue-600 text-white border-[#1B1A2B] font-bold shadow-hard-sm'
-                  : 'bg-white border-[#1B1A2B] text-[#1B1A2B]'
+                  ? 'bg-blue-600 text-white border-[#141B29] font-bold shadow-hard-sm'
+                  : 'bg-white border-[#141B29] text-[#141B29]'
               }`}
             >
               <div className="font-bold text-xs sm:text-sm">Domestic Trip</div>
@@ -162,8 +162,8 @@ export default function VacationModal({ data }) {
               onClick={() => setNextYearTrip('international')}
               className={`p-2 sm:p-2.5 border-2 text-left transition-all ${
                 nextYearTrip === 'international'
-                  ? 'bg-blue-600 text-white border-[#1B1A2B] font-bold shadow-hard-sm'
-                  : 'bg-white border-[#1B1A2B] text-[#1B1A2B]'
+                  ? 'bg-blue-600 text-white border-[#141B29] font-bold shadow-hard-sm'
+                  : 'bg-white border-[#141B29] text-[#141B29]'
               }`}
             >
               <div className="font-bold text-xs sm:text-sm">Global Vacation</div>
@@ -198,7 +198,7 @@ export default function VacationModal({ data }) {
         <button
           type="button"
           onClick={handleConfirm}
-          className="w-full py-3 sm:py-3.5 px-6 bg-[#1B1A2B] text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase btn-press hover:bg-slate-800 transition-colors"
+          className="w-full py-3 sm:py-3.5 px-6 bg-[#141B29] text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase btn-press hover:bg-slate-800 transition-colors"
         >
           {wasSuccessful ? 'Celebrate & Continue Simulation ➔' : 'Confirm Decision & Continue ➔'}
         </button>

@@ -198,14 +198,14 @@ export default function SpawnRevealScreen() {
 
         {/* ─── Cashflow Surplus Banner (Syluneo Dark Callout Card) ─── */}
         <motion.div
-          className="bg-[#1B1A2B] text-[#FFFDF6] border-[3px] border-[#1B1A2B] rounded-[22px] shadow-[7px_7px_0_rgba(27,26,43,0.35)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          className="bg-[#141B29] text-[#FFFDF9] border-[3px] border-[#141B29] rounded-[22px] shadow-[7px_7px_0_rgba(27,26,43,0.35)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           variants={scaleIn}
         >
           <div className="space-y-1 text-left">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#F6B23A] block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#6EE7B7] block">
               Net Monthly Surplus (Investable)
             </span>
-            <div className="text-3xl sm:text-4xl font-mono font-extrabold text-[#FFD84D] tabular-nums">
+            <div className="text-3xl sm:text-4xl font-mono font-extrabold text-[#FDE68A] tabular-nums">
               {formatINR(animatedSurplus)}
               <span className="text-xs sm:text-sm font-normal text-slate-300 ml-1.5 font-body">/ mo</span>
             </div>
@@ -224,14 +224,14 @@ export default function SpawnRevealScreen() {
           <button
             type="button"
             onClick={resetGame}
-            className="w-full sm:w-auto px-5 py-3.5 bg-[#FFFDF6] text-[#1B1A2B] font-bold text-sm btn-press hover:bg-[#FFF6D6] transition-colors"
+            className="w-full sm:w-auto px-5 py-3.5 bg-[#FFFDF9] text-[#141B29] font-bold text-sm btn-press hover:bg-[#FEF9C3] transition-colors"
           >
             ← Back / Reroll
           </button>
           <button
             type="button"
             onClick={() => navigateTo('goal_setup')}
-            className="w-full flex-1 py-3.5 px-6 sm:px-8 bg-[#1B1A2B] text-[#FFFDF6] font-extrabold text-sm sm:text-base btn-press hover:bg-[#2E2D45] transition-colors cursor-pointer"
+            className="w-full flex-1 py-3.5 px-6 sm:px-8 bg-[#141B29] text-[#FFFDF9] font-extrabold text-sm sm:text-base btn-press hover:bg-[#283347] transition-colors cursor-pointer"
           >
             <span>Continue to Financial Goals</span>
             <span className="ml-2">→</span>

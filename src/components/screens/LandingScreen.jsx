@@ -158,12 +158,12 @@ export default function LandingScreen() {
       >
         {/* ─── Hero Title (Syluneo Marigold & Sticker) ─── */}
         <motion.div className="text-center space-y-3 sm:space-y-4" variants={fadeInUp}>
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#1B1A2B] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#1B1A2B] animate-pulse" />
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#141B29] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#141B29] animate-pulse" />
             CashMeOut · Life & Cashflow Simulator
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1B1A2B] tracking-tight leading-[1.02]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#141B29] tracking-tight leading-[1.02]">
             Master your{' '}
             <span className="sticker-highlight mt-1 sm:mt-0">financial life</span>
           </h1>
@@ -291,24 +291,24 @@ export default function LandingScreen() {
                   key={tier.id}
                   type="button"
                   onClick={() => setConfig({ cityTier: tier.id })}
-                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#1B1A2B] transition-all flex flex-col justify-between ${
+                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#141B29] transition-all flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[5px_5px_0_#1B1A2B] -translate-y-0.5'
-                      : 'bg-[#FFFDF6] text-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] hover:bg-[#FFF6D6]'
+                      ? 'bg-[#FDE68A] text-[#141B29] shadow-[5px_5px_0_#141B29] -translate-y-0.5'
+                      : 'bg-[#FFFDF9] text-[#141B29] shadow-[4px_4px_0_#141B29] hover:bg-[#FEF9C3]'
                   }`}
                 >
                   <div className="space-y-0.5 sm:space-y-1">
                     <div className="font-extrabold text-sm sm:text-base leading-tight">{tier.title}</div>
-                    <div className="text-[11px] sm:text-xs text-[#5B5870] font-medium">
+                    <div className="text-[11px] sm:text-xs text-[#526075] font-medium">
                       {tier.subtitle}
                     </div>
                   </div>
                   <div className="pt-2.5 sm:pt-3">
                     <span
-                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#1B1A2B] ${
+                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#141B29] ${
                         isSelected
-                          ? 'bg-[#1B1A2B] text-[#FFFDF6]'
-                          : 'bg-[#EFEBE0] text-[#1B1A2B]'
+                          ? 'bg-[#141B29] text-[#FFFDF9]'
+                          : 'bg-[#EEF7F2] text-[#141B29]'
                       }`}
                     >
                       {tier.badge}
@@ -322,7 +322,7 @@ export default function LandingScreen() {
 
         {/* ─── Career Field ─── */}
         <motion.div className="space-y-2" variants={fadeInUp}>
-          <label className="block text-xs font-bold text-[#1B1A2B] px-1">
+          <label className="block text-xs font-bold text-[#141B29] px-1">
             3. Career Field
           </label>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -334,10 +334,10 @@ export default function LandingScreen() {
                   key={field.id}
                   type="button"
                   onClick={() => setConfig({ careerField: field.id })}
-                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#1B1A2B] transition-all flex flex-col justify-between ${
+                  className={`text-left p-3 sm:p-4 rounded-2xl border-[2.5px] border-[#141B29] transition-all flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-[#FFD84D] text-[#1B1A2B] shadow-[5px_5px_0_#1B1A2B] -translate-y-0.5'
-                      : 'bg-[#FFFDF6] text-[#1B1A2B] shadow-[4px_4px_0_#1B1A2B] hover:bg-[#FFF6D6]'
+                      ? 'bg-[#FDE68A] text-[#141B29] shadow-[5px_5px_0_#141B29] -translate-y-0.5'
+                      : 'bg-[#FFFDF9] text-[#141B29] shadow-[4px_4px_0_#141B29] hover:bg-[#FEF9C3]'
                   }`}
                 >
                   <div className="space-y-0.5 sm:space-y-1">
@@ -346,10 +346,10 @@ export default function LandingScreen() {
                   </div>
                   <div className="pt-2.5 sm:pt-3">
                     <span
-                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#1B1A2B] ${
+                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#141B29] ${
                         isSelected
-                          ? 'bg-[#1B1A2B] text-[#FFFDF6]'
-                          : 'bg-[#EFEBE0] text-[#1B1A2B]'
+                          ? 'bg-[#141B29] text-[#FFFDF9]'
+                          : 'bg-[#EEF7F2] text-[#141B29]'
                       }`}
                     >
                       {field.tag}
@@ -369,8 +369,8 @@ export default function LandingScreen() {
             onClick={handleGenerate}
             className={`w-full py-4 px-6 sm:px-8 rounded-2xl font-extrabold text-base sm:text-lg btn-press transition-all ${
               isSeedValid
-                ? 'bg-[#1B1A2B] hover:bg-[#2E2D45] text-[#FFFDF6] cursor-pointer'
-                : 'bg-[#EFEBE0] text-[#5B5870] cursor-not-allowed'
+                ? 'bg-[#141B29] hover:bg-[#283347] text-[#FFFDF9] cursor-pointer'
+                : 'bg-[#EEF7F2] text-[#526075] cursor-not-allowed'
             }`}
           >
             Let&apos;s play →

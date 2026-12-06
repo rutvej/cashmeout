@@ -124,14 +124,14 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-[#1B1A2B]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-[#141B29]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
       {...backdropFade}
     >
       <motion.div
-        className="card-neopop max-w-md w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-center space-y-3.5 sm:space-y-4 bg-white text-[#1B1A2B]"
+        className="card-neopop max-w-md w-full max-h-[92vh] overflow-y-auto overflow-x-hidden p-4 sm:p-6 text-center space-y-3.5 sm:space-y-4 bg-white text-[#141B29]"
         {...sheetSlideUp}
       >
-        <div className={`w-12 h-12 sm:w-16 sm:h-16 mx-auto ${categoryIconBg} border-2 border-[#1B1A2B] flex items-center justify-center text-2xl sm:text-3xl shadow-[4px_4px_0_#1B1A2B]`}>
+        <div className={`w-12 h-12 sm:w-16 sm:h-16 mx-auto ${categoryIconBg} border-2 border-[#141B29] flex items-center justify-center text-2xl sm:text-3xl shadow-[4px_4px_0_#141B29]`}>
           {categoryIcon}
         </div>
 
@@ -139,11 +139,11 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
           <span className={`px-2.5 py-1 font-mono font-bold text-[9px] sm:text-[10px] uppercase tracking-wider inline-block ${categoryBadgeClass}`}>
             {categoryBadgeLabel}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-black text-[#1B1A2B]">
+          <h2 className="font-display text-2xl sm:text-3xl font-black text-[#141B29]">
             Salary Hike +{hikePercent}%!
           </h2>
-          <div className="p-3 bg-slate-50 border-2 border-[#1B1A2B] space-y-1 text-left">
-            <h4 className="font-sans font-bold text-xs sm:text-sm text-[#1B1A2B] flex items-center gap-1.5">
+          <div className="p-3 bg-slate-50 border-2 border-[#141B29] space-y-1 text-left">
+            <h4 className="font-sans font-bold text-xs sm:text-sm text-[#141B29] flex items-center gap-1.5">
               <span>{category === 'freeze' ? '🧊' : category === 'boom' ? '✨' : '📋'}</span>
               <span>{headline}</span>
             </h4>
@@ -160,14 +160,14 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
           <button
             type="button"
             onClick={handleOpenJobMarket}
-            className="w-full py-2.5 px-3 bg-[#1B1A2B] hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#1B1A2B] shadow-[3px_3px_0_#1B1A2B] flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-3 bg-[#141B29] hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider btn-press border-2 border-[#141B29] shadow-[3px_3px_0_#141B29] flex items-center justify-center gap-2"
           >
             <span>💼 Explore Job Market (+30% Target)</span>
           </button>
         )}
 
         {/* Breakdown Card */}
-        <div className="p-3 sm:p-3.5 bg-slate-100 border-2 border-[#1B1A2B] space-y-1.5 text-xs text-left font-mono">
+        <div className="p-3 sm:p-3.5 bg-slate-100 border-2 border-[#141B29] space-y-1.5 text-xs text-left font-mono">
           <div className="flex justify-between py-1 border-b border-slate-300">
             <span className="text-slate-600 font-sans">Previous Take-Home:</span>
             <span className="font-bold text-slate-800">{formatINR(data?.oldTakeHome)}</span>
@@ -177,7 +177,7 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
             <span className="font-black text-emerald-700">{formatINR(data?.newTakeHome)}</span>
           </div>
           <div className="pt-1.5 flex justify-between items-baseline text-sm">
-            <span className="font-bold text-[#1B1A2B] font-sans">Surplus Expansion:</span>
+            <span className="font-bold text-[#141B29] font-sans">Surplus Expansion:</span>
             <span className="font-black text-emerald-700 text-base">
               +{formatINR(delta)}/mo
             </span>
@@ -191,7 +191,7 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
             <button
               type="button"
               onClick={handleAutoSplit}
-              className="w-full p-3 bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-[#1B1A2B] font-sans font-bold btn-press cursor-pointer transition-colors block text-left"
+              className="w-full p-3 bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-[#141B29] font-sans font-bold btn-press cursor-pointer transition-colors block text-left"
             >
               <div className="flex items-center justify-between">
                 <span className="font-display font-black text-sm uppercase tracking-wider flex items-center gap-1.5">
@@ -226,7 +226,7 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
                 <button
                   type="button"
                   onClick={() => setIsTimerPaused(!isTimerPaused)}
-                  className="text-[10px] font-mono text-slate-500 hover:text-[#1B1A2B] underline cursor-pointer"
+                  className="text-[10px] font-mono text-slate-500 hover:text-[#141B29] underline cursor-pointer"
                 >
                   {isTimerPaused ? '▶ Resume 3s timer' : '⏸ Pause countdown'}
                 </button>
@@ -238,7 +238,7 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
           <button
             type="button"
             onClick={handleKeepInBank}
-            className="w-full p-3 bg-slate-100 hover:bg-slate-200 border-2 border-[#1B1A2B] text-[#1B1A2B] font-sans font-bold btn-press-sm cursor-pointer transition-colors block text-left"
+            className="w-full p-3 bg-slate-100 hover:bg-slate-200 border-2 border-[#141B29] text-[#141B29] font-sans font-bold btn-press-sm cursor-pointer transition-colors block text-left"
           >
             <div className="flex items-center justify-between">
               <span className="font-display font-black text-sm uppercase tracking-wider flex items-center gap-1.5">
@@ -252,7 +252,7 @@ export default function RaiseModal({ data, onAdjustAllocations, onOpenJobMarket 
           <button
             type="button"
             onClick={handleCustom}
-            className="w-full p-3 bg-white hover:bg-slate-50 text-[#1B1A2B] border-2 border-[#1B1A2B] font-sans font-bold btn-press-sm cursor-pointer transition-colors block text-left"
+            className="w-full p-3 bg-white hover:bg-slate-50 text-[#141B29] border-2 border-[#141B29] font-sans font-bold btn-press-sm cursor-pointer transition-colors block text-left"
           >
             <div className="flex items-center justify-between">
               <span className="font-display font-black text-sm uppercase tracking-wider flex items-center gap-1.5">

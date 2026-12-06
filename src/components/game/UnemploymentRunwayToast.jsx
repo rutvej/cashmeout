@@ -33,7 +33,7 @@ export default function UnemploymentRunwayToast({ reminder, onOpenJobMarket }) {
         initial={{ opacity: 0, y: -12, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -12, scale: 0.98 }}
-        className="card-neopop p-2.5 sm:p-3 bg-amber-50 border-2 border-amber-900 shadow-[4px_4px_0px_#78350f] text-[#1B1A2B] space-y-1.5"
+        className="card-neopop p-2.5 sm:p-3 bg-amber-50 border-2 border-amber-900 shadow-[4px_4px_0px_#78350f] text-[#141B29] space-y-1.5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
           <div className="flex items-center gap-2">
@@ -54,14 +54,14 @@ export default function UnemploymentRunwayToast({ reminder, onOpenJobMarket }) {
             <button
               type="button"
               onClick={onOpenJobMarket}
-              className="px-3 py-1 bg-[#1B1A2B] hover:bg-slate-800 text-white font-mono font-bold text-[11px] uppercase tracking-wider btn-press-sm border border-[#1B1A2B] shrink-0"
+              className="px-3 py-1 bg-[#141B29] hover:bg-slate-800 text-white font-mono font-bold text-[11px] uppercase tracking-wider btn-press-sm border border-[#141B29] shrink-0"
             >
               💼 Open Job Market
             </button>
             <button
               type="button"
               onClick={() => setIsDismissed(true)}
-              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#1B1A2B] font-bold text-xs"
+              className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-[#141B29] font-bold text-xs"
               title="Dismiss"
             >
               ✕

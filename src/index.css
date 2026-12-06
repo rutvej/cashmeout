@@ -15,7 +15,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Reset (Syluneo Marigold & Ink) ─── */
+/* ─── Base Reset (CashMeOut Sky-Mist & Deep Ink) ─── */
 html, body {
   margin: 0;
   padding: 0;
@@ -23,15 +23,15 @@ html, body {
   max-width: 100%;
   -webkit-text-size-adjust: 100%;
   box-sizing: border-box;
-  background-color: #F6B23A;
+  background-color: #E8F0FE;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #F6B23A;
-  color: #1B1A2B;
+  background-color: #E8F0FE;
+  color: #141B29;
 }
 
 *, *:before, *:after {
@@ -47,22 +47,23 @@ body {
   scrollbar-width: none;
 }
 
-/* ─── Syluneo Marigold Stage Background with Subtle Coin Pattern ─── */
+/* ─── CashMeOut Cool Sky-Mist Stage with Subtle Dot-Grid ─── */
 .bg-mesh-light {
-  background-color: #F6B23A;
+  background-color: #E8F0FE;
   background-image:
-    radial-gradient(ellipse at 18% 15%, rgba(255, 253, 246, 0.22) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 85%, rgba(217, 119, 6, 0.16) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231B1A2B' stroke-opacity='0.06' stroke-width='1.5'%3E%3Ccircle cx='34' cy='34' r='18'/%3E%3Ccircle cx='34' cy='34' r='13'/%3E%3Ctext x='28' y='39' font-family='sans-serif' font-size='14' font-weight='bold' fill='%231B1A2B' fill-opacity='0.06' stroke='none'%3E%E2%82%B9%3C/text%3E%3Crect x='84' y='82' width='36' height='20' rx='3' transform='rotate(-14 102 92)'/%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.75) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgba(147, 197, 253, 0.35) 0%, transparent 50%),
+    radial-gradient(#141B29 0.85px, transparent 0.85px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
 
-/* ─── Syluneo Chunky Paper Cards ─── */
+/* ─── CashMeOut Tactile Paper Cards ─── */
 .card-neopop {
-  background-color: #FFFDF6;
-  color: #1B1A2B;
-  border: 3px solid #1B1A2B;
-  border-radius: 22px;
-  box-shadow: 7px 7px 0px #1B1A2B;
+  background-color: #FFFDF9;
+  color: #141B29;
+  border: 2.5px solid #141B29;
+  border-radius: 20px;
+  box-shadow: 5px 5px 0px #141B29;
   max-width: 100%;
   box-sizing: border-box;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -70,70 +71,70 @@ body {
 
 .card-neopop:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 8px 8px 0px #1B1A2B;
+  box-shadow: 6px 6px 0px #141B29;
 }
 
 .card-neopop-sm {
-  background-color: #FFFDF6;
-  color: #1B1A2B;
-  border: 2.5px solid #1B1A2B;
+  background-color: #FFFDF9;
+  color: #141B29;
+  border: 2px solid #141B29;
   border-radius: 16px;
-  box-shadow: 5px 5px 0px #1B1A2B;
+  box-shadow: 4px 4px 0px #141B29;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* ─── Syluneo Tactile Board-Game Buttons ─── */
+/* ─── CashMeOut Tactile Buttons ─── */
 .btn-press {
-  border: 3px solid #1B1A2B;
-  border-radius: 16px;
-  box-shadow: 0 6px 0px #1B1A2B;
+  border: 2.5px solid #141B29;
+  border-radius: 14px;
+  box-shadow: 0 5px 0px #141B29;
   transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
 }
 
 .btn-press:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 0px #1B1A2B;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6.5px 0px #141B29;
 }
 
 .btn-press:active {
-  transform: translateY(5px);
-  box-shadow: 0 1px 0px #1B1A2B;
+  transform: translateY(4px);
+  box-shadow: 0 1px 0px #141B29;
 }
 
 .btn-press-sm {
-  border: 2.5px solid #1B1A2B;
+  border: 2px solid #141B29;
   border-radius: 9999px;
-  box-shadow: 0 4px 0px #1B1A2B;
+  box-shadow: 0 3px 0px #141B29;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .btn-press-sm:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0px #1B1A2B;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0px #141B29;
 }
 
 .sticker-highlight {
   display: inline-block;
-  background-color: #FFFDF6;
-  color: #1B1A2B;
-  border: 3px solid #1B1A2B;
+  background-color: #FDE68A;
+  color: #141B29;
+  border: 2.5px solid #141B29;
   border-radius: 12px;
-  padding: 0 0.18em;
-  box-shadow: 5px 5px 0px #1B1A2B;
-  transform: rotate(-2deg);
+  padding: 0 0.2em;
+  box-shadow: 4px 4px 0px #141B29;
+  transform: rotate(-1.5deg);
 }
 
 .sticker-pill {
   display: inline-flex;
   align-items: center;
-  background-color: #FFFDF6;
-  color: #1B1A2B;
-  border: 2.5px solid #1B1A2B;
+  background-color: #FFFDF9;
+  color: #141B29;
+  border: 2px solid #141B29;
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   font-weight: 700;
-  box-shadow: 3px 3px 0px #1B1A2B;
+  box-shadow: 2.5px 2.5px 0px #141B29;
 }
 
 /* ─── Gold Bar ─── */
