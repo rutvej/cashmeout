@@ -8,11 +8,11 @@ export default {
     extend: {
       colors: {
         surface: {
-          0: '#121624',   // Deep midnight ink stage
+          0: '#191436',   // Deep indigo-purple stage
           1: '#FFFDF9',   // Crisp warm paper cards
-          2: '#1C2236',   // Elevated dark slate
+          2: '#231D4D',   // Elevated royal indigo
           3: '#F6B23A',   // Warm yellow-gold highlight
-          dark: '#0B0E18',
+          dark: '#0E0B24',
         },
         brand: {
           black: '#141B29',
