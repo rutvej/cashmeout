@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { generateRandomSeedString } from './prng.js';
 import { generateCharacter } from './characterGenerator.js';
 import { generateInitialGoals } from './goalsGenerator.js';
-import { tickMonthlySimulation } from './simulationEngine.js';
+import { tickMonthlySimulation, applyProportionalRaiseToGoals } from './simulationEngine.js';
+import { CHAPTERS, runChapterSimulation } from './chapterEngine.js';
 import { UPSKILLING_COURSES, evaluateJobApplication } from './careerEngine.js';
 import { VENTURE_CATALOG, createVentureGoal } from './ventureEngine.js';
 import {
@@ -83,7 +84,7 @@ const triggerAutoSave = (state) => {
 };
 
 export const useGameStore = create((set, get) => ({
-  // Active screen state: 'landing' | 'spawn_reveal' | 'goal_setup' | 'financial_setup' | 'main_game' | 'scorecard'
+  // Active screen state: 'landing' | 'spawn_reveal' | 'goal_setup' | 'financial_setup' | 'main_game' | 'chapter_game' | 'scorecard'
   currentScreen: 'landing',
 
   // Config state from Landing screen
@@ -91,6 +92,13 @@ export const useGameStore = create((set, get) => ({
     seed: generateRandomSeedString(),
     cityTier: 'tier1',
     careerField: 'science',
+    gameMode: 'chapters', // 'chapters' (2-Min New) | 'classic' (Older Version)
+  },
+
+  // Chapter Mode progress state
+  chapterProgress: {
+    currentChapterIndex: 0,
+    lastRecap: null,
   },
 
   // Generated character state
@@ -123,9 +131,9 @@ export const useGameStore = create((set, get) => ({
 
   // Phase 2: Surplus Allocation & Auto-Split Config
   surplusAllocation: {
-    autoSplitOnRaise: false,
-    raiseRoutingStrategy: 'ask_every_time', // 'proportional_split' | 'bank_cash' | 'ask_every_time'
-    autoSplitTimerSeconds: 3,
+    autoSplitOnRaise: true,
+    raiseRoutingStrategy: 'proportional_split', // 'proportional_split' | 'bank_cash' | 'ask_every_time'
+    autoSplitTimerSeconds: 2,
     unallocatedPercent: 0,
   },
 
@@ -138,7 +146,7 @@ export const useGameStore = create((set, get) => ({
     gameSpeed: 1, // 1 | 2 | 5
     activeModal: null, // null | { type, ... }
     modalQueue: [],
-    autoVacation: false, // automated annual vacation without pausing
+    autoVacation: true, // automated annual vacation without pausing
     history: [],
     decisionJournal: [],
   },
@@ -158,14 +166,19 @@ export const useGameStore = create((set, get) => ({
     const { config } = get();
     const character = generateCharacter(config.seed, config.cityTier, config.careerField);
     const goals = generateInitialGoals(character);
+    const isChapters = (config.gameMode || 'chapters') === 'chapters';
     set({
       character,
       goals,
-      currentScreen: 'spawn_reveal',
+      currentScreen: isChapters ? 'chapter_game' : 'spawn_reveal',
+      chapterProgress: {
+        currentChapterIndex: 0,
+        lastRecap: null,
+      },
       surplusAllocation: {
-        autoSplitOnRaise: false,
-        raiseRoutingStrategy: 'ask_every_time',
-        autoSplitTimerSeconds: 3,
+        autoSplitOnRaise: isChapters,
+        raiseRoutingStrategy: isChapters ? 'proportional_split' : 'ask_every_time',
+        autoSplitTimerSeconds: isChapters ? 2 : 3,
         unallocatedPercent: 0,
       },
       simulation: {
@@ -176,7 +189,7 @@ export const useGameStore = create((set, get) => ({
         gameSpeed: 1,
         activeModal: null,
         modalQueue: [],
-        autoVacation: false,
+        autoVacation: isChapters,
         history: [
           {
             month: 0,
@@ -280,67 +293,7 @@ export const useGameStore = create((set, get) => ({
     if (strategy === 'proportional_split') {
       // Increases existing investments proportionally based on what the player has already decided
       // Goals with ₹0 (or completed goals) stay at ₹0 and are not touched
-      const eligibleGoals = updatedGoals.filter((g) => {
-        const isCompleted =
-          g.status === 'completed' ||
-          (g.id !== 'goal_retirement' && (g.currentAmount || 0) >= (g.targetAmount || 1)) ||
-          g.isLaunched ||
-          g.isLocked;
-        if (isCompleted) return false;
-        const hasDecidedSIP = (g.baseMonthlySIP || 0) > 0 || (g.allocationPercent || 0) > 0;
-        return hasDecidedSIP;
-      });
-
-      const totalDecidedSIP = eligibleGoals.reduce((sum, g) => sum + (g.baseMonthlySIP || 0), 0);
-      const totalDecidedPercent = eligibleGoals.reduce((sum, g) => sum + (g.allocationPercent || 0), 0);
-
-      if (eligibleGoals.length === 0 || (totalDecidedSIP <= 0 && totalDecidedPercent <= 0) || deltaSurplus <= 0) {
-        // No existing active investments decided, or zero hike: preserve SIPs as-is
-        updatedGoals = updatedGoals.map((g) => ({
-          ...g,
-          allocationPercent: currentSurplus > 0 ? Math.round(((g.baseMonthlySIP || 0) / currentSurplus) * 100) : (g.allocationPercent || 0),
-        }));
-      } else {
-        let allocatedDelta = 0;
-        const lastEligibleId = eligibleGoals[eligibleGoals.length - 1]?.id;
-
-        updatedGoals = updatedGoals.map((g) => {
-          const isEligible = eligibleGoals.some((eg) => eg.id === g.id);
-          if (!isEligible) {
-            const actualPercent = currentSurplus > 0
-              ? Math.round(((g.baseMonthlySIP || 0) / currentSurplus) * 100)
-              : (g.allocationPercent || 0);
-            return {
-              ...g,
-              allocationPercent: actualPercent,
-            };
-          }
-
-          const isLastEligible = g.id === lastEligibleId;
-          const share = totalDecidedSIP > 0
-            ? (g.baseMonthlySIP || 0) / totalDecidedSIP
-            : (g.allocationPercent || 0) / totalDecidedPercent;
-
-          let hikeDelta = 0;
-          if (isLastEligible) {
-            hikeDelta = Math.max(0, deltaSurplus - allocatedDelta);
-          } else {
-            hikeDelta = Math.round(share * deltaSurplus);
-            allocatedDelta += hikeDelta;
-          }
-
-          const newSIP = (g.baseMonthlySIP || 0) + hikeDelta;
-          const actualPercent = currentSurplus > 0
-            ? Math.round((newSIP / currentSurplus) * 100)
-            : (g.allocationPercent || 0);
-
-          return {
-            ...g,
-            baseMonthlySIP: newSIP,
-            allocationPercent: actualPercent,
-          };
-        });
-      }
+      updatedGoals = applyProportionalRaiseToGoals(updatedGoals, deltaSurplus, currentSurplus);
     } else if (strategy === 'bank_cash') {
       // Keep existing SIPs unchanged, allowing extra surplus to flow to liquid bank cash
       updatedGoals = updatedGoals.map((g) => {
@@ -606,6 +559,56 @@ export const useGameStore = create((set, get) => ({
     const currentState = get();
     const nextState = tickMonthlySimulation(currentState);
     set(nextState);
+    triggerAutoSave(get());
+  },
+
+  tickMonths: (count = 1) => {
+    let state = get();
+    const retirementAge = state.character?.retirementAge || 60;
+    for (let i = 0; i < count; i++) {
+      if (state.simulation?.isPaused || (state.simulation?.currentAge || 0) >= retirementAge) {
+        break;
+      }
+      state = tickMonthlySimulation(state);
+    }
+    set(state);
+    triggerAutoSave(get());
+  },
+
+  playChapterTurn: (choiceId) => {
+    const state = get();
+    const idx = state.chapterProgress?.currentChapterIndex || 0;
+    const { nextState, recap } = runChapterSimulation(state, idx, choiceId);
+    set({
+      ...nextState,
+      chapterProgress: {
+        currentChapterIndex: idx,
+        lastRecap: recap,
+      },
+    });
+    triggerAutoSave(get());
+  },
+
+  advanceToNextChapter: () => {
+    const state = get();
+    const nextIdx = (state.chapterProgress?.currentChapterIndex || 0) + 1;
+    const retirementAge = state.character?.retirementAge || 60;
+    if (nextIdx >= CHAPTERS.length || (state.simulation?.currentAge || 0) >= retirementAge) {
+      set({
+        currentScreen: 'scorecard',
+        chapterProgress: {
+          currentChapterIndex: nextIdx,
+          lastRecap: null,
+        },
+      });
+    } else {
+      set({
+        chapterProgress: {
+          currentChapterIndex: nextIdx,
+          lastRecap: null,
+        },
+      });
+    }
     triggerAutoSave(get());
   },
 
@@ -1892,9 +1895,9 @@ export const useGameStore = create((set, get) => ({
       character: null,
       goals: [],
       surplusAllocation: {
-        autoSplitOnRaise: false,
-        raiseRoutingStrategy: 'ask_every_time',
-        autoSplitTimerSeconds: 3,
+        autoSplitOnRaise: true,
+        raiseRoutingStrategy: 'proportional_split',
+        autoSplitTimerSeconds: 2,
         unallocatedPercent: 0,
       },
       simulation: {
@@ -1905,7 +1908,7 @@ export const useGameStore = create((set, get) => ({
         gameSpeed: 1,
         activeModal: null,
         modalQueue: [],
-        autoVacation: false,
+        autoVacation: true,
         history: [],
         decisionJournal: [],
       },

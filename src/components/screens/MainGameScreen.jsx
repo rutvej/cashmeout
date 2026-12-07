@@ -73,6 +73,7 @@ export default function MainGameScreen() {
     pause,
     setSpeed,
     tickMonth,
+    tickMonths,
     prepayLoan,
     navigateTo,
     toggleAutoVacation,
@@ -92,6 +93,7 @@ export default function MainGameScreen() {
   const [isJobMarketModalOpen, setIsJobMarketModalOpen] = useState(false);
   const [isVentureModalOpen, setIsVentureModalOpen] = useState(false);
   const [isOutflowDrawerOpen, setIsOutflowDrawerOpen] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const outflowBreakdown = getOutflowItemization(character);
 
   // Retirement target computation
@@ -112,7 +114,16 @@ export default function MainGameScreen() {
     }
   }, [isRetirementReached, pause, navigateTo]);
 
-  // Simulation timer loop
+  // Run elapsed clock (2-minute pace tracker)
+  useEffect(() => {
+    if (isRetirementReached) return;
+    const clockTimer = setInterval(() => {
+      setElapsedSeconds((s) => s + 1);
+    }, 1000);
+    return () => clearInterval(clockTimer);
+  }, [isRetirementReached]);
+
+  // Classic simulation timer loop
   useEffect(() => {
     if (simulation.isPaused || isRetirementReached) return;
     const intervalMap = { 1: 1500, 2: 800, 5: 350 };
@@ -294,7 +305,10 @@ export default function MainGameScreen() {
           <div className="space-y-0.5 sm:space-y-1 pt-0.5">
             <div className="flex justify-between text-[10px] sm:text-[11px] font-mono font-bold text-slate-500">
               <span>Career Journey ({progressToRetirement}%)</span>
-              <span>Retire @ {retirementAge}</span>
+              <span>
+                ⏱ {String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:
+                {String(elapsedSeconds % 60).padStart(2, '0')} · Retire @ {retirementAge}
+              </span>
             </div>
             <div className="w-full h-2 sm:h-2.5 bg-slate-100 border-2 border-[#141B29] overflow-hidden">
               <div

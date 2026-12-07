@@ -169,9 +169,10 @@ export default function LandingScreen() {
           </h1>
 
           <div className="flex flex-wrap justify-center gap-2 pt-1">
-            <span className="sticker-pill text-xs -rotate-2">No finance jargon</span>
-            <span className="sticker-pill text-xs rotate-1">Real Indian ₹ math</span>
-            <span className="sticker-pill text-xs -rotate-1">Zero sign-up</span>
+            <span className="sticker-pill text-xs -rotate-2">⚡ 2-Min Game</span>
+            <span className="sticker-pill text-xs rotate-1">No finance jargon</span>
+            <span className="sticker-pill text-xs -rotate-1">Real Indian ₹ math</span>
+            <span className="sticker-pill text-xs rotate-2">Zero sign-up</span>
           </div>
         </motion.div>
 
@@ -252,6 +253,54 @@ export default function LandingScreen() {
             </div>
           </motion.div>
         )}
+
+        {/* ─── Game Mode Selector (2-Min Chapters vs Classic Simulator) ─── */}
+        <motion.div className="space-y-2" variants={fadeInUp}>
+          <label className="block text-xs font-bold text-[#FDE68A] px-1">
+            Choose Game Mode
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setConfig({ gameMode: 'chapters' })}
+              className={`text-left p-3.5 sm:p-4 rounded-2xl border-[2.5px] border-[#141B29] transition-all flex flex-col justify-between cursor-pointer ${
+                (config.gameMode || 'chapters') === 'chapters'
+                  ? 'bg-[#6EE7B7] text-[#141B29] shadow-[5px_5px_0_#141B29] -translate-y-0.5'
+                  : 'bg-[#FFFDF9] text-[#141B29] shadow-[4px_4px_0_#141B29] hover:bg-emerald-50'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-extrabold text-sm sm:text-base">⚡ 2-Min Chapters</span>
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#141B29] bg-[#141B29] text-[#FFFDF9]">
+                  NEW · 2 MIN
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-[#141B29]/80 font-medium mt-1">
+                7 guided life chapters (Age 23 → 60). Make 1–2 key decisions per phase, see instant compounding &amp; shocks.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setConfig({ gameMode: 'classic' })}
+              className={`text-left p-3.5 sm:p-4 rounded-2xl border-[2.5px] border-[#141B29] transition-all flex flex-col justify-between cursor-pointer ${
+                config.gameMode === 'classic'
+                  ? 'bg-[#FDE68A] text-[#141B29] shadow-[5px_5px_0_#141B29] -translate-y-0.5'
+                  : 'bg-[#FFFDF9] text-[#141B29] shadow-[4px_4px_0_#141B29] hover:bg-[#FEF9C3]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-extrabold text-sm sm:text-base">📊 Classic Simulator</span>
+                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#141B29] bg-slate-100 text-[#141B29]">
+                  FULL · 1X–5X
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-[#141B29]/80 font-medium mt-1">
+                Original live monthly ticker with full SIP sliders, goal setup, and manual modals.
+              </p>
+            </button>
+          </div>
+        </motion.div>
 
         {/* ─── Seed Input ─── */}
         <motion.div className="space-y-2 card-neopop p-4 sm:p-5 bg-white" variants={fadeInUp}>

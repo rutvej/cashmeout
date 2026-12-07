@@ -13,6 +13,74 @@ import { calculateVentureMonthlyCashFlow } from './ventureEngine.js';
 import { generateSpouseProfile, getInitialAssetMaintenanceState } from './lifeEventsEngine.js';
 import { UPSKILLING_COURSES, calculateAnnualAppraisal } from './careerEngine.js';
 
+/**
+ * Proportionally distributes a salary hike surplus delta across active, non-zero SIP goals.
+ * Goals with ₹0 SIP or completed/launched/locked goals remain untouched.
+ */
+export function applyProportionalRaiseToGoals(goals, deltaSurplus, currentSurplus) {
+  let updatedGoals = goals.map((g) => ({ ...g }));
+
+  const eligibleGoals = updatedGoals.filter((g) => {
+    const isCompleted =
+      g.status === 'completed' ||
+      (g.id !== 'goal_retirement' && (g.currentAmount || 0) >= (g.targetAmount || 1)) ||
+      g.isLaunched ||
+      g.isLocked;
+    if (isCompleted) return false;
+    return (g.baseMonthlySIP || 0) > 0 || (g.allocationPercent || 0) > 0;
+  });
+
+  const totalDecidedSIP = eligibleGoals.reduce((sum, g) => sum + (g.baseMonthlySIP || 0), 0);
+  const totalDecidedPercent = eligibleGoals.reduce((sum, g) => sum + (g.allocationPercent || 0), 0);
+
+  if (eligibleGoals.length === 0 || (totalDecidedSIP <= 0 && totalDecidedPercent <= 0) || deltaSurplus <= 0) {
+    return updatedGoals.map((g) => ({
+      ...g,
+      allocationPercent: currentSurplus > 0 ? Math.round(((g.baseMonthlySIP || 0) / currentSurplus) * 100) : (g.allocationPercent || 0),
+    }));
+  }
+
+  let allocatedDelta = 0;
+  const lastEligibleId = eligibleGoals[eligibleGoals.length - 1]?.id;
+
+  return updatedGoals.map((g) => {
+    const isEligible = eligibleGoals.some((eg) => eg.id === g.id);
+    if (!isEligible) {
+      const actualPercent = currentSurplus > 0
+        ? Math.round(((g.baseMonthlySIP || 0) / currentSurplus) * 100)
+        : (g.allocationPercent || 0);
+      return {
+        ...g,
+        allocationPercent: actualPercent,
+      };
+    }
+
+    const isLastEligible = g.id === lastEligibleId;
+    const share = totalDecidedSIP > 0
+      ? (g.baseMonthlySIP || 0) / totalDecidedSIP
+      : (g.allocationPercent || 0) / totalDecidedPercent;
+
+    let hikeDelta = 0;
+    if (isLastEligible) {
+      hikeDelta = Math.max(0, deltaSurplus - allocatedDelta);
+    } else {
+      hikeDelta = Math.round(share * deltaSurplus);
+      allocatedDelta += hikeDelta;
+    }
+
+    const newSIP = (g.baseMonthlySIP || 0) + hikeDelta;
+    const actualPercent = currentSurplus > 0
+      ? Math.round((newSIP / currentSurplus) * 100)
+      : (g.allocationPercent || 0);
+
+    return {
+      ...g,
+      baseMonthlySIP: newSIP,
+      allocationPercent: actualPercent,
+    };
+  });
+}
+
 // ─── Phase 1: Shock resolution helper ───────────────────────────────────────
 
 /**
@@ -477,22 +545,43 @@ export function tickMonthlySimulation(state) {
       const deltaSurplus = newRaisedTakeHome - baseTakeHome;
       baseTakeHome = newRaisedTakeHome;
 
-      isPaused = true;
-      const raiseModal = {
-        type: 'raise',
-        hikeRate,
-        category: isInternalPromotion ? 'boom' : appraisal.category,
-        headline: isInternalPromotion ? `Internal Promotion: ${jobTitle}` : appraisal.headline,
-        reason: isInternalPromotion ? `Promoted internally to Tier ${jobTier} at ${character.companyName || 'your current company'} with an upgraded title!` : appraisal.reason,
-        isStagnated: isInternalPromotion ? false : appraisal.isStagnated,
-        oldTakeHome: character.monthlyTakeHome,
-        newTakeHome: newRaisedTakeHome,
-        deltaSurplus,
-      };
-      if (!activeModal) {
-        activeModal = raiseModal;
+      const autoSplitEnabled = Boolean(state.surplusAllocation?.autoSplitOnRaise);
+      const shouldPauseForRaise =
+        !autoSplitEnabled ||
+        nextMonthIndex === 12 ||
+        isInternalPromotion ||
+        (appraisal.isStagnated && (tenureYearsAtCurrentCompany === 3 || tenureYearsAtCurrentCompany % 5 === 0));
+
+      if (shouldPauseForRaise) {
+        isPaused = true;
+        const raiseModal = {
+          type: 'raise',
+          hikeRate,
+          category: isInternalPromotion ? 'boom' : appraisal.category,
+          headline: isInternalPromotion ? `Internal Promotion: ${jobTitle}` : appraisal.headline,
+          reason: isInternalPromotion ? `Promoted internally to Tier ${jobTier} at ${character.companyName || 'your current company'} with an upgraded title!` : appraisal.reason,
+          isStagnated: isInternalPromotion ? false : appraisal.isStagnated,
+          oldTakeHome: character.monthlyTakeHome,
+          newTakeHome: newRaisedTakeHome,
+          deltaSurplus,
+        };
+        if (!activeModal) {
+          activeModal = raiseModal;
+        } else {
+          modalQueue.push(raiseModal);
+        }
       } else {
-        modalQueue.push(raiseModal);
+        const estimatedNewSurplus = Math.max(0, (character.monthlySurplus || 0) + deltaSurplus);
+        updatedGoals = applyProportionalRaiseToGoals(updatedGoals, deltaSurplus, estimatedNewSurplus);
+        decisionJournal.push({
+          id: `auto_raise_${nextMonthIndex}`,
+          month: nextMonthIndex,
+          age: currentAge,
+          type: 'raise',
+          title: `Auto-Split Appraisal (+${Math.round(hikeRate * 100)}%)`,
+          outcome: `Take-home +₹${deltaSurplus.toLocaleString('en-IN')}/mo split across active SIPs`,
+          impact: deltaSurplus,
+        });
       }
     }
   }
